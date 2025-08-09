@@ -2093,3 +2093,115 @@
     }
   }
 }
+[2025-08-10 00:17:59] backlog started
+[2025-08-10 00:17:59] --- SESSION START ---
+[2025-08-10 00:17:59] AI_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 00:17:59] REPO_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 00:17:59] MODEL=gpt-5-mini
+[2025-08-10 00:17:59] [layout_summary]:
+{
+  "counts": {
+    "assets": 29,
+    "materials": 36,
+    "prefabs": 32,
+    "scenes": 22,
+    "scripts": 218,
+    "shaders": 18
+  },
+  "examples": {
+    "assets": [
+      "Assets/Readme.asset",
+      "Assets/HotReload/Resources/HotReloadSettingsObject.asset",
+      "Assets/LegoWaveDefence/Data/Blocks/StandardBlock.asset",
+      "Assets/LegoWaveDefence/Data/Characters/RiflemanCharacter.asset",
+      "Assets/LegoWaveDefence/Data/Waves/Wave_01.asset"
+    ],
+    "materials": [
+      "Assets/LegoWaveDefence/Art/Materials/Ground/Ground.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Banana.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bowl.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks 1.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks.mat"
+    ],
+    "prefabs": [
+      "Assets/LegoWaveDefence/Art/Prefabs/Blocks/StandardBlock.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Characters/RiflemanCharacter.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Enemies/GruntEnemy.prefab",
+      "Assets/Plugins/Grabbit/Demo/Models/Rock.prefab",
+      "Assets/SensorToolkit/Examples/assets/ArenaShooter/DeadSoldier.prefab"
+    ],
+    "scenes": [
+      "Assets/LegoWaveDefence/Scenes/MainScene.unity",
+      "Assets/Plugins/Grabbit/Demo/Demo Scene.unity",
+      "Assets/Scenes/SampleScene.unity",
+      "Assets/SensorToolkit/Examples/ArenaShooter.unity",
+      "Assets/SensorToolkit/Examples/Fundamentals 2D.unity"
+    ],
+    "scripts": [
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildEditorController.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildPhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildZoneSelector.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/SiegePhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Combat/IHealth.cs"
+    ],
+    "shaders": [
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader"
+    ]
+  },
+  "hash": "6629d50b0ad0f21abde3d6cf266ba010c1106bc0"
+}
+[2025-08-10 00:17:59] [mem_append]:
+{
+  "ts": "2025-08-10T00:17:59.513331",
+  "type": "session_start",
+  "session": "e2d53380",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "branch": "ai/20250809",
+  "model": "gpt-5-mini",
+  "brief_version": 1,
+  "roots": {
+    "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+    "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+  }
+}
+[2025-08-10 00:17:59] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:17:59] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:17:59] [mem_append]:
+{
+  "ts": "2025-08-10T00:17:59.653956",
+  "type": "info",
+  "message": "env_effective",
+  "OPENAI_API_KEY": true,
+  "GITHUB_REPO": "Primula80/LegoWaveDefence",
+  "PR_ENABLE": null,
+  "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+  "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+}
+[2025-08-10 00:17:59] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:17:59] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:17:59] [planner] calling OpenAI…
+[2025-08-10 00:17:59] [openai] model=gpt-5-mini temp_included=False value=None
