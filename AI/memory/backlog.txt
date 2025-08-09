@@ -1446,3 +1446,14 @@
   "error": "add_component failed: {'status': 'error', 'message': 'gameobject not found: '}"
 }
 [2025-08-09 23:33:50] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:33:50] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
