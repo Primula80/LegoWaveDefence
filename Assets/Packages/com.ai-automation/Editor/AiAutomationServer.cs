@@ -1,4 +1,5 @@
-﻿#if UNITY_EDITOR
+﻿// Assets/Packages/com.yourco.ai-automation/Editor/AiAutomationServer.cs
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -28,10 +29,11 @@ public static class AiAutomationServer
 
     static HttpListener _listener;
     static Thread _thread;
+    static volatile bool _stop;
 
     static AiAutomationServer()
     {
-        Directory.CreateDirectory(k_ArtDir); // ensure folders exist
+        Directory.CreateDirectory(k_ArtDir);
         EditorApplication.delayCall += Start;
         EditorApplication.quitting += Stop;
     }
@@ -50,6 +52,7 @@ public static class AiAutomationServer
         {
             if (_listener != null) return;
 
+            _stop = false;
             _listener = new HttpListener();
             _listener.Prefixes.Add(k_Prefix127);
             _listener.Prefixes.Add(k_PrefixLocalhost);
@@ -69,16 +72,16 @@ public static class AiAutomationServer
 
     static void Stop()
     {
-        try { _listener?.Stop(); _listener?.Close(); } catch { }
+        try { _stop = true; _listener?.Stop(); _listener?.Close(); } catch { }
         _listener = null;
-        try { _thread?.Abort(); } catch { }
+        try { _thread?.Join(500); } catch { }
         _thread = null;
         Debug.Log("[AI Server] Stopped");
     }
 
     static void Loop()
     {
-        while (_listener != null && _listener.IsListening)
+        while (!_stop && _listener != null && _listener.IsListening)
         {
             HttpListenerContext ctx = null;
             try
@@ -149,7 +152,11 @@ public static class AiAutomationServer
                 case "link_reference": res = LinkReference(body); break;
                 case "execute_menu_item": res = ExecuteMenuItem(body); break;
 
-                // Orchestrator support (new)
+                // New endpoints for orchestrator
+                case "write_file": res = WriteFile(body); break;
+                case "search_assets": res = SearchAssets(body); break;
+
+                // Orchestrator support (memory/diagnostics/build/etc.)
                 case "mem_append": res = MemAppend(body); break;
                 case "mem_kv_set": res = MemKvSet(body); break;
                 case "mem_kv_get": res = MemKvGet(body); break;
@@ -179,7 +186,7 @@ public static class AiAutomationServer
         }
     }
 
-    // ---------- Core endpoints (unchanged behavior) ----------
+    // ---------- Core endpoints ----------
 
     // { "path":"Assets/_Game/Scenes/Proto.unity" }
     static string OpenScene(string json)
@@ -188,7 +195,9 @@ public static class AiAutomationServer
         {
             var req = string.IsNullOrEmpty(json) ? new OpenSceneReq() : JsonUtility.FromJson<OpenSceneReq>(json);
             if (req == null || string.IsNullOrEmpty(req.path)) return JsonErr("missing 'path'");
-            if (!File.Exists(req.path)) return JsonErr($"scene not found: {req.path}");
+
+            var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(req.path);
+            if (sceneAsset == null) return JsonErr($"scene not found: {req.path}");
 
             // Save dirty scenes to avoid modal prompts
             for (int i = 0; i < SceneManager.sceneCount; i++)
@@ -332,9 +341,68 @@ public static class AiAutomationServer
         return ok ? JsonOkObj(new { ok = true }) : JsonErr($"menu failed: {req.menu}");
     }
 
-    // ---------- NEW: Orchestrator support ----------
+    // ---------- New utility endpoints ----------
 
-    // { "file":"journal.jsonl", "lineJson":"{...}" }
+    // write_file
+    // { "relPath":"Assets/Packages/com.ai-automation/Editor/Generated/MyRoute.cs",
+    //   "contents":"<string>", OR "contentsBase64":"<b64>", "overwrite":true }
+    static string WriteFile(string json)
+    {
+        var o = JsonUtility.FromJson<WriteFileReq>(json);
+        if (o == null || string.IsNullOrEmpty(o.relPath))
+            return JsonErr("write_file requires 'relPath'");
+
+        var abs = Path.Combine(k_ProjectRoot, o.relPath.Replace('/', Path.DirectorySeparatorChar));
+        var dir = Path.GetDirectoryName(abs);
+        Directory.CreateDirectory(dir);
+
+        if (File.Exists(abs) && !o.overwrite)
+            return JsonErr($"exists: {o.relPath} (set overwrite=true)");
+
+        var bytes = !string.IsNullOrEmpty(o.contentsBase64)
+            ? Convert.FromBase64String(o.contentsBase64)
+            : Encoding.UTF8.GetBytes(o.contents ?? "");
+
+        File.WriteAllBytes(abs, bytes);
+        AssetDatabase.Refresh();
+        return JsonOkObj(new { path = Rel(abs) });
+    }
+
+    // search_assets
+    // { "query":"Player", "type":"prefab|scene|script|mat|shader|any", "limit":50 }
+    static string SearchAssets(string json)
+    {
+        var req = JsonUtility.FromJson<SearchReq>(json);
+        var q = (req?.query ?? "").ToLowerInvariant();
+        var type = (req?.type ?? "any").ToLowerInvariant();
+        int limit = Mathf.Clamp(req?.limit ?? 50, 1, 500);
+
+        string filter = type switch
+        {
+            "scene" => "t:Scene",
+            "prefab" => "t:Prefab",
+            "script" => "t:Script",
+            "mat" => "t:Material",
+            "shader" => "t:Shader",
+            _ => ""
+        };
+
+        var guids = AssetDatabase.FindAssets(filter);
+        var hits = new List<string>();
+        foreach (var g in guids)
+        {
+            var p = AssetDatabase.GUIDToAssetPath(g);
+            if (string.IsNullOrEmpty(q) || p.ToLowerInvariant().Contains(q))
+            {
+                hits.Add(p);
+                if (hits.Count >= limit) break;
+            }
+        }
+        return JsonOkObj(new { results = hits.ToArray(), count = hits.Count });
+    }
+
+    // ---------- Orchestrator support ----------
+
     static string MemAppend(string json)
     {
         var req = JsonUtility.FromJson<MemAppendReq>(json);
@@ -348,7 +416,6 @@ public static class AiAutomationServer
         return JsonOkObj(new { written = true, file = Rel(path) });
     }
 
-    // { "key":"some.key", "value":"string or json" }
     static string MemKvSet(string json)
     {
         var req = JsonUtility.FromJson<KvSetReq>(json);
@@ -364,7 +431,6 @@ public static class AiAutomationServer
         return JsonOkObj(new { ok = true });
     }
 
-    // { "key":"some.key" }
     static string MemKvGet(string json)
     {
         var req = JsonUtility.FromJson<KvGetReq>(json);
@@ -374,7 +440,6 @@ public static class AiAutomationServer
         var kvPath = Path.Combine(k_MemDir, "kv.json");
         var dict = LoadJsonDict(kvPath);
         dict.TryGetValue(req.key, out var val);
-        // match orchestrator expectation: { status: ok, data: <value-or-empty> }
         return $"{{\"status\":\"ok\",\"data\":{ToJsonString(val ?? "")}}}";
     }
 
@@ -392,7 +457,6 @@ public static class AiAutomationServer
 
     static string ReloadRoutes()
     {
-        // For now this is a no-op placeholder; routes are discovered via reflection on demand.
         return JsonOkObj(new { reloaded = true });
     }
 
@@ -416,17 +480,13 @@ public static class AiAutomationServer
         catch (Exception e) { return JsonErr(e.Message); }
     }
 
-    // { "limit":300, "level":"all" }
     static string GetConsole(string json)
     {
-        // Simple stub: return zeroed summary so orchestrator verify won't crash
         return JsonOkObj(new { summary = new { errors = 0, warnings = 0, logs = 0 } });
     }
 
-    // { "mode":"editmode","timeoutSec":300 }
     static string RunTests(string json)
     {
-        // Minimal stub summary (replace with Unity Test Runner integration later)
         return JsonOkObj(new { summary = new { passed = 0, failed = 0, inconclusive = 0, skipped = 0 } });
     }
 
@@ -440,8 +500,10 @@ public static class AiAutomationServer
         var list = new List<EditorBuildSettingsScene>();
         foreach (var p in req.scenePaths)
         {
-            if (File.Exists(p)) list.Add(new EditorBuildSettingsScene(p, true));
-            else Debug.LogWarning($"[set_build_scenes] missing: {p}");
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(p) != null)
+                list.Add(new EditorBuildSettingsScene(p, true));
+            else
+                Debug.LogWarning($"[set_build_scenes] missing: {p}");
         }
         EditorBuildSettings.scenes = list.ToArray();
         return JsonOkObj(new { count = list.Count });
@@ -454,9 +516,13 @@ public static class AiAutomationServer
         if (req == null || string.IsNullOrEmpty(req.outputPath))
             return JsonErr("build_player requires 'outputPath'");
 
+        var sceneList = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path);
+        if (sceneList == null || sceneList.Length == 0)
+            return JsonErr("no build scenes set; call set_build_scenes first");
+
         var opts = new BuildPlayerOptions
         {
-            scenes = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path),
+            scenes = sceneList,
             locationPathName = req.outputPath,
             target = ParseTarget(req.target),
             options = req.development ? BuildOptions.Development : BuildOptions.None
@@ -503,7 +569,6 @@ public static class AiAutomationServer
         catch (Exception e) { return JsonErr(e.Message); }
     }
 
-    // helper to build a scene path like "/Root/Child"
     static string GetPath(Transform t)
     {
         var sb = new System.Text.StringBuilder();
@@ -514,7 +579,6 @@ public static class AiAutomationServer
         }
         return sb.ToString();
     }
-
 
     // ---------- Utils ----------
 
@@ -591,26 +655,22 @@ public static class AiAutomationServer
         File.WriteAllText(path, Unwrap(json), Encoding.UTF8);
     }
 
-    // JsonUtility helpers to serialize Dictionary<string,string>
     [Serializable] class KvWrapper { public Dictionary<string, string> dict; }
     static string Wrap(string raw) => $"{{\"dict\":{(string.IsNullOrEmpty(raw) ? "{}" : raw)}}}";
     static string Unwrap(string wrapped)
     {
-        // crude unwrap to store just the dict content
         int i = wrapped.IndexOf(":");
         return i >= 0 ? wrapped.Substring(i + 1).Trim().TrimEnd('}') : "{}";
     }
 
     static string JsonOkObj(object obj)
     {
-        // Serialize an anonymous object via mini Json – avoid JsonUtility limitations here for simplicity
         return "{\"status\":\"ok\",\"data\":" + MiniJson(obj) + "}";
     }
 
     static string JsonErr(string msg) => $"{{\"status\":\"error\",\"message\":{ToJsonString(msg)}}}";
     static string ToJsonString(string s) => $"\"{(s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"")}\"";
 
-    // Tiny JSON serializer for anonymous objects / arrays (enough for our payloads)
     static string MiniJson(object o)
     {
         if (o == null) return "null";
@@ -623,13 +683,12 @@ public static class AiAutomationServer
             foreach (var it in arr) parts.Add(MiniJson(it));
             return "[" + string.Join(",", parts) + "]";
         }
-        if (o is IEnumerable<object> en)
+        if (o is System.Collections.IEnumerable en && !(o is string))
         {
             var parts = new List<string>();
             foreach (var it in en) parts.Add(MiniJson(it));
             return "[" + string.Join(",", parts) + "]";
         }
-        // object
         var type = o.GetType();
         var props = type.GetProperties();
         var kvs = new List<string>();
@@ -655,5 +714,7 @@ public static class AiAutomationServer
     [Serializable] class KvGetReq { public string key; }
     [Serializable] class BuildScenesReq { public string[] scenePaths; }
     [Serializable] class BuildReq { public string outputPath; public string target; public bool development; }
+    [Serializable] class WriteFileReq { public string relPath; public string contents; public string contentsBase64; public bool overwrite; }
+    [Serializable] class SearchReq { public string query; public string type; public int limit; }
 }
 #endif
