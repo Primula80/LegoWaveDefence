@@ -4136,3 +4136,25 @@
   "git_head": "33b9bddb209db2b043f67df85bbe9b3308f8109c"
 }
 [2025-08-10 00:58:05] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:58:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:58:06] [step 1/10] open_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-10 00:58:06] [HTTP → UNITY] POST http://127.0.0.1:17890//* check: if /Player exists use it, otherwise create it */
+[2025-08-10 00:58:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*"
+  }
+}
+[2025-08-10 00:58:06] [retry:/* check: if /Player exists use it, otherwise create it */] attempt 1 failed: /* check: if /Player exists use it, otherwise create it */ failed: {'status': 'error', 'message': 'unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*'}
