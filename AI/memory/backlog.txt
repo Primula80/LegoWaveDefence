@@ -4578,3 +4578,15 @@
   }
 }
 [2025-08-10 01:14:12] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 01:14:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 01:14:12] [verify:add_component] 'UnityEngine.CharacterController, UnityEngine.PhysicsModule' still missing on /Player; one more ensure+retry
+[2025-08-10 01:14:12] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
