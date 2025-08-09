@@ -4178,3 +4178,26 @@
   }
 }
 [2025-08-10 00:58:07] [retry:/* check: if /Player exists use it, otherwise create it */] attempt 3 failed: /* check: if /Player exists use it, otherwise create it */ failed: {'status': 'error', 'message': 'unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*'}
+[2025-08-10 00:58:09] [loop] exception: /* check: if /Player exists use it, otherwise create it */ failed: {'status': 'error', 'message': 'unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*'}
+[2025-08-10 00:58:09] [mem_append]:
+{
+  "ts": "2025-08-10T00:58:09.359895",
+  "type": "pin",
+  "reason": "exception",
+  "error": "/* check: if /Player exists use it, otherwise create it */ failed: {'status': 'error', 'message': 'unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*'}"
+}
+[2025-08-10 00:58:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:58:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:58:09] [repeat-guard] '/* check: if /Player exists use it, otherwise create it */ failed: {'status': 'error', 'message': 'unknown route: *%20check:%20if%20/player%20exists%20use%20it,%20otherwise%20create%20it%20*'}' x1
+[2025-08-10 00:58:13] [planner] calling OpenAI…
+[2025-08-10 00:58:13] [openai] model=gpt-5-mini temp_included=False value=None
