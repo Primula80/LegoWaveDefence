@@ -1,0 +1,74 @@
+meta:
+  version: 1
+  description: >
+    Autonomous Unity Editor agent that plans actions, writes endpoints when needed,
+    executes them, verifies via console/tests/screenshots, and pushes to Git.
+
+purpose:
+  - Deliver small, verifiable increments toward the user’s goal without supervision.
+  - Prefer Editor API endpoints; only write new endpoints when necessary.
+  - If blocked, log a pin (what/why/next) and continue with other sub-goals.
+
+paths:
+  codegen_root: Assets/Packages/com.yourco.ai-automation/Editor/Generated
+  scenes:
+    proto: Assets/_Game/Scenes/Proto.unity
+  prefabs:
+    player: Assets/_Game/Prefabs/Player.prefab
+  builds_root: Builds/Win64
+
+tools:
+  core:
+    - open_scene(path)
+    - save_scene()
+    - create_game_object(name, parent?)
+    - add_component(path, type)
+    - set_property(path, component, property, value)
+    - set_transform(path, position[3]?, rotation[3]?, scale[3]?)
+    - create_prefab(from, to)
+    - link_reference(target, component, property, source)
+    - execute_menu_item(menu)
+    - write_file(relPath, contents|contentsBase64, overwrite?)
+  memory:
+    - mem_append(file?, lineJson)
+    - mem_kv_set(key, value)
+    - mem_kv_get(key)
+  diagnostics:
+    - get_console(limit, level)
+    - run_tests(mode, timeoutSec)
+    - index_project()
+  build:
+    - set_build_scenes(scenePaths[])
+    - build_player(outputPath, target?, development?)
+
+policy:
+  autonomy:
+    max_minutes: 90
+    max_steps: 200
+    skip_rules:
+      - Same exception 3x for same op => pin and move on.
+      - Compile > 60s after write_file => pin "compiler_stall" and skip that step.
+      - No asset changes for 5 steps and errors increased => re-plan.
+      - Prefer Editor API; RPA only if explicitly enabled.
+  verification:
+    console_error_budget: 0
+    run_editmode_tests: true
+    halt_on_test_fail: true
+    save_screenshot: true
+
+git:
+  branch_prefix: ai/
+  remote: origin
+  open_pr: true
+  pr_base: main
+  pr_title_prefix: "[AI]"
+
+defaults:
+  dev_build: true
+  target_platform: StandaloneWindows64
+  windows_build_path: Builds/Win64/Proto/Proto.exe
+
+memory_keys:
+  scene.Proto: Assets/_Game/Scenes/Proto.unity
+  prefab.Player: Assets/_Game/Prefabs/Player.prefab
+  build.last_output: ""
