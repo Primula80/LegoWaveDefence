@@ -1058,3 +1058,109 @@
     }
   }
 }
+[2025-08-09 23:33:30] [mem_append]:
+{
+  "ts": "2025-08-09T23:33:30.233017",
+  "type": "plan",
+  "session": "82c95062",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "steps": 8
+}
+[2025-08-09 23:33:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:33:30] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-09 23:33:30] [plan]:
+{
+  "goal": "Open the Proto scene, create a Player GameObject with a CharacterController at (0,1,0), save the scene, set the build scenes to Proto, and produce a Windows development build.",
+  "rationale": "Make small, verifiable editor changes in sequence so each step can be validated. Open the scene first, create and configure the GameObject, persist the scene, update build settings, then run a development build to the project's default Windows output.",
+  "steps": [
+    {
+      "op": "open_scene",
+      "path": "Assets/_Game/Scenes/Proto.unity"
+    },
+    {
+      "op": "create_game_object",
+      "name": "Player",
+      "parent": null
+    },
+    {
+      "op": "add_component",
+      "path": "/Player",
+      "type": "CharacterController"
+    },
+    {
+      "op": "set_transform",
+      "path": "/Player",
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "op": "save_scene"
+    },
+    {
+      "op": "set_build_scenes",
+      "scenePaths": [
+        "Assets/_Game/Scenes/Proto.unity"
+      ]
+    },
+    {
+      "op": "build_player",
+      "outputPath": "Builds/Win64/Proto/Proto.exe",
+      "target": "StandaloneWindows64",
+      "development": true
+    },
+    {
+      "op": "get_console",
+      "limit": 200,
+      "level": "error"
+    }
+  ]
+}
+[2025-08-09 23:33:30] [HTTP → UNITY] POST http://127.0.0.1:17890/open_scene
+[2025-08-09 23:33:30] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scenes/Proto.unity"
+    }
+  }
+}
+[2025-08-09 23:33:30] [mem_append]:
+{
+  "ts": "2025-08-09T23:33:30.763370",
+  "type": "step",
+  "op": "open_scene",
+  "args": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "result": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "duration_s": 0.46,
+  "git_head": "192e8f1432ed6238181c9b1157c44c8bbd8e9bfe"
+}
+[2025-08-09 23:33:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
