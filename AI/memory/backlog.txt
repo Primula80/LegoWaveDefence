@@ -1017,3 +1017,33 @@
   "git_head": "6e05044dd2d7890e4f5737116e07900289a82124"
 }
 [2025-08-09 23:33:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:33:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-09 23:33:08] [step 2/9] create_game_object -> {'name': 'GameObject', 'path': '/GameObject'}
+[2025-08-09 23:33:08] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
+[2025-08-09 23:33:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "gameobject not found: "
+  }
+}
+[2025-08-09 23:33:08] [loop] exception: add_component failed: {'status': 'error', 'message': 'gameobject not found: '}
+[2025-08-09 23:33:08] [mem_append]:
+{
+  "ts": "2025-08-09T23:33:08.935319",
+  "type": "pin",
+  "reason": "exception",
+  "error": "add_component failed: {'status': 'error', 'message': 'gameobject not found: '}"
+}
+[2025-08-09 23:33:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
