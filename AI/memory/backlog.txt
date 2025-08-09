@@ -1703,3 +1703,33 @@
   "git_head": "01d31a3892b313834e9dfc68c6809dd96f266a04"
 }
 [2025-08-09 23:34:28] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:34:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-09 23:34:29] [step 2/10] create_game_object -> {'name': 'Player', 'path': '/Player'}
+[2025-08-09 23:34:29] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
+[2025-08-09 23:34:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "type not found: CharacterController"
+  }
+}
+[2025-08-09 23:34:29] [loop] exception: add_component failed: {'status': 'error', 'message': 'type not found: CharacterController'}
+[2025-08-09 23:34:29] [mem_append]:
+{
+  "ts": "2025-08-09T23:34:29.209957",
+  "type": "pin",
+  "reason": "exception",
+  "error": "add_component failed: {'status': 'error', 'message': 'type not found: CharacterController'}"
+}
+[2025-08-09 23:34:29] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
