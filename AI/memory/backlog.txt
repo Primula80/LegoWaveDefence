@@ -2335,3 +2335,17 @@
   "error": "open_scene failed: {'status': 'error', 'message': 'scene not found: /Assets/_Game/Scenes/Proto.unity'}"
 }
 [2025-08-10 00:18:17] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:18:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:18:17] [repeat-guard] 'open_scene failed: {'status': 'error', 'message': 'scene not found: /Assets/_Game/Scenes/Proto.unity'}' x1
+[2025-08-10 00:18:21] [planner] calling OpenAI…
+[2025-08-10 00:18:21] [openai] model=gpt-5-mini temp_included=False value=None
