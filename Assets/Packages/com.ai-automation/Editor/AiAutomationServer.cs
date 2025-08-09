@@ -151,6 +151,7 @@ public static class AiAutomationServer
                 case "has_game_object": res = HasGameObject(body); break;
                 case "has_component": res = HasComponent(body); break;
                 case "add_component": res = AddComponent(body); break;
+                case "list_components": res = ListComponents(body); break;
                 case "set_property": res = SetProperty(body); break;
                 case "set_transform": res = SetTransform(body); break;
                 case "create_prefab": res = CreatePrefab(body); break;
@@ -262,6 +263,62 @@ public static class AiAutomationServer
         return JsonOkObj(new { name = go.name, path = GetPath(go.transform) });
     }
 
+    static Type ResolveTypeLoose(string typeSpec)
+    {
+        if (string.IsNullOrEmpty(typeSpec)) return null;
+
+        // If assembly-qualified works, use it
+        var t = Type.GetType(typeSpec, throwOnError: false);
+        if (t != null) return t;
+
+        // Maybe "UnityEngine.CharacterController" (no assembly)
+        t = Type.GetType(typeSpec + ", UnityEngine.PhysicsModule", throwOnError: false);
+        if (t != null) return t;
+
+        // Strip assembly part if present
+        var comma = typeSpec.IndexOf(',');
+        var shortSpec = comma > 0 ? typeSpec.Substring(0, comma).Trim() : typeSpec.Trim();
+        var shortName = shortSpec.Contains(".") ? shortSpec : shortSpec; // could be "CharacterController"
+
+        // Scan all loaded assemblies
+        foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            try
+            {
+                foreach (var type in asm.GetTypes())
+                {
+                    if (type == null) continue;
+                    if (string.Equals(type.FullName, shortSpec, StringComparison.Ordinal)) return type;
+                    if (string.Equals(type.Name, shortSpec, StringComparison.Ordinal)) return type;
+                    if (string.Equals(type.FullName, shortName, StringComparison.Ordinal)) return type;
+                    if (string.Equals(type.Name, shortName, StringComparison.Ordinal)) return type;
+                }
+            }
+            catch { /* dynamic assemblies can throw */ }
+        }
+        return null;
+    }
+
+    static bool GameObjectHasComponentByString(GameObject go, string typeSpec)
+    {
+        if (!go || string.IsNullOrEmpty(typeSpec)) return false;
+        var comma = typeSpec.IndexOf(',');
+        var targetFull = (comma > 0 ? typeSpec.Substring(0, comma) : typeSpec).Trim();           // e.g. UnityEngine.CharacterController
+        var targetShort = targetFull.Contains(".") ? targetFull.Substring(targetFull.LastIndexOf('.') + 1) : targetFull; // CharacterController
+
+        var comps = go.GetComponents<Component>();
+        foreach (var c in comps)
+        {
+            if (!c) continue;
+            var ct = c.GetType();
+            if (ct == null) continue;
+            if (string.Equals(ct.FullName, targetFull, StringComparison.Ordinal)) return true;
+            if (string.Equals(ct.Name, targetShort, StringComparison.Ordinal)) return true;
+        }
+        return false;
+    }
+
+
     static Type ResolveType(string typeSpec)
     {
         if (string.IsNullOrEmpty(typeSpec)) return null;
@@ -316,6 +373,19 @@ public static class AiAutomationServer
 
     [Serializable] class HasGoReq { public string path; }
 
+    // { "path":"/Player" }
+    static string ListComponents(string json)
+    {
+        var r = JsonUtility.FromJson<HasGoReq>(json);
+        var go = GameObject.Find(r?.path);
+        if (!go) return JsonErr($"gameobject not found: {r?.path}");
+        var comps = go.GetComponents<Component>();
+        var names = new System.Collections.Generic.List<string>();
+        foreach (var c in comps) if (c) names.Add(c.GetType().FullName);
+        return JsonOkObj(new { count = names.Count, components = names.ToArray() });
+    }
+
+
     // { "path":"/Player", "type":"CharacterController" }
     static string HasComponent(string json)
     {
@@ -326,30 +396,33 @@ public static class AiAutomationServer
         var go = GameObject.Find(o.path);
         if (!go) return JsonOkObj(new { exists = false });
 
-        var t = ResolveType(o.type) ?? Type.GetType(o.type, throwOnError: false);
-        if (t == null) return JsonOkObj(new { exists = false });
-
-        var c = go.GetComponent(t);
-        return JsonOkObj(new { exists = c != null });
+        var exists = GameObjectHasComponentByString(go, o.type);
+        return JsonOkObj(new { exists });
     }
+
 
 
     // { "path":"/Player", "type":"UnityEngine.CharacterController, UnityEngine.PhysicsModule" }
     static string AddComponent(string json)
     {
         var req = JsonUtility.FromJson<AddCompReq>(json);
-        if (req == null) return JsonErr("bad json");
         var go = GameObject.Find(req.path);
         if (!go) return JsonErr($"gameobject not found: {req.path}");
 
-        var t = ResolveType(req.type);
+        // Loose resolve
+        var t = ResolveTypeLoose(req.type);
         if (t == null) return JsonErr($"type not found: {req.type}");
+
+        // Already present?
+        if (GameObjectHasComponentByString(go, req.type))
+            return JsonOkObj(new { component = t.FullName, alreadyHad = true });
 
         var comp = go.GetComponent(t) ?? go.AddComponent(t);
         EditorUtility.SetDirty(go);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         return JsonOkObj(new { component = comp.GetType().FullName });
     }
+
 
     // { "path":"/Player", "position":[0,1,0], "rotation":[0,0,0], "scale":[1,1,1] }
     static string SetTransform(string json)
@@ -768,6 +841,10 @@ public static class AiAutomationServer
     {
         return "{\"status\":\"ok\",\"data\":" + MiniJson(obj) + "}";
     }
+
+    //static string JsonOkObj(object anon) => $"{{\"status\":\"ok\",\"data\":{JsonUtility.ToJson(new Wrapper(anon))}}}".Replace("{\"v\":", "").TrimEnd('}');
+    //[Serializable] class Wrapper { public object v; public Wrapper(object o) { v = o; } }
+
 
     static string JsonErr(string msg) => $"{{\"status\":\"error\",\"message\":{ToJsonString(msg)}}}";
     static string ToJsonString(string s) => $"\"{(s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"")}\"";
