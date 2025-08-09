@@ -148,6 +148,8 @@ public static class AiAutomationServer
                 case "save_scene": res = SaveScene(); break;
                 case "create_game_object": res = CreateGameObject(body); break;
                 case "ensure_game_object": res = EnsureGameObject(body); break;
+                case "has_game_object": res = HasGameObject(body); break;
+                case "has_component": res = HasComponent(body); break;
                 case "add_component": res = AddComponent(body); break;
                 case "set_property": res = SetProperty(body); break;
                 case "set_transform": res = SetTransform(body); break;
@@ -296,6 +298,41 @@ public static class AiAutomationServer
         }
         return null;
     }
+
+    // { "path":"/Player" }
+    static string HasGameObject(string json)
+    {
+        var o = JsonUtility.FromJson<CreateGoReq>(json);
+        if (o == null || string.IsNullOrEmpty(o.name) && string.IsNullOrEmpty(o.parent) && string.IsNullOrEmpty(o.name))
+        {
+            // accept both {path:"/Player"} and {name:"Player"}
+            var jo = JsonUtility.FromJson<HasGoReq>(json);
+            var p = jo != null ? jo.path : null;
+            bool ok = !string.IsNullOrEmpty(p) && GameObject.Find(p) != null;
+            return JsonOkObj(new { exists = ok });
+        }
+        return JsonErr("has_game_object requires 'path'");
+    }
+
+    [Serializable] class HasGoReq { public string path; }
+
+    // { "path":"/Player", "type":"CharacterController" }
+    static string HasComponent(string json)
+    {
+        var o = JsonUtility.FromJson<AddCompReq>(json);
+        if (o == null || string.IsNullOrEmpty(o.path) || string.IsNullOrEmpty(o.type))
+            return JsonErr("has_component requires 'path' and 'type'");
+
+        var go = GameObject.Find(o.path);
+        if (!go) return JsonOkObj(new { exists = false });
+
+        var t = ResolveType(o.type) ?? Type.GetType(o.type, throwOnError: false);
+        if (t == null) return JsonOkObj(new { exists = false });
+
+        var c = go.GetComponent(t);
+        return JsonOkObj(new { exists = c != null });
+    }
+
 
     // { "path":"/Player", "type":"UnityEngine.CharacterController, UnityEngine.PhysicsModule" }
     static string AddComponent(string json)
