@@ -160,6 +160,7 @@ public static class AiAutomationServer
                 case "run_tests": res = RunTests(body); break;
                 case "set_build_scenes": res = SetBuildScenes(body); break;
                 case "build_player": res = BuildPlayer(body); break;
+                case "get_state": res = GetState(); break;
 
                 default:
                     res = JsonErr($"unknown route: {route}");
@@ -480,6 +481,40 @@ public static class AiAutomationServer
         try { return (BuildTarget)Enum.Parse(typeof(BuildTarget), s, ignoreCase: true); }
         catch { return BuildTarget.StandaloneWindows64; }
     }
+
+    static string GetState()
+    {
+        try
+        {
+            var s = SceneManager.GetActiveScene();
+            string scenePath = s.IsValid() ? s.path : "";
+            string selectionPath = "";
+            if (Selection.activeGameObject != null)
+                selectionPath = GetPath(Selection.activeGameObject.transform);
+            return JsonOkObj(new
+            {
+                activeScene = scenePath,
+                selection = selectionPath,
+                isPlaying = EditorApplication.isPlaying,
+                isCompiling = EditorApplication.isCompiling,
+                isUpdating = EditorApplication.isUpdating
+            });
+        }
+        catch (Exception e) { return JsonErr(e.Message); }
+    }
+
+    // helper to build a scene path like "/Root/Child"
+    static string GetPath(Transform t)
+    {
+        var sb = new System.Text.StringBuilder();
+        while (t != null)
+        {
+            sb.Insert(0, "/" + t.name);
+            t = t.parent;
+        }
+        return sb.ToString();
+    }
+
 
     // ---------- Utils ----------
 
