@@ -395,3 +395,141 @@
     }
   }
 }
+[2025-08-09 23:27:18] [mem_append]:
+{
+  "ts": "2025-08-09T23:27:18.125685",
+  "type": "plan",
+  "session": "1b053c06",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "steps": 10
+}
+[2025-08-09 23:27:18] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:27:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-09 23:27:18] [plan]:
+{
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "rationale": "Use the existing stored Proto scene path and Unity Editor API operations to perform small, verifiable steps: open the scene, create and configure the Player GameObject, save, configure the build scenes, run edit-mode tests for verification, then make a Windows development build. Keep each editor operation atomic so results can be checked and any failure pinned.",
+  "steps": [
+    {
+      "op": "mem_kv_get",
+      "args": [
+        "scene.Proto"
+      ],
+      "comment": "Retrieve the authoritative Proto scene path from memory so we don't guess asset locations. Result will be used by subsequent steps as ${scenePath}."
+    },
+    {
+      "op": "open_scene",
+      "args": [
+        "${scene.Proto}"
+      ],
+      "comment": "Open the Proto scene. Uses the path returned by mem_kv_get above."
+    },
+    {
+      "op": "create_game_object",
+      "args": [
+        "Player"
+      ],
+      "comment": "Create a top-level GameObject named 'Player' in the open scene. The executor should return a reference/path for this object as ${playerGO}."
+    },
+    {
+      "op": "add_component",
+      "args": [
+        "${playerGO}",
+        "CharacterController"
+      ],
+      "comment": "Add a CharacterController component to the Player GameObject. Use the create_game_object result reference as the target."
+    },
+    {
+      "op": "set_transform",
+      "args": [
+        "${playerGO}",
+        [
+          0,
+          1,
+          0
+        ],
+        null,
+        null
+      ],
+      "comment": "Move the Player GameObject to position (0,1,0). Leave rotation and scale unchanged (null means no change)."
+    },
+    {
+      "op": "save_scene",
+      "args": [],
+      "comment": "Save the currently open scene (Proto) so the Player GameObject and component changes are persisted."
+    },
+    {
+      "op": "set_build_scenes",
+      "args": [
+        [
+          "${scene.Proto}"
+        ]
+      ],
+      "comment": "Set the build settings to include only the Proto scene. Uses the same authoritative path from memory."
+    },
+    {
+      "op": "run_tests",
+      "args": [
+        "editmode",
+        300
+      ],
+      "comment": "Run edit-mode tests to verify project health before building. Timeout 300s. If tests fail, the run harness should halt per verification policy."
+    },
+    {
+      "op": "build_player",
+      "args": [
+        "Builds/Win64/Proto/Proto.exe",
+        "StandaloneWindows64",
+        true
+      ],
+      "comment": "Create a development Windows build (StandaloneWindows64) at the project's default location. Marks it as a dev build (development=true)."
+    },
+    {
+      "op": "mem_kv_set",
+      "args": [
+        "build.last_output",
+        "Builds/Win64/Proto/Proto.exe"
+      ],
+      "comment": "Record the build output path so subsequent steps or audits can find the produced executable."
+    }
+  ]
+}
+[2025-08-09 23:27:18] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_get
+[2025-08-09 23:27:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "mem_kv_get requires 'key'"
+  }
+}
+[2025-08-09 23:27:18] [loop] exception: mem_kv_get failed: {'status': 'error', 'message': "mem_kv_get requires 'key'"}
+[2025-08-09 23:27:18] [mem_append]:
+{
+  "ts": "2025-08-09T23:27:18.319180",
+  "type": "pin",
+  "reason": "exception",
+  "error": "mem_kv_get failed: {'status': 'error', 'message': \"mem_kv_get requires 'key'\"}"
+}
+[2025-08-09 23:27:18] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:27:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
