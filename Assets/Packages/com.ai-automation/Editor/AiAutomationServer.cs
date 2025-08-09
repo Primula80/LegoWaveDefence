@@ -14,7 +14,8 @@ using UnityEngine.SceneManagement;
 public static class AiAutomationServer
 {
     // CONFIG
-    private const string k_Prefix = "http://127.0.0.1:17890/";
+    private const string k_Prefix127 = "http://127.0.0.1:17890/";      // CHANGED: split prefixes
+    private const string k_PrefixLocalhost = "http://localhost:17890/"; // CHANGED: add localhost
     private const string k_HeaderToken = "X-AI-Token";
     private static readonly string k_Token =
         Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN") ?? "CHANGE_ME";
@@ -40,17 +41,20 @@ public static class AiAutomationServer
     {
         Debug.Log("AI_AUTOMATION_TOKEN=" + Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN"));
 
-
         try
         {
             if (_listener != null) return;
             _listener = new HttpListener();
-            _listener.Prefixes.Add(k_Prefix);
+
+            // CHANGED: support both hosts (helps when Host header is localhost)
+            _listener.Prefixes.Add(k_Prefix127);
+            _listener.Prefixes.Add(k_PrefixLocalhost);
+
             _listener.Start();
 
             _thread = new Thread(Loop) { IsBackground = true };
             _thread.Start();
-            Debug.Log($"[AI Server] Listening at {k_Prefix}");
+            Debug.Log($"[AI Server] Listening at {k_Prefix127} (and {k_PrefixLocalhost})"); // CHANGED
         }
         catch (Exception e) { Debug.LogError($"[AI Server] Start failed: {e}"); Stop(); }
     }
@@ -68,13 +72,38 @@ public static class AiAutomationServer
     {
         while (_listener != null && _listener.IsListening)
         {
+            HttpListenerContext ctx = null;
             try
             {
-                var ctx = _listener.GetContext();
-                // Marshal to main thread for all Unity API calls
-                EditorApplication.delayCall += () => Handle(ctx);
+                ctx = _listener.GetContext();
+
+                // CHANGED: Fast-path /ping on the background thread (no Unity API).
+                var route = ctx.Request?.Url?.AbsolutePath?.Trim('/')?.ToLowerInvariant() ?? "";
+                if (route == "ping")
+                {
+                    if (ctx.Request.Headers[k_HeaderToken] != k_Token)
+                    {
+                        Write(ctx, 401, JsonErr("unauthorized")); // quick auth error
+                    }
+                    else
+                    {
+                        Write(ctx, 200, JsonOk("pong"));          // instant pong
+                    }
+                    continue; // do not marshal to main thread
+                }
+
+                // For all other routes, marshal to main thread (Unity API usage).
+                var captured = ctx;
+                EditorApplication.delayCall += () => Handle(captured);
             }
-            catch { /* listener closed */ }
+            catch (Exception ex)
+            {
+                if (ctx != null)
+                {
+                    try { Write(ctx, 500, JsonErr(ex.Message)); } catch { }
+                }
+                // listener may have been closed; swallow and loop
+            }
         }
     }
 
@@ -90,13 +119,15 @@ public static class AiAutomationServer
             }
 
             var route = ctx.Request.Url.AbsolutePath.Trim('/').ToLowerInvariant();
+
             string body = "";
+            // NOTE: reading body here is fine; Unity main thread now
             using (var reader = new StreamReader(ctx.Request.InputStream, ctx.Request.ContentEncoding))
                 body = reader.ReadToEnd();
 
             string res = route switch
             {
-                "ping" => JsonOk("pong"),
+                // "ping" is already handled in Loop (fast-path)
                 "open_scene" => OpenScene(body),
                 "save_scene" => SaveScene(),
                 "create_game_object" => CreateGameObject(body),
@@ -114,7 +145,7 @@ public static class AiAutomationServer
         }
         catch (Exception e)
         {
-            Write(ctx, 500, JsonErr(e.ToString()));
+            try { Write(ctx, 500, JsonErr(e.ToString())); } catch { }
         }
     }
 
@@ -260,14 +291,31 @@ public static class AiAutomationServer
 
     // ---- utils ----
 
+    // CHANGED: write ContentLength, flush, close stream & response reliably
     static void Write(HttpListenerContext ctx, int code, string body)
     {
-        var bytes = Encoding.UTF8.GetBytes(body);
-        ctx.Response.StatusCode = code;
-        ctx.Response.ContentType = "application/json";
-        ctx.Response.ContentEncoding = Encoding.UTF8;
-        ctx.Response.OutputStream.Write(bytes, 0, bytes.Length);
-        ctx.Response.Close();
+        try
+        {
+            var resp = ctx.Response;
+            var payload = body ?? "";
+            var bytes = Encoding.UTF8.GetBytes(payload);
+            resp.StatusCode = code;
+            resp.ContentType = "application/json; charset=utf-8";
+            resp.ContentEncoding = Encoding.UTF8;
+            resp.ContentLength64 = bytes.LongLength;
+            using (var os = resp.OutputStream)
+            {
+                os.Write(bytes, 0, bytes.Length);
+                os.Flush();
+            }
+            resp.Close();
+        }
+        catch (ObjectDisposedException) { /* client closed early; ignore */ }
+        catch (Exception e)
+        {
+            Debug.LogError("[AI Server] Write error: " + e.Message);
+            try { ctx.Response.Close(); } catch { }
+        }
     }
 
     static void TryAutoCommit(string message)
