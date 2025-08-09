@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -145,6 +147,7 @@ public static class AiAutomationServer
                 case "open_scene": res = OpenScene(body); break;
                 case "save_scene": res = SaveScene(); break;
                 case "create_game_object": res = CreateGameObject(body); break;
+                case "ensure_game_object": res = EnsureGameObject(body); break;
                 case "add_component": res = AddComponent(body); break;
                 case "set_property": res = SetProperty(body); break;
                 case "set_transform": res = SetTransform(body); break;
@@ -152,7 +155,7 @@ public static class AiAutomationServer
                 case "link_reference": res = LinkReference(body); break;
                 case "execute_menu_item": res = ExecuteMenuItem(body); break;
 
-                // New endpoints for orchestrator
+                // Authoring/lookup (lets the model add new endpoints & search)
                 case "write_file": res = WriteFile(body); break;
                 case "search_assets": res = SearchAssets(body); break;
 
@@ -176,7 +179,6 @@ public static class AiAutomationServer
 
             Write(ctx, 200, res);
 
-            // Optional auto-commit (ignore memory & diagnostic routes)
             if (!route.StartsWith("mem_") && route != "get_console" && route != "run_tests" && route != "index_project")
                 TryAutoCommit($"AI:{route}");
         }
@@ -199,7 +201,7 @@ public static class AiAutomationServer
             var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(req.path);
             if (sceneAsset == null) return JsonErr($"scene not found: {req.path}");
 
-            // Save dirty scenes to avoid modal prompts
+            // autosave dirty
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
                 var sc = SceneManager.GetSceneAt(i);
@@ -236,14 +238,76 @@ public static class AiAutomationServer
         return JsonOkObj(new { name = go.name, path = "/" + go.name });
     }
 
+    // { "name":"Player", "parent":"/Root" } -> ensures exists, returns path
+    static string EnsureGameObject(string json)
+    {
+        var req = JsonUtility.FromJson<CreateGoReq>(json);
+        if (req == null || string.IsNullOrEmpty(req.name)) return JsonErr("missing 'name'");
+
+        var path = "/" + req.name;
+        var go = GameObject.Find(path) ?? GameObject.Find(req.name);
+        if (!go)
+        {
+            go = new GameObject(req.name);
+            if (!string.IsNullOrEmpty(req.parent))
+            {
+                var parent = GameObject.Find(req.parent);
+                if (parent) go.transform.SetParent(parent.transform, false);
+            }
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        }
+        Selection.activeGameObject = go;
+        return JsonOkObj(new { name = go.name, path = GetPath(go.transform) });
+    }
+
+    static Type ResolveType(string typeSpec)
+    {
+        if (string.IsNullOrEmpty(typeSpec)) return null;
+
+        if (typeSpec.Contains(","))
+        {
+            var t0 = Type.GetType(typeSpec, throwOnError: false);
+            if (t0 != null) return t0;
+        }
+
+        string[] guesses = new[]{
+            $"UnityEngine.{typeSpec}, UnityEngine",
+            $"UnityEngine.{typeSpec}, UnityEngine.CoreModule",
+            $"UnityEngine.{typeSpec}, UnityEngine.PhysicsModule",
+            $"UnityEngine.{typeSpec}, UnityEngine.UI",
+            typeSpec
+        };
+        foreach (var g in guesses)
+        {
+            var t = Type.GetType(g, throwOnError: false);
+            if (t != null) return t;
+        }
+
+        foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            try
+            {
+                foreach (var t in asm.GetTypes())
+                {
+                    if (t.Name == typeSpec || t.FullName == typeSpec) return t;
+                }
+            }
+            catch { }
+        }
+        return null;
+    }
+
     // { "path":"/Player", "type":"UnityEngine.CharacterController, UnityEngine.PhysicsModule" }
     static string AddComponent(string json)
     {
         var req = JsonUtility.FromJson<AddCompReq>(json);
+        if (req == null) return JsonErr("bad json");
         var go = GameObject.Find(req.path);
         if (!go) return JsonErr($"gameobject not found: {req.path}");
-        var t = Type.GetType(req.type);
+
+        var t = ResolveType(req.type);
         if (t == null) return JsonErr($"type not found: {req.type}");
+
         var comp = go.GetComponent(t) ?? go.AddComponent(t);
         EditorUtility.SetDirty(go);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
@@ -286,7 +350,7 @@ public static class AiAutomationServer
         var req = JsonUtility.FromJson<SetPropReq>(json);
         var go = GameObject.Find(req.path);
         if (!go) return JsonErr($"gameobject not found: {req.path}");
-        var t = Type.GetType(req.component);
+        var t = ResolveType(req.component) ?? Type.GetType(req.component, throwOnError: false);
         if (t == null) return JsonErr($"type not found: {req.component}");
         var comp = go.GetComponent(t);
         if (!comp) return JsonErr($"component missing: {req.component}");
@@ -315,7 +379,7 @@ public static class AiAutomationServer
         var sourceGo = GameObject.Find(req.source);
         if (!targetGo) return JsonErr($"target not found: {req.target}");
         if (!sourceGo) return JsonErr($"source not found: {req.source}");
-        var t = Type.GetType(req.component);
+        var t = ResolveType(req.component) ?? Type.GetType(req.component, throwOnError: false);
         if (t == null) return JsonErr($"type not found: {req.component}");
         var comp = targetGo.GetComponent(t);
         if (!comp) return JsonErr($"component missing: {req.component}");
@@ -341,9 +405,9 @@ public static class AiAutomationServer
         return ok ? JsonOkObj(new { ok = true }) : JsonErr($"menu failed: {req.menu}");
     }
 
-    // ---------- New utility endpoints ----------
+    // ---------- Authoring/Lookup ----------
 
-    // write_file
+    // write_file: lets the planner create new Editor endpoints or utilities
     // { "relPath":"Assets/Packages/com.ai-automation/Editor/Generated/MyRoute.cs",
     //   "contents":"<string>", OR "contentsBase64":"<b64>", "overwrite":true }
     static string WriteFile(string json)
@@ -368,7 +432,7 @@ public static class AiAutomationServer
         return JsonOkObj(new { path = Rel(abs) });
     }
 
-    // search_assets
+    // search_assets: cheap on-demand path lookup
     // { "query":"Player", "type":"prefab|scene|script|mat|shader|any", "limit":50 }
     static string SearchAssets(string json)
     {
@@ -530,7 +594,7 @@ public static class AiAutomationServer
 
         Directory.CreateDirectory(Path.GetDirectoryName(req.outputPath));
         var r = BuildPipeline.BuildPlayer(opts);
-        bool ok = r.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded;
+        bool ok = r.summary.result == BuildResult.Succeeded;
 
         return JsonOkObj(new
         {
@@ -676,7 +740,8 @@ public static class AiAutomationServer
         if (o == null) return "null";
         if (o is string s) return ToJsonString(s);
         if (o is bool b) return b ? "true" : "false";
-        if (o is int || o is long || o is float || o is double || o is decimal) return Convert.ToString(o, System.Globalization.CultureInfo.InvariantCulture);
+        if (o is int || o is long || o is float || o is double || o is decimal)
+            return Convert.ToString(o, System.Globalization.CultureInfo.InvariantCulture);
         if (o is Array arr)
         {
             var parts = new List<string>();
