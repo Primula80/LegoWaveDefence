@@ -2815,3 +2815,93 @@
   "git_head": "098c5d200b6db594dd9b92d4b30a685714bdee01"
 }
 [2025-08-10 00:31:10] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:31:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:31:11] [step 6/10] save_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-10 00:31:11] [HTTP → UNITY] POST http://127.0.0.1:17890/run_tests
+[2025-08-10 00:31:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "inconclusive": 0,
+        "skipped": 0
+      }
+    }
+  }
+}
+[2025-08-10 00:31:11] [mem_append]:
+{
+  "ts": "2025-08-10T00:31:11.222947",
+  "type": "step",
+  "op": "run_tests",
+  "args": {
+    "note": "run edit-mode tests and halt if they fail per verification policy",
+    "mode": "EditMode",
+    "timeoutSec": 120
+  },
+  "result": {
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "skipped": 0
+    }
+  },
+  "duration_s": 0.15,
+  "git_head": "d3983f0d8ef88023e334b27017f0220344f056d4"
+}
+[2025-08-10 00:31:11] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:31:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:31:11] [step 7/10] run_tests -> {'summary': {'passed': 0, 'failed': 0, 'inconclusive': 0, 'skipped': 0}}
+[2025-08-10 00:31:11] [HTTP → UNITY] POST http://127.0.0.1:17890/set_build_scenes
+[2025-08-10 00:31:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 1
+    }
+  }
+}
+[2025-08-10 00:31:11] [mem_append]:
+{
+  "ts": "2025-08-10T00:31:11.529439",
+  "type": "step",
+  "op": "set_build_scenes",
+  "args": {
+    "scenePaths": [
+      "Assets/_Game/Scenes/Proto.unity"
+    ]
+  },
+  "result": {
+    "count": 1
+  },
+  "duration_s": 0.15,
+  "git_head": "d3983f0d8ef88023e334b27017f0220344f056d4"
+}
+[2025-08-10 00:31:11] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
