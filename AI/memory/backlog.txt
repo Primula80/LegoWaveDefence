@@ -5590,3 +5590,43 @@
   "git_head": "a670d11eff857c9b8d186c2c25237bc910ba2b9b"
 }
 [2025-08-10 01:29:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 01:29:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 01:29:06] [step 6/8] save_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-10 01:29:06] [HTTP → UNITY] POST http://127.0.0.1:17890/set_build_scenes
+[2025-08-10 01:29:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 1
+    }
+  }
+}
+[2025-08-10 01:29:06] [mem_append]:
+{
+  "ts": "2025-08-10T01:29:06.417855",
+  "type": "step",
+  "op": "set_build_scenes",
+  "args": {
+    "scenePaths": [
+      "Assets/_Game/Scenes/Proto.unity"
+    ]
+  },
+  "result": {
+    "count": 1
+  },
+  "duration_s": 0.14,
+  "git_head": "f13e01d6b162109a7b2b06dadbe4cc40d523b10b"
+}
+[2025-08-10 01:29:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
