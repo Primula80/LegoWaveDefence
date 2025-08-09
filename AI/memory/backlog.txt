@@ -5172,3 +5172,29 @@
   }
 }
 [2025-08-10 01:29:02] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 01:29:02] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 01:29:02] [planner_notes]:
+[
+  "Using scene path: Assets/_Game/Scenes/Proto.unity (from brief).",
+  "Created GameObject referenced by name 'Player' for subsequent ops.",
+  "Build output: Builds/Win64/Proto/Proto.exe, target StandaloneWindows64, development build = true.",
+  "If add_component('Player','CharacterController') fails twice (type resolution), return with a pin and propose a minimal AiRoute to add the component via explicit Editor API."
+]
+[2025-08-10 01:29:02] [mem_append]:
+{
+  "ts": "2025-08-10T01:29:02.620497",
+  "type": "plan",
+  "session": "fd396107",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "steps": 8
+}
+[2025-08-10 01:29:02] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
