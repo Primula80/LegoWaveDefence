@@ -14,8 +14,8 @@ using UnityEngine.SceneManagement;
 public static class AiAutomationServer
 {
     // CONFIG
-    private const string k_Prefix127 = "http://127.0.0.1:17890/";      // CHANGED: split prefixes
-    private const string k_PrefixLocalhost = "http://localhost:17890/"; // CHANGED: add localhost
+    private const string k_Prefix127 = "http://127.0.0.1:17890/";
+    private const string k_PrefixLocalhost = "http://localhost:17890/";
     private const string k_HeaderToken = "X-AI-Token";
     private static readonly string k_Token =
         Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN") ?? "CHANGE_ME";
@@ -40,23 +40,25 @@ public static class AiAutomationServer
     static void Start()
     {
         Debug.Log("AI_AUTOMATION_TOKEN=" + Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN"));
-
         try
         {
             if (_listener != null) return;
-            _listener = new HttpListener();
 
-            // CHANGED: support both hosts (helps when Host header is localhost)
+            _listener = new HttpListener();
             _listener.Prefixes.Add(k_Prefix127);
             _listener.Prefixes.Add(k_PrefixLocalhost);
-
             _listener.Start();
 
             _thread = new Thread(Loop) { IsBackground = true };
             _thread.Start();
-            Debug.Log($"[AI Server] Listening at {k_Prefix127} (and {k_PrefixLocalhost})"); // CHANGED
+
+            Debug.Log($"[AI Server] Listening at {k_Prefix127} (and {k_PrefixLocalhost})");
         }
-        catch (Exception e) { Debug.LogError($"[AI Server] Start failed: {e}"); Stop(); }
+        catch (Exception e)
+        {
+            Debug.LogError($"[AI Server] Start failed: {e}");
+            Stop();
+        }
     }
 
     static void Stop()
@@ -77,32 +79,25 @@ public static class AiAutomationServer
             {
                 ctx = _listener.GetContext();
 
-                // CHANGED: Fast-path /ping on the background thread (no Unity API).
+                // Fast-path /ping on background thread (no Unity API)
                 var route = ctx.Request?.Url?.AbsolutePath?.Trim('/')?.ToLowerInvariant() ?? "";
                 if (route == "ping")
                 {
                     if (ctx.Request.Headers[k_HeaderToken] != k_Token)
-                    {
-                        Write(ctx, 401, JsonErr("unauthorized")); // quick auth error
-                    }
+                        Write(ctx, 401, JsonErr("unauthorized"));
                     else
-                    {
-                        Write(ctx, 200, JsonOk("pong"));          // instant pong
-                    }
+                        Write(ctx, 200, JsonOk("pong"));
                     continue; // do not marshal to main thread
                 }
 
-                // For all other routes, marshal to main thread (Unity API usage).
+                // Everything else goes to main thread for Unity API access
                 var captured = ctx;
                 EditorApplication.delayCall += () => Handle(captured);
             }
             catch (Exception ex)
             {
-                if (ctx != null)
-                {
-                    try { Write(ctx, 500, JsonErr(ex.Message)); } catch { }
-                }
-                // listener may have been closed; swallow and loop
+                if (ctx != null) { try { Write(ctx, 500, JsonErr(ex.Message)); } catch { } }
+                // swallow and continue loop (listener may have been stopped)
             }
         }
     }
@@ -111,6 +106,13 @@ public static class AiAutomationServer
     {
         try
         {
+            // Quick busy check to avoid hangs during import/compile/reload
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            {
+                Write(ctx, 503, JsonErr("busy: compiling/reloading"));
+                return;
+            }
+
             // Auth
             if (ctx.Request.Headers[k_HeaderToken] != k_Token)
             {
@@ -121,13 +123,19 @@ public static class AiAutomationServer
             var route = ctx.Request.Url.AbsolutePath.Trim('/').ToLowerInvariant();
 
             string body = "";
-            // NOTE: reading body here is fine; Unity main thread now
-            using (var reader = new StreamReader(ctx.Request.InputStream, ctx.Request.ContentEncoding))
+            using (var reader = new StreamReader(
+                       ctx.Request.InputStream,
+                       ctx.Request.ContentEncoding ?? Encoding.UTF8,
+                       detectEncodingFromByteOrderMarks: true,
+                       bufferSize: 8192,
+                       leaveOpen: false))
+            {
                 body = reader.ReadToEnd();
+            }
 
             string res = route switch
             {
-                // "ping" is already handled in Loop (fast-path)
+                // "ping" handled in Loop
                 "open_scene" => OpenScene(body),
                 "save_scene" => SaveScene(),
                 "create_game_object" => CreateGameObject(body),
@@ -154,10 +162,33 @@ public static class AiAutomationServer
     // { "path":"Assets/_Game/Scenes/Proto.unity" }
     static string OpenScene(string json)
     {
-        var req = JsonUtility.FromJson<OpenSceneReq>(json);
-        if (!File.Exists(req.path)) return JsonErr($"scene not found: {req.path}");
-        var scene = EditorSceneManager.OpenScene(req.path, OpenSceneMode.Single);
-        return JsonOk(scene.path);
+        try
+        {
+            var req = string.IsNullOrEmpty(json) ? new OpenSceneReq() : JsonUtility.FromJson<OpenSceneReq>(json);
+            if (req == null || string.IsNullOrEmpty(req.path))
+                return JsonErr("missing 'path'");
+
+            if (!File.Exists(req.path))
+                return JsonErr($"scene not found: {req.path}");
+
+            // Save dirty scenes to avoid modal prompt blocking request
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var sc = SceneManager.GetSceneAt(i);
+                if (sc.IsValid() && sc.isDirty)
+                {
+                    EditorSceneManager.SaveOpenScenes();
+                    break;
+                }
+            }
+
+            var scene = EditorSceneManager.OpenScene(req.path, OpenSceneMode.Single);
+            return JsonOk(scene.path);
+        }
+        catch (Exception e)
+        {
+            return JsonErr(e.Message);
+        }
     }
 
     static string SaveScene()
@@ -291,7 +322,6 @@ public static class AiAutomationServer
 
     // ---- utils ----
 
-    // CHANGED: write ContentLength, flush, close stream & response reliably
     static void Write(HttpListenerContext ctx, int code, string body)
     {
         try
