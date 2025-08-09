@@ -2012,3 +2012,43 @@
   "git_head": "022e85035c0b1c91e7ea2019bc0cb54c6e21266d"
 }
 [2025-08-09 23:35:15] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-09 23:35:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-09 23:35:15] [step 1/9] open_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-09 23:35:15] [HTTP → UNITY] POST http://127.0.0.1:17890/create_game_object
+[2025-08-09 23:35:16] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-09 23:35:16] [mem_append]:
+{
+  "ts": "2025-08-09T23:35:16.056069",
+  "type": "step",
+  "op": "create_game_object",
+  "args": {
+    "name": "Player"
+  },
+  "result": {
+    "name": "Player",
+    "path": "/Player"
+  },
+  "duration_s": 0.15,
+  "git_head": "de8ccf163c423f6b497b7b85206596c8c8fc8a2c"
+}
+[2025-08-09 23:35:16] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
