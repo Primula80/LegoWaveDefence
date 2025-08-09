@@ -2952,3 +2952,191 @@
   "git_head": "414bcff76797a4cd57a2244069a4aa1660da3207"
 }
 [2025-08-10 00:32:26] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:32:26] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:32:26] [step 9/10] build_player -> {'success': True, 'result': 'Succeeded', 'totalSize': {}, 'outputPath': 'Builds/Win64/Proto/Proto.exe'}
+[2025-08-10 00:32:26] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-10 00:32:26] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      }
+    }
+  }
+}
+[2025-08-10 00:32:26] [mem_append]:
+{
+  "ts": "2025-08-10T00:32:26.451785",
+  "type": "step",
+  "op": "get_console",
+  "args": {
+    "note": "check for any build-time errors",
+    "limit": 200,
+    "level": "Error"
+  },
+  "result": {
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "logs": 0
+    }
+  },
+  "duration_s": 0.11,
+  "git_head": "8339d51b52a16949505b0ff8c03bbdd19c57098a"
+}
+[2025-08-10 00:32:26] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:32:26] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:32:26] [step 10/10] get_console -> {'summary': {'errors': 0, 'warnings': 0, 'logs': 0}}
+[2025-08-10 00:32:26] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-10 00:32:26] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      }
+    }
+  }
+}
+[2025-08-10 00:32:26] [HTTP → UNITY] POST http://127.0.0.1:17890/run_tests
+[2025-08-10 00:32:27] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "inconclusive": 0,
+        "skipped": 0
+      }
+    }
+  }
+}
+[2025-08-10 00:32:27] [mem_append]:
+{
+  "ts": "2025-08-10T00:32:27.089106",
+  "type": "verify",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "console": {
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "logs": 0
+    }
+  },
+  "tests": {
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "skipped": 0
+    }
+  },
+  "git_head": "8339d51b52a16949505b0ff8c03bbdd19c57098a"
+}
+[2025-08-10 00:32:27] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:32:27] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:32:27] [git] pushing ai/20250809
+[2025-08-10 00:32:31] [mem_append]:
+{
+  "ts": "2025-08-10T00:32:31.879578",
+  "type": "pin",
+  "reason": "push_failed",
+  "error": "'cp932' codec can't decode byte 0x94 in position 273: illegal multibyte sequence"
+}
+[2025-08-10 00:32:31] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:32:31] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:32:31] [git] push failed: 'cp932' codec can't decode byte 0x94 in position 273: illegal multibyte sequence
+[2025-08-10 00:32:31] [github PR create]:
+{
+  "title": "[AI] Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build. (ai/20250809)",
+  "head": "ai/20250809",
+  "base": "main",
+  "body": "Automated changes by the AI orchestrator.\n\nSee `AI/memory/journal.jsonl` for step logs and pins."
+}
+[2025-08-10 00:32:32] [github PR resp]:
+{
+  "message": "Validation Failed",
+  "errors": [
+    {
+      "resource": "PullRequest",
+      "field": "head",
+      "code": "invalid"
+    }
+  ],
+  "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
+  "status": "422"
+}
+[2025-08-10 00:32:32] [mem_append]:
+{
+  "ts": "2025-08-10T00:32:32.892440",
+  "type": "pin",
+  "reason": "pr_failed",
+  "error": "422 Client Error: Unprocessable Entity for url: https://api.github.com/repos/Primula80/LegoWaveDefence/pulls"
+}
+[2025-08-10 00:32:32] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 00:32:32] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 00:32:32] [github] PR failed: 422 Client Error: Unprocessable Entity for url: https://api.github.com/repos/Primula80/LegoWaveDefence/pulls
+[2025-08-10 00:32:33] [planner] calling OpenAI…
+[2025-08-10 00:32:33] [openai] model=gpt-5-mini temp_included=False value=None
