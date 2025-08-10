@@ -17221,3 +17221,26 @@
   "git_head": "fe847a56d5952f16e1b204f15bcc328db30b3b2a"
 }
 [2025-08-11 00:08:44] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:08:44] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:08:44] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 00:08:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Tests/PlayMode/PlayModeTests.asmdef"
+    }
+  }
+}
+[2025-08-11 00:08:45] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
