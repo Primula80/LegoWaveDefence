@@ -22617,3 +22617,12 @@
   }
 }
 [2025-08-11 00:57:47] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: RunnerController'}, retry 1/5
+[2025-08-11 00:57:48] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "type not found: RunnerController"
+  }
+}
+[2025-08-11 00:57:48] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: RunnerController'}, retry 2/5
