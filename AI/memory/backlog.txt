@@ -20480,3 +20480,14 @@
   }
 }
 [2025-08-11 00:12:18] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: TrackSpawner'}, retry 5/5
+[2025-08-11 00:12:20] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:12:20] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
