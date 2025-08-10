@@ -26615,3 +26615,22 @@
 [2025-08-11 01:44:21] [repeat-guard] 'add_component failed: None' x1
 [2025-08-11 01:44:25] [planner] calling OpenAI…
 [2025-08-11 01:44:25] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-11 01:45:12] [planner] OpenAI responded
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:45:12] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-11 01:45:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 01:45:12] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
