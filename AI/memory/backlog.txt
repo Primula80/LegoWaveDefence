@@ -9727,3 +9727,30 @@
   }
 }
 [2025-08-10 22:34:26] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 22:34:26] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 22:34:26] [planner_notes]:
+[
+  "Opening Proto.unity first satisfies the policy to open scenes before mutation.",
+  "ensure_game_object used (not create_game_object) to avoid duplication for /Player.",
+  "add_component CharacterController is idempotent per executor rules; it will be skipped if present.",
+  "create_prefab will skip overwriting if destination asset already exists per policy.",
+  "If any operation errors repeatedly, replan and consider adding a minimal AiRoute to inspect scene hierarchy."
+]
+[2025-08-10 22:34:26] [mem_append]:
+{
+  "ts": "2025-08-10T22:34:26.679298",
+  "type": "plan",
+  "session": "b1fced4e",
+  "goal": "Create",
+  "steps": 8
+}
+[2025-08-10 22:34:26] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
