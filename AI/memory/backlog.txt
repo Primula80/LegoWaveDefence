@@ -23193,3 +23193,121 @@
   }
 }
 [2025-08-11 01:27:08] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:09] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:09] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:09] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:09] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:09] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:09] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:09] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:09] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:09] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:10] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:10] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:10] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:10] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:10] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:10] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:10] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:10] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:10] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:10] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:10] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:10] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": ""
+  }
+}
+[2025-08-11 01:27:11] [unity_post:wait_compilation] error wait_compilation failed: {'status': 'error', 'message': ''}, retry 1/1
+[2025-08-11 01:27:15] [mem_append]:
+{
+  "ts": "2025-08-11T01:27:15.563612",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+    "contents": "using UnityEngine;\n\n[RequireComponent(typeof(CharacterController))]\npublic class PlayerController : MonoBehaviour {\n    public float forwardSpeed = 6f;\n    public float strafeSpeed = 6f;\n    private CharacterController cc;\n\n    void Awake(){\n        cc = GetComponent<CharacterController>();\n        gameObject.tag = \"Player\";\n    }\n\n    void Update(){\n        // continuous forward motion\n        Vector3 forward = Vector3.forward * forwardSpeed * Time.deltaTime;\n        // simple left/right control\n        float h = Input.GetAxis(\"Horizontal\");\n        Vector3 right = Vector3.right * h * strafeSpeed * Time.deltaTime;\n        // apply movement via CharacterController\n        cc.Move(forward + right);\n    }\n}\n"
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/PlayerController.cs"
+  },
+  "durati ... (truncated)
+[2025-08-11 01:27:15] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:27:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:27:17] [step 1/44] write_file -> {'path': 'Assets/_Game/Scripts/PlayerController.cs'}
+[2025-08-11 01:27:17] waiting for compile...
+[2025-08-11 01:27:17] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:27:17] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
