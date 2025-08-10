@@ -32909,3 +32909,118 @@
   }
 }
 [2025-08-11 02:44:41] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:44:42] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:42] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:44:42] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:42] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:44:43] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:43] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:44:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:45] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:44:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:47] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:44:50] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_get
+[2025-08-11 02:44:50] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": ""
+  }
+}
+[2025-08-11 02:44:50] [mem_kv_get] recent_files -> 
+[2025-08-11 02:44:50] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:44:50] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:50] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:44:50] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:50] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:44:52] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:52] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:44:53] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:53] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:44:55] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:44:55] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:45:01] [planner:step] requesting up to 6 steps for m1…
+[2025-08-11 02:45:01] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-11 02:45:10] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-11 02:45:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 02:45:10] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
