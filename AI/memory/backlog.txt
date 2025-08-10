@@ -14582,3 +14582,24 @@
   }
 }
 [2025-08-10 23:26:29] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:26:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:26:29] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:26:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)"
+  }
+}
+[2025-08-10 23:26:29] [retry:write_file] attempt 1 failed: write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}
