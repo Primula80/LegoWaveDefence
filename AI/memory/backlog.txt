@@ -24978,3 +24978,15 @@
   ]
 }
 [2025-08-11 01:28:33] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 01:28:33] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 01:28:33] [verify:add_component] 'UnityEngine.SphereCollider, UnityEngine.PhysicsModule' still missing on /CoinPrefab; final ensure+retry
+[2025-08-11 01:28:33] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
