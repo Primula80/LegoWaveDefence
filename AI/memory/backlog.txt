@@ -24615,3 +24615,38 @@
   "git_head": "b12077afad9b41775882be57839621f919f1656c"
 }
 [2025-08-11 01:28:28] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:28:28] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:28:28] [step 9/44] add_component -> {'component': 'UnityEngine.CharacterController'}
+[2025-08-11 01:28:28] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-11 01:28:28] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 01:28:28] [skip] create_game_object('Player') — already exists
+[2025-08-11 01:28:28] [mem_append]:
+{
+  "ts": "2025-08-11T01:28:28.816932",
+  "type": "skip",
+  "op": "create_game_object",
+  "reason": "exists",
+  "args": {
+    "name": "Player"
+  }
+}
+[2025-08-11 01:28:28] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
