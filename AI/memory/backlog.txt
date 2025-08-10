@@ -31424,3 +31424,30 @@
   }
 }
 [2025-08-11 02:07:05] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:07:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 02:07:06] [mem_append]:
+{
+  "ts": "2025-08-11T02:07:06.106920",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Runner/Coin.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n  public class Coin : MonoBehaviour {\n    public int value = 1;\n    public float rotateSpeed = 90f;\n    void Update() {\n      transform.Rotate(0f, rotateSpeed * Time.deltaTime, 0f, Space.World);\n    }\n  }\n}\n",
+    "overwrite": false
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Runner/Coin.cs"
+  },
+  "duration_s": 0.98,
+  "git_head": "e3fc39490a579fba2f3d60adf8ad9c5c104dd23f"
+}
+[2025-08-11 02:07:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
