@@ -13741,3 +13741,28 @@
   "git_head": "2f83efef5bb5c13698890e1e34566309eb5a7624"
 }
 [2025-08-10 23:24:12] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:12] [step 11/37] add_component -> {'component': 'UnityEngine.CharacterController'}
+[2025-08-10 23:24:12] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-10 23:24:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-10 23:24:12] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
