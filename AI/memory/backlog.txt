@@ -22055,3 +22055,81 @@
   "git_head": "7c19008669a54e7ef579eae283de309ab7ae7f86"
 }
 [2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 00:57:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 00:57:41] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:41.814361",
+  "type": "compile_report",
+  "wrote": "Assets/_Game/Scripts/EndlessRunnerPlayModeTest.cs",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0
+  },
+  "errors": [],
+  "files": []
+}
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/open_scene
+[2025-08-11 00:57:42] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scenes/Proto.unity"
+    }
+  }
+}
+[2025-08-11 00:57:42] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:42.357435",
+  "type": "step",
+  "op": "open_scene",
+  "args": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "result": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "duration_s": 0.39,
+  "git_head": "0b856fe334e46634c1fa05f6141c6fc16a5482c4"
+}
+[2025-08-11 00:57:42] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
