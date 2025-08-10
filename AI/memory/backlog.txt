@@ -31495,3 +31495,24 @@
   "git_head": "6eab1f302c015df1f1b9fb60a57d983a0bcf99b7"
 }
 [2025-08-11 02:07:12] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:07:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:07:13] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 02:07:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "exists: Assets/_Game/Scripts/Runner/Obstacle.cs (set overwrite=true)"
+  }
+}
+[2025-08-11 02:07:13] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/Runner/Obstacle.cs (set overwrite=true)'}, retry 1/1
