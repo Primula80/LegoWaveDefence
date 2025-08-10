@@ -32547,3 +32547,126 @@
   }
 }
 [2025-08-11 02:37:09] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:37:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:09] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:37:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:10] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:37:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:11] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:37:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:12] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:37:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:15] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:37:17] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_get
+[2025-08-11 02:37:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": ""
+  }
+}
+[2025-08-11 02:37:17] [mem_kv_get] recent_files -> 
+[2025-08-11 02:37:17] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:37:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:17] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:37:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:18] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:37:19] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:19] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:37:20] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:20] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:37:23] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:37:23] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:37:25] [loop] exception: get_console failed: {'status': 'error', 'message': '<non-JSON response>'}
+[2025-08-11 02:37:25] [mem_append]:
+{
+  "ts": "2025-08-11T02:37:25.526737",
+  "type": "pin",
+  "reason": "exception",
+  "error": "get_console failed: {'status': 'error', 'message': '<non-JSON response>'}"
+}
+[2025-08-11 02:37:25] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:37:25] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:37:25] [repeat-guard] 'get_console failed: {'status': 'error', 'message': '<non-JSON response>'}' x1
+[2025-08-11 02:37:29] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
