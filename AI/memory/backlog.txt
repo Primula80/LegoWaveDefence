@@ -14952,3 +14952,116 @@
   "steps": 47
 }
 [2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:53:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:53:08] [plan]:
+{
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a PlayMode test that runs 2s and asserts score > 0.",
+  "rationale": "Open the target scene and create minimal GameObjects and runtime scripts so the prototype is verifiable. Use prefabs for coin/obstacle and a simple Spawner + ScoreManager; then add a PlayMode test and build.",
+  "steps": [
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs",
+        "contents": "namespace YourCo.AI.Runner\n{\n// Auto-generated. Minimal AiRoute helper for asset refresh/save.\nusing UnityEditor; using UnityEngine; using System;\npublic static class AssetHelpers {\n  [AiRoute(\"asset_refresh\")]\n  public static string Run(string json) {\n    try {\n      AssetDatabase.SaveAssets(); AssetDatabase.Refresh();\n      return \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{}}\";\n    } catch (Exception e) {\n      return \"{\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"\"+e.Message.Replace(\"\\\"\",\"\\\\\\\"\")+\"\\\"}\";\n    }\n  }\n}\n\n}\n",
+        "overwrite": true
+      }
+    },
+    {
+      "op": "open_scene",
+      "args": {
+        "path": "Assets/_Game/Scenes/Proto.unity"
+      }
+    },
+    {
+      "op": "ensure_game_object",
+      "args": {
+        "name": "Player"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "CharacterController"
+      }
+    },
+    {
+      "op": "set_transform",
+      "args": {
+        "path": "/Player",
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+        "contents": "using UnityEngine;\npublic class PlayerController : MonoBehaviour {\n  public float forwardSpeed = 6f; public float laneSpeed = 6f;\n  CharacterController cc; Vector3 move = Vector3.zero;\n  void Awake(){ cc = GetComponent<CharacterController>(); }\n  void Update(){\n    // simple forward movement\n    move = Vector3.forward * forwardSpeed * Time.deltaTime;\n    // lateral input (A/D or arrow)\n    float h = Input.GetAxis(\"Horizontal\");\n    move += Vector3.right * h * laneSpeed * Time.deltaTime;\n    cc.Move(move);\n  }\n}\n",
+        "overwrite": true
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "PlayerController"
+      }
+    },
+    {
+      "op": "ensure_game_object",
+      "args": {
+        "name": "TrackSpawner"
+      }
+    },
+    {
+      "op": "set_transform",
+      "args": {
+        "path": "/TrackSpawner",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/Spawner.cs",
+        "contents": "using UnityEngine;\npublic class Spawner : MonoBehaviour {\n  public GameObject[] segmentPrefabs; public GameObject coinPrefab; public GameObject obstaclePrefab; public Transform player;\n  public float segmentLength = 10f; public int aheadCount = 5; float lastZ = 0f;\n  void Start(){ lastZ = 0f; for(int i=0;i<aheadCount;i++) SpawnAhead(); }\n  void Update(){ if(player && player.position.z + (aheadCount*segmentLength) > lastZ) SpawnAhead(); }\n  void SpawnAhead(){\n    // spawn a simple coin or obstacle occasionally\n    GameObject seg = new GameObject(\"Segment\"); seg.transform.position = new Vector3(0,0,lastZ);\n    if(Random.value > 0.6f && coinPrefab) Instantiate(coinPrefab, seg.transform.position + Vector3.up*0.5f + Vector3.forward*2, Quaternion.identity);\n    if(Random.value > 0.8f && obstaclePrefab) Instantiate(o ... (truncated)
+[2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:53:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs"
+    }
+  }
+}
+[2025-08-10 23:53:09] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
