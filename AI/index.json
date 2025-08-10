@@ -155,6 +155,7 @@
       "Assets/Packages/com.ai-automation/Editor/AiRoute.cs",
       "Assets/Packages/com.ai-automation/Editor/Generated/AddressablesRoutes.cs",
       "Assets/Packages/com.ai-automation/Editor/Generated/NavMeshRoutes.cs",
+      "Assets/Packages/com.yourco.ai-automation/Editor/Generated/GenerateEndlessRunnerFiles.cs",
       "Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs",
       "Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs",
       "Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs",
@@ -348,7 +349,12 @@
       "Assets/TigerForge/EasyEventManager/Demo/GroupDemo/DemoGroupEmitter.cs",
       "Assets/TigerForge/EasyEventManager/Demo/GroupDemo/MainPlayer.cs",
       "Assets/TutorialInfo/Scripts/Readme.cs",
-      "Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs"
+      "Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs",
+      "Assets/_Game/Scripts/Coin.cs",
+      "Assets/_Game/Scripts/Obstacle.cs",
+      "Assets/_Game/Scripts/PlayerController.cs",
+      "Assets/_Game/Scripts/ScoreManager.cs",
+      "Assets/_Game/Scripts/TrackSpawner.cs"
     ],
     "shaders": [
       "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
@@ -376,7 +382,7 @@
     "materials": 36,
     "prefabs": 33,
     "scenes": 22,
-    "scripts": 218,
+    "scripts": 224,
     "shaders": 18
   }
 }
