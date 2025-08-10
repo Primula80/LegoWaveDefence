@@ -14880,3 +14880,12 @@
   }
 }
 [2025-08-10 23:52:06] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/ScoreManager.cs (set overwrite=true)'}, retry 4/5
+[2025-08-10 23:52:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "exists: Assets/_Game/Scripts/ScoreManager.cs (set overwrite=true)"
+  }
+}
+[2025-08-10 23:52:09] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/ScoreManager.cs (set overwrite=true)'}, retry 5/5
