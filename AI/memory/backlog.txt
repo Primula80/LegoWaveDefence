@@ -25156,3 +25156,12 @@
   }
 }
 [2025-08-11 01:28:35] [unity_post:set_property] error set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}, retry 1/5
+[2025-08-11 01:28:35] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "component missing: SphereCollider"
+  }
+}
+[2025-08-11 01:28:35] [unity_post:set_property] error set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}, retry 2/5
