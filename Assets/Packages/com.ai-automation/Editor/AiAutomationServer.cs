@@ -291,16 +291,25 @@ public static class AiAutomationServer
     static string CreateGameObject(string json)
     {
         var req = JsonUtility.FromJson<CreateGoReq>(json);
-        var go = new GameObject(string.IsNullOrEmpty(req.name) ? "GameObject" : req.name);
-        if (!string.IsNullOrEmpty(req.parent))
+        var wantName = string.IsNullOrEmpty(req.name) ? "GameObject" : req.name;
+
+        // Idempotent: if a root object with that name exists, reuse it
+        GameObject go = GameObject.Find("/" + wantName) ?? GameObject.Find(wantName);
+        if (!go)
         {
-            var parent = GameObject.Find(req.parent);
-            if (parent) go.transform.SetParent(parent.transform, false);
+            go = new GameObject(wantName);
+            if (!string.IsNullOrEmpty(req.parent))
+            {
+                var parent = GameObject.Find(req.parent);
+                if (parent) go.transform.SetParent(parent.transform, false);
+            }
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         }
+
         Selection.activeGameObject = go;
-        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         return JsonOkObj(new { name = go.name, path = GetPath(go.transform) });
     }
+
 
     // { "name":"Player", "parent":"/Root" } -> ensures exists, returns path
     static string EnsureGameObject(string json)
