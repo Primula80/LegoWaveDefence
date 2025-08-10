@@ -8053,3 +8053,26 @@
   "git_head": "62c551a364233098b30607d246023ca3c9b43c85"
 }
 [2025-08-10 21:37:05] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 21:37:05] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 21:37:05] [step 3/9] add_component -> {'component': 'UnityEngine.CharacterController'}
+[2025-08-10 21:37:05] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-10 21:37:05] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "has_game_object requires 'path'"
+  }
+}
+[2025-08-10 21:37:05] [idempotency] has_game_object warn: has_game_object failed: {'status': 'error', 'message': "has_game_object requires 'path'"}
+[2025-08-10 21:37:05] [HTTP → UNITY] POST http://127.0.0.1:17890/create_game_object
