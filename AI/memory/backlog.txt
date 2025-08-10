@@ -8691,3 +8691,28 @@
   "git_head": "3236aebc8e1271718a8f90af1b836f5afabed609"
 }
 [2025-08-10 21:56:47] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 21:56:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 21:56:47] [step 2/9] ensure_game_object -> {'name': 'Player', 'path': '/Player'}
+[2025-08-10 21:56:47] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-10 21:56:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-10 21:56:47] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
