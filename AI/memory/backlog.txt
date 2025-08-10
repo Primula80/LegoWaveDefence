@@ -33044,3 +33044,93 @@
   "steps": 8
 }
 [2025-08-11 02:45:11] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:45:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:45:11] [plan]:
+{
+  "goal": "Prepare Proto.unity scene and ensure a root GameObject '/Proto' exists with no compile errors (milestone m1).",
+  "rationale": "Open the target scene first, refresh project state, ensure the required root GameObject exists, save the scene, and verify there are no compiler errors before proceeding to scripting milestones.",
+  "steps": [
+    {
+      "op": "open_scene",
+      "args": {
+        "path": "Assets/_Game/Scenes/Proto.unity"
+      }
+    },
+    {
+      "op": "ensure_game_object",
+      "args": {
+        "name": "Player"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"
+      }
+    },
+    {
+      "op": "index_project"
+    },
+    {
+      "op": "ensure_game_object",
+      "args": {
+        "name": "Proto",
+        "parent": null
+      }
+    },
+    {
+      "op": "save_scene"
+    },
+    {
+      "op": "get_console",
+      "args": {
+        "limit": 200,
+        "level": "all"
+      }
+    },
+    {
+      "op": "get_console",
+      "args": {
+        "limit": 1,
+        "level": "error"
+      }
+    }
+  ]
+}
+[2025-08-11 02:45:11] [HTTP → UNITY] POST http://127.0.0.1:17890/open_scene
+[2025-08-11 02:45:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scenes/Proto.unity"
+    }
+  }
+}
+[2025-08-11 02:45:11] [mem_append]:
+{
+  "ts": "2025-08-11T02:45:11.838570",
+  "type": "step",
+  "op": "open_scene",
+  "args": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "result": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "duration_s": 0.51,
+  "git_head": "d4abc28522505e37bde5bfdd0f8a2b3d36ea60e1"
+}
+[2025-08-11 02:45:11] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
