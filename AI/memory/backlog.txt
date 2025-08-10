@@ -25040,3 +25040,15 @@
 }
 [2025-08-11 01:28:33] [fallback] add_component_id on id=-8534
 [2025-08-11 01:28:33] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_id
+[2025-08-11 01:28:34] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "component": "UnityEngine.SphereCollider",
+      "onId": -8534
+    }
+  }
+}
+[2025-08-11 01:28:34] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
