@@ -10884,3 +10884,29 @@
   }
 }
 [2025-08-10 22:35:22] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 22:35:23] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 22:35:23] [planner_notes]:
+[
+  "Active scene is already Assets/_Game/Scenes/Proto.unity per unity_state, but plan explicitly opens it first (policy).",
+  "Using ensure_game_object for /Player so we won't create duplicates; add_component will be skipped by executor if CharacterController already exists.",
+  "create_prefab will skip overwriting if destination exists per policy; executor should update prefab if different.",
+  "If any Editor API op fails repeatedly (missing capability), plan will emit a small AiRoute file and re-run the single failing step."
+]
+[2025-08-10 22:35:23] [mem_append]:
+{
+  "ts": "2025-08-10T22:35:23.053606",
+  "type": "plan",
+  "session": "b1fced4e",
+  "goal": "Create",
+  "steps": 6
+}
+[2025-08-10 22:35:23] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
