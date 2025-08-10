@@ -21994,3 +21994,45 @@
     }
   }
 }
+[2025-08-11 00:57:41] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:41.059335",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "path": "Assets/_Game/Tests/EndlessRunnerPlayModeTest.cs",
+    "contents": "using UnityEngine;\nusing UnityEngine.TestTools;\nusing NUnit.Framework;\nusing System.Collections;\n\npublic class EndlessRunnerPlayModeTest {\n    [UnityTest]\n    public IEnumerator ScoreIncreases() {\n        yield return new EnterPlayMode();\n        yield return null;\n        // wait 2 seconds of play so RunnerController increments score\n        yield return new WaitForSeconds(2f);\n        Assert.IsNotNull(ScoreManager.Instance, \"ScoreManager.Instance is null\");\n        Assert.Greater(ScoreManager.Instance.score, 0);\n        yield return new ExitPlayMode();\n    }\n}\n",
+    "relPath": "Assets/_Game/Scripts/EndlessRunnerPlayModeTest.cs"
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/EndlessRunnerPlayModeTest.cs"
+  },
+  "duration_s": 16.37,
+  "git_head": "6130f8a6d6b903ee403ce73c9848ad01d674cb6a"
+}
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:41] [step 7/36] write_file -> {'path': 'Assets/_Game/Scripts/EndlessRunnerPlayModeTest.cs'}
+[2025-08-11 00:57:41] waiting for compile...
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:57:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 00:57:41] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
