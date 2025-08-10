@@ -31724,3 +31724,15 @@
   }
 }
 [2025-08-11 02:07:16] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/Packages/com.yourco.ai-automation/Editor/Generated/PlaymodeOps.cs (set overwrite=true)'}, retry 1/1
+[2025-08-11 02:07:17] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 02:07:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/PlaymodeOps.cs"
+    }
+  }
+}
+[2025-08-11 02:07:17] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
