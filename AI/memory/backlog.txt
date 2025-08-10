@@ -24878,3 +24878,30 @@
   }
 }
 [2025-08-11 01:28:31] [HTTP → UNITY] POST http://127.0.0.1:17890/create_game_object
+[2025-08-11 01:28:32] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "CoinPrefab",
+      "path": "/CoinPrefab"
+    }
+  }
+}
+[2025-08-11 01:28:32] [mem_append]:
+{
+  "ts": "2025-08-11T01:28:32.048879",
+  "type": "step",
+  "op": "create_game_object",
+  "args": {
+    "name": "CoinPrefab"
+  },
+  "result": {
+    "name": "CoinPrefab",
+    "path": "/CoinPrefab"
+  },
+  "duration_s": 0.21,
+  "git_head": "bd523252d7975634a4970d8ac2fd9d29b4e6cbf5"
+}
+[2025-08-11 01:28:32] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
