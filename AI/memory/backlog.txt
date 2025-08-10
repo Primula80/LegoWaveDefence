@@ -26260,3 +26260,12 @@
   }
 }
 [2025-08-11 01:43:16] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: EndlessRunner.PlayerController'}, retry 1/5
+[2025-08-11 01:43:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "type not found: EndlessRunner.PlayerController"
+  }
+}
+[2025-08-11 01:43:17] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: EndlessRunner.PlayerController'}, retry 2/5
