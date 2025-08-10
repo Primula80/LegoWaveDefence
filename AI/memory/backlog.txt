@@ -26592,3 +26592,26 @@
     }
   }
 }
+[2025-08-11 01:44:21] [loop] exception: add_component failed: None
+[2025-08-11 01:44:21] [mem_append]:
+{
+  "ts": "2025-08-11T01:44:21.694085",
+  "type": "pin",
+  "reason": "exception",
+  "error": "add_component failed: None"
+}
+[2025-08-11 01:44:21] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:44:21] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:44:21] [repeat-guard] 'add_component failed: None' x1
+[2025-08-11 01:44:25] [planner] calling OpenAI…
+[2025-08-11 01:44:25] [openai] model=gpt-5-mini temp_included=False value=None
