@@ -24957,3 +24957,24 @@
   }
 }
 [2025-08-11 01:28:32] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components
+[2025-08-11 01:28:33] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 1,
+      "components": [
+        "UnityEngine.Transform"
+      ]
+    }
+  }
+}
+[2025-08-11 01:28:33] [components:/CoinPrefab]:
+{
+  "count": 1,
+  "components": [
+    "UnityEngine.Transform"
+  ]
+}
+[2025-08-11 01:28:33] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
