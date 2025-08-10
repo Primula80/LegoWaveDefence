@@ -348,7 +348,8 @@
       "Assets/TigerForge/EasyEventManager/Demo/GroupDemo/DemoGroupEmitter.cs",
       "Assets/TigerForge/EasyEventManager/Demo/GroupDemo/MainPlayer.cs",
       "Assets/TutorialInfo/Scripts/Readme.cs",
-      "Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs"
+      "Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs",
+      "Assets/_Game/Scripts/ScoreManager.cs"
     ],
     "shaders": [
       "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
@@ -376,7 +377,7 @@
     "materials": 36,
     "prefabs": 33,
     "scenes": 22,
-    "scripts": 218,
+    "scripts": 219,
     "shaders": 18
   }
 }

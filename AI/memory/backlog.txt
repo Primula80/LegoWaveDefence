@@ -12068,3 +12068,140 @@
   "git_head": "8448d00eaad9d27ae501ceecc4bf3b05487edccb"
 }
 [2025-08-10 22:41:35] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 22:41:36] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 22:41:36] [loop] exception: mem_append failed: {'status': 'error', 'message': 'busy: compiling/reloading'}
+[2025-08-10 22:41:36] [mem_append]:
+{
+  "ts": "2025-08-10T22:41:36.362979",
+  "type": "pin",
+  "reason": "exception",
+  "error": "mem_append failed: {'status': 'error', 'message': 'busy: compiling/reloading'}"
+}
+[2025-08-10 22:41:36] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 22:41:36] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:02:37] backlog started
+[2025-08-10 23:02:37] --- SESSION START ---
+[2025-08-10 23:02:37] AI_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 23:02:37] REPO_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 23:02:37] MODEL=gpt-5-mini
+[2025-08-10 23:02:37] [layout_summary]:
+{
+  "counts": {
+    "assets": 29,
+    "materials": 36,
+    "prefabs": 33,
+    "scenes": 22,
+    "scripts": 219,
+    "shaders": 18
+  },
+  "examples": {
+    "assets": [
+      "Assets/Readme.asset",
+      "Assets/HotReload/Resources/HotReloadSettingsObject.asset",
+      "Assets/LegoWaveDefence/Data/Blocks/StandardBlock.asset",
+      "Assets/LegoWaveDefence/Data/Characters/RiflemanCharacter.asset",
+      "Assets/LegoWaveDefence/Data/Waves/Wave_01.asset"
+    ],
+    "materials": [
+      "Assets/LegoWaveDefence/Art/Materials/Ground/Ground.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Banana.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bowl.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks 1.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks.mat"
+    ],
+    "prefabs": [
+      "Assets/LegoWaveDefence/Art/Prefabs/Blocks/StandardBlock.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Characters/RiflemanCharacter.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Enemies/GruntEnemy.prefab",
+      "Assets/Plugins/Grabbit/Demo/Models/Rock.prefab",
+      "Assets/SensorToolkit/Examples/assets/ArenaShooter/DeadSoldier.prefab"
+    ],
+    "scenes": [
+      "Assets/LegoWaveDefence/Scenes/MainScene.unity",
+      "Assets/Plugins/Grabbit/Demo/Demo Scene.unity",
+      "Assets/Scenes/SampleScene.unity",
+      "Assets/SensorToolkit/Examples/ArenaShooter.unity",
+      "Assets/SensorToolkit/Examples/Fundamentals 2D.unity"
+    ],
+    "scripts": [
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildEditorController.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildPhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildZoneSelector.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/SiegePhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Combat/IHealth.cs"
+    ],
+    "shaders": [
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader"
+    ]
+  },
+  "hash": "86bd6db77f533822ce9712e8e8d71aa191a49dfd"
+}
+[2025-08-10 23:02:37] [mem_append]:
+{
+  "ts": "2025-08-10T23:02:37.675729",
+  "type": "session_start",
+  "session": "e0aef3f4",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "branch": "ai/20250809",
+  "model": "gpt-5-mini",
+  "brief_version": 2,
+  "roots": {
+    "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+    "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+  }
+}
+[2025-08-10 23:02:37] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:02:37] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:02:37] [mem_append]:
+{
+  "ts": "2025-08-10T23:02:37.825836",
+  "type": "info",
+  "message": "env_effective",
+  "OPENAI_API_KEY": true,
+  "GITHUB_REPO": "Primula80/LegoWaveDefence",
+  "PR_ENABLE": null,
+  "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+  "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+}
+[2025-08-10 23:02:37] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:02:37] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:02:37] [planner] calling OpenAI…
+[2025-08-10 23:02:38] [openai] model=gpt-5-mini temp_included=False value=None
