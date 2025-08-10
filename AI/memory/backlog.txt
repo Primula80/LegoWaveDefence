@@ -15085,3 +15085,45 @@
     }
   }
 }
+[2025-08-10 23:53:13] [mem_append]:
+{
+  "ts": "2025-08-10T23:53:13.729384",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs",
+    "contents": "namespace YourCo.AI.Runner\n{\n// Auto-generated. Minimal AiRoute helper for asset refresh/save.\nusing UnityEditor; using UnityEngine; using System;\npublic static class AssetHelpers {\n  [AiRoute(\"asset_refresh\")]\n  public static string Run(string json) {\n    try {\n      AssetDatabase.SaveAssets(); AssetDatabase.Refresh();\n      return \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{}}\";\n    } catch (Exception e) {\n      return \"{\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"\"+e.Message.Replace(\"\\\"\",\"\\\\\\\"\")+\"\\\"}\";\n    }\n  }\n}\n\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs"
+  },
+  "duration_s": 5.1,
+  "git_head": "107761b93018d42db208295f9428dcb26b1d56dc"
+}
+[2025-08-10 23:53:13] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:53:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:53:13] [step 1/47] write_file -> {'path': 'Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs'}
+[2025-08-10 23:53:13] waiting for compile...
+[2025-08-10 23:53:13] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:53:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-10 23:53:14] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
