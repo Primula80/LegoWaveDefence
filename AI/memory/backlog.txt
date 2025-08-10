@@ -8520,3 +8520,28 @@
   }
 }
 [2025-08-10 21:56:46] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 21:56:46] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 21:56:46] [planner_notes]:
+[
+  "Assume create_game_object registers the new object under its name 'Player' for subsequent ops.",
+  "If add_component or set_transform fail due to path resolution, pin the operation and retry with a discovered path.",
+  "Build output path uses project default: Builds/Win64/Proto/Proto.exe (development build)."
+]
+[2025-08-10 21:56:46] [mem_append]:
+{
+  "ts": "2025-08-10T21:56:46.436074",
+  "type": "plan",
+  "session": "1379f635",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "steps": 9
+}
+[2025-08-10 21:56:46] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
