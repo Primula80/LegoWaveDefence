@@ -17027,3 +17027,26 @@
   "git_head": "691be8620d4b9926fbec3c95bc3cdde90bd2fbee"
 }
 [2025-08-11 00:08:35] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:08:35] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:08:35] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 00:08:36] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/EndlessRunner/ScoreDisplay.cs"
+    }
+  }
+}
+[2025-08-11 00:08:36] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
