@@ -25134,3 +25134,25 @@
   "git_head": "cb15ab6d45e409d53343bc03bb87e171297cc0fe"
 }
 [2025-08-11 01:28:34] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:28:34] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:28:34] [step 15/44] add_component -> {'component': 'UnityEngine.SphereCollider'}
+[2025-08-11 01:28:34] [HTTP → UNITY] POST http://127.0.0.1:17890/set_property
+[2025-08-11 01:28:35] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "component missing: SphereCollider"
+  }
+}
+[2025-08-11 01:28:35] [unity_post:set_property] error set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}, retry 1/5
