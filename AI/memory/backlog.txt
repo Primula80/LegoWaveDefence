@@ -7408,3 +7408,50 @@
   "git_head": "20c34594720a52734be2a6c84556ed62dd19d98b"
 }
 [2025-08-10 14:57:07] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 14:57:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 14:57:08] [step 8/9] set_build_scenes -> {'count': 1}
+[2025-08-10 14:57:08] [shim] build_player.outputPath -> Builds/Win64/Proto/Proto.exe  target=StandaloneWindows64
+[2025-08-10 14:57:08] [HTTP → UNITY] POST http://127.0.0.1:17890/build_player
+[2025-08-10 14:57:22] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "success": true,
+      "result": "Succeeded",
+      "totalSize": {},
+      "outputPath": "Builds/Win64/Proto/Proto.exe"
+    }
+  }
+}
+[2025-08-10 14:57:22] [mem_append]:
+{
+  "ts": "2025-08-10T14:57:22.664659",
+  "type": "step",
+  "op": "build_player",
+  "args": {
+    "outputPath": "Builds/Win64/Proto/Proto.exe",
+    "target": "StandaloneWindows64",
+    "development": true
+  },
+  "result": {
+    "success": true,
+    "result": "Succeeded",
+    "totalSize": {},
+    "outputPath": "Builds/Win64/Proto/Proto.exe"
+  },
+  "duration_s": 14.57,
+  "git_head": "0ab422d6b6a99075eae7fc87579a30442064bf95"
+}
+[2025-08-10 14:57:22] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
