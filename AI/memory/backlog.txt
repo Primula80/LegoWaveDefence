@@ -29169,3 +29169,37 @@
     }
   }
 }
+[2025-08-11 01:48:38] [mem_append]:
+{
+  "ts": "2025-08-11T01:48:38.297462",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Tests/PlayMode/RunScoreTest.cs",
+    "contents": "using UnityEngine;\nusing UnityEngine.TestTools;\nusing NUnit.Framework;\nusing System.Collections;\nusing UnityEngine.SceneManagement;\n\nnamespace EndlessRunner.Tests {\n    public class RunScoreTest {\n        [UnityTest]\n        public IEnumerator ScoreIncreasesAfterPlay() {\n            // Load the proto scene by name (scene must be in build settings) and run for 2 seconds\n            SceneManager.LoadScene(\"Proto\");\n            yield return null; // one frame for load\n            // wait 2 seconds of play time\n            float timer = 0f;\n            while (timer < 2f) {\n                timer += Time.deltaTime;\n                yield return null;\n            }\n\n            Assert.IsNotNull(ScoreManager.Instance, \"ScoreManager instance missing after scene load\");\n            Assert.Greater(ScoreMa ... (truncated)
+[2025-08-11 01:48:38] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:48:38] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:48:38] [step 5/31] write_file -> {'path': 'Assets/_Game/Tests/PlayMode/RunScoreTest.cs'}
+[2025-08-11 01:48:38] waiting for compile...
+[2025-08-11 01:48:38] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:48:38] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:48:38] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
