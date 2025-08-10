@@ -20411,3 +20411,27 @@
   "git_head": "6d32c2c5b24cb1292732b443230dfd2d45dbad66"
 }
 [2025-08-11 00:12:10] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:12:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:12:10] [step 22/39] set_transform -> {'ok': True}
+[2025-08-11 00:12:10] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 00:12:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 00:12:10] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
