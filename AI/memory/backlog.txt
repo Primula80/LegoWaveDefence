@@ -13516,3 +13516,29 @@
   "git_head": "5b30fa4466bd6eb31bd7a46e16c02a51b8ead159"
 }
 [2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:09] [step 10/37] ensure_game_object -> {'name': 'Player', 'path': '/Player'}
+[2025-08-10 23:24:09] [shim] add_component.type 'CharacterController' -> 'UnityEngine.CharacterController, UnityEngine.PhysicsModule'
+[2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-10 23:24:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-10 23:24:10] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
