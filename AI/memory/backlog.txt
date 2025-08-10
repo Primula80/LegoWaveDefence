@@ -21022,3 +21022,41 @@
     }
   }
 }
+[2025-08-11 00:56:56] [mem_append]:
+{
+  "ts": "2025-08-11T00:56:56.273732",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "path": "Assets/_Game/Scripts/RunnerController.cs",
+    "contents": "using UnityEngine;\n\n[RequireComponent(typeof(CharacterController))]\npublic class RunnerController : MonoBehaviour {\n    public float speed = 5f;\n    public float scoreInterval = 0.5f;\n    float timer = 0f;\n    CharacterController cc;\n\n    void Awake(){\n        cc = GetComponent<CharacterController>();\n        if (cc == null) cc = gameObject.AddComponent<CharacterController>();\n    }\n\n    void Update(){\n        Vector3 move = transform.forward * speed * Time.deltaTime;\n        if (cc != null) cc.Move(move);\n\n        timer += Time.deltaTime;\n        if (timer >= scoreInterval){\n            timer = 0f;\n            if (ScoreManager.Instance != null) ScoreManager.Instance.AddScore(1);\n        }\n    }\n}\n",
+    "relPath": "Assets/_Game/Scripts/RunnerController.cs"
+  },
+  "result": {
+    "path": "Assets/_Ga ... (truncated)
+[2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:56:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:56:56] [step 2/36] write_file -> {'path': 'Assets/_Game/Scripts/RunnerController.cs'}
+[2025-08-11 00:56:56] waiting for compile...
+[2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:56:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
