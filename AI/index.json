@@ -103,7 +103,8 @@
       "Assets/SensorToolkit/Examples/assets/Stealth/SlidingDoor.prefab",
       "Assets/SensorToolkit/Examples/assets/Stealth/StealthPickup.prefab",
       "Assets/SensorToolkit/Examples/assets/Terrain/Rock.prefab",
-      "Assets/SensorToolkit/Integrations/common/Pickup.prefab"
+      "Assets/SensorToolkit/Integrations/common/Pickup.prefab",
+      "Assets/_Game/Prefabs/Player.prefab"
     ],
     "scenes": [
       "Assets/LegoWaveDefence/Scenes/MainScene.unity",
@@ -373,7 +374,7 @@
   "counts": {
     "assets": 29,
     "materials": 36,
-    "prefabs": 32,
+    "prefabs": 33,
     "scenes": 22,
     "scripts": 218,
     "shaders": 18
