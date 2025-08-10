@@ -11093,3 +11093,55 @@
   }
 }
 [2025-08-10 22:35:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 22:35:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 22:35:24] [HTTP → UNITY] POST http://127.0.0.1:17890/set_transform
+[2025-08-10 22:35:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ok": true
+    }
+  }
+}
+[2025-08-10 22:35:24] [mem_append]:
+{
+  "ts": "2025-08-10T22:35:24.709247",
+  "type": "step",
+  "op": "set_transform",
+  "args": {
+    "path": "/Player",
+    "position": [
+      0,
+      1,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "ok": true
+  },
+  "duration_s": 0.15,
+  "git_head": "5243a8bcdb7a788b3e3453e7ae085b5974b5ea0f"
+}
+[2025-08-10 22:35:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
