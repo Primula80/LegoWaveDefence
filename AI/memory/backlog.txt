@@ -7262,3 +7262,30 @@
   ]
 }
 [2025-08-10 14:57:06] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 14:57:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 14:57:06] [mem_append]:
+{
+  "ts": "2025-08-10T14:57:06.627939",
+  "type": "step",
+  "op": "add_component",
+  "args": {
+    "path": "/Player",
+    "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"
+  },
+  "result": {
+    "component": "UnityEngine.CharacterController",
+    "alreadyHad": true
+  },
+  "duration_s": 0.18,
+  "git_head": "25627a91053e5d1178fb6733fd90302e569d5c12"
+}
+[2025-08-10 14:57:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
