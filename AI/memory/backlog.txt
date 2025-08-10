@@ -31012,3 +31012,45 @@
     }
   }
 }
+[2025-08-11 02:06:52] [mem_append]:
+{
+  "ts": "2025-08-11T02:06:52.114603",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Runner/FollowCamera.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n  public class FollowCamera : MonoBehaviour {\n    public Transform target;\n    public Vector3 offset = new Vector3(0f, 5f, -10f);\n    public float smooth = 5f;\n\n    void LateUpdate() {\n      if (target == null) return;\n      transform.position = Vector3.Lerp(transform.position, target.position + offset, smooth * Time.deltaTime);\n      transform.LookAt(target.position + Vector3.up);\n    }\n  }\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Runner/FollowCamera.cs"
+  },
+  "duration_s": 9.91,
+  "git_head": "454c5afff420513ad3b418cc33b40d4033c29168"
+}
+[2025-08-11 02:06:52] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:06:52] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:06:52] [step 7/71] write_file -> {'path': 'Assets/_Game/Scripts/Runner/FollowCamera.cs'}
+[2025-08-11 02:06:52] waiting for compile...
+[2025-08-11 02:06:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:52] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 02:06:52] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
