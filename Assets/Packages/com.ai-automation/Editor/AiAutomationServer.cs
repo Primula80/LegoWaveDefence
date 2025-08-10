@@ -33,6 +33,10 @@ public static class AiAutomationServer
     static Thread _thread;
     static volatile bool _stop;
 
+    [Serializable] class IdReq { public int id; public string type; public string path; public string menu; }
+    [Serializable] class HasGoReq { public string path; }
+
+
     static AiAutomationServer()
     {
         Directory.CreateDirectory(k_ArtDir);
@@ -152,6 +156,10 @@ public static class AiAutomationServer
                 case "has_component": res = HasComponent(body); break;
                 case "add_component": res = AddComponent(body); break;
                 case "list_components": res = ListComponents(body); break;
+                case "resolve_path": res = ResolvePath(body); break;
+                case "add_component_id": res = AddComponentById(body); break;
+                case "list_components_id": res = ListComponentsById(body); break;
+                case "add_component_menu": res = AddComponentViaMenu(body); break;
                 case "set_property": res = SetProperty(body); break;
                 case "set_transform": res = SetTransform(body); break;
                 case "create_prefab": res = CreatePrefab(body); break;
@@ -356,6 +364,79 @@ public static class AiAutomationServer
         return null;
     }
 
+    static string ResolvePath(string json)
+    {
+        var r = JsonUtility.FromJson<HasGoReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.path)) return JsonErr("resolve_path requires 'path'");
+        var go = GameObject.Find(r.path);
+        if (!go) return JsonErr($"gameobject not found: {r.path}");
+        return JsonOkObj(new
+        {
+            id = go.GetInstanceID(),
+            name = go.name,
+            path = r.path,
+            scene = go.scene.path,
+            active = go.activeInHierarchy
+        });
+    }
+
+    static string AddComponentById(string json)
+    {
+        var r = JsonUtility.FromJson<IdReq>(json);
+        if (r == null || r.id == 0 || string.IsNullOrEmpty(r.type)) return JsonErr("add_component_id requires 'id' and 'type'");
+        var go = EditorUtility.InstanceIDToObject(r.id) as GameObject;
+        if (!go) return JsonErr($"object not found by id: {r.id}");
+
+        var t = ResolveTypeLoose(r.type);
+        if (t == null) return JsonErr($"type not found: {r.type}");
+
+        if (GameObjectHasComponentByString(go, r.type))
+            return JsonOkObj(new { component = t.FullName, alreadyHad = true });
+
+        var comp = go.GetComponent(t) ?? go.AddComponent(t);
+        EditorUtility.SetDirty(go);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        return JsonOkObj(new { component = comp.GetType().FullName, onId = r.id });
+    }
+
+    static string ListComponentsById(string json)
+    {
+        var r = JsonUtility.FromJson<IdReq>(json);
+        if (r == null || r.id == 0) return JsonErr("list_components_id requires 'id'");
+        var go = EditorUtility.InstanceIDToObject(r.id) as GameObject;
+        if (!go) return JsonErr($"object not found by id: {r.id}");
+        var comps = go.GetComponents<Component>();
+        var names = new System.Collections.Generic.List<string>();
+        foreach (var c in comps) if (c) names.Add(c.GetType().FullName);
+        return JsonOkObj(new { count = names.Count, components = names.ToArray(), id = r.id, name = go.name });
+    }
+
+    static string AddComponentViaMenu(string json)
+    {
+        var r = JsonUtility.FromJson<IdReq>(json);
+        GameObject go = null;
+        if (r != null)
+        {
+            if (r.id != 0) go = EditorUtility.InstanceIDToObject(r.id) as GameObject;
+            else if (!string.IsNullOrEmpty(r.path)) go = GameObject.Find(r.path);
+        }
+        if (!go) return JsonErr("add_component_menu requires 'id' or 'path' to resolve the GameObject");
+
+        // Default menu for CharacterController; allow override via r.menu
+        var menu = string.IsNullOrEmpty(r?.menu) ? "Component/Physics/Character Controller" : r.menu;
+
+        var prev = Selection.activeGameObject;
+        Selection.activeGameObject = go;
+        var ok = EditorApplication.ExecuteMenuItem(menu);
+        Selection.activeGameObject = prev;
+
+        if (!ok) return JsonErr($"menu failed: {menu}");
+        EditorUtility.SetDirty(go);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        return JsonOkObj(new { viaMenu = true, menu, id = go.GetInstanceID(), name = go.name });
+    }
+
+
     // { "path":"/Player" }
     static string HasGameObject(string json)
     {
@@ -370,8 +451,6 @@ public static class AiAutomationServer
         }
         return JsonErr("has_game_object requires 'path'");
     }
-
-    [Serializable] class HasGoReq { public string path; }
 
     // { "path":"/Player" }
     static string ListComponents(string json)

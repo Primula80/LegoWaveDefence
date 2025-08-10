@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CharacterController : MonoBehaviour, IHealth
+public class CharacterDataController : MonoBehaviour, IHealth
 {
     public CharacterData characterData;
     private float currentHealth;

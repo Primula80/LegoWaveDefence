@@ -141,7 +141,7 @@
       "Assets/LegoWaveDefence/Scripts/Data/WaveDefinition.cs",
       "Assets/LegoWaveDefence/Scripts/Data/ZoneDefinition.cs",
       "Assets/LegoWaveDefence/Scripts/Data/Profile/PlayerProfile.cs",
-      "Assets/LegoWaveDefence/Scripts/Entities/Characters/CharacterController.cs",
+      "Assets/LegoWaveDefence/Scripts/Entities/Characters/CharacterDataController.cs",
       "Assets/LegoWaveDefence/Scripts/Entities/Enemies/EnemyController.cs",
       "Assets/LegoWaveDefence/Scripts/Entities/Enemies/EnemySpawner.cs",
       "Assets/LegoWaveDefence/Scripts/Managers/AssetUnlockManager.cs",
