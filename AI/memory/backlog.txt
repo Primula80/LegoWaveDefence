@@ -19400,3 +19400,28 @@
   "git_head": "9e621646b87d11309f9e6cc25179f5c0b23ea19b"
 }
 [2025-08-11 00:11:56] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:11:57] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:11:57] [step 8/39] write_file -> {'path': 'Assets/_Game/Scripts/PlayerController.cs'}
+[2025-08-11 00:11:57] waiting for compile...
+[2025-08-11 00:11:57] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:11:57] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 00:11:57] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
