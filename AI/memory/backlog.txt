@@ -27800,3 +27800,37 @@
     }
   }
 }
+[2025-08-11 01:46:04] [mem_append]:
+{
+  "ts": "2025-08-11T01:46:04.754316",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Tests/PlayMode/TestScore.cs",
+    "contents": "using System.Collections;\nusing NUnit.Framework;\nusing UnityEngine;\nusing UnityEngine.TestTools;\nusing UnityEngine.SceneManagement;\n\npublic class TestScore {\n    [UnityTest]\n    public IEnumerator ScoreIncreases() {\n        // Ensure the prototype scene is loaded\n        SceneManager.LoadScene(\"Proto\", LoadSceneMode.Single);\n        // wait a frame for scene to initialize\n        yield return null;\n\n        var scoreMgr = Object.FindObjectOfType<EndlessRunner.ScoreManager>();\n        Assert.IsNotNull(scoreMgr, \"ScoreManager not found in scene\");\n\n        int start = scoreMgr.score;\n        // let the game run for 2 seconds to allow spawns/collection\n        yield return new WaitForSeconds(2f);\n\n        Assert.Greater(scoreMgr.score, start, \"Score did not increase after 2 seconds\");\n    }\n}\n" ... (truncated)
+[2025-08-11 01:46:04] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:46:04] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:46:04] [step 6/31] write_file -> {'path': 'Assets/_Game/Tests/PlayMode/TestScore.cs'}
+[2025-08-11 01:46:04] waiting for compile...
+[2025-08-11 01:46:04] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:46:05] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:46:05] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
