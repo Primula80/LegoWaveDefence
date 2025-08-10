@@ -13060,3 +13060,56 @@
   "git_head": "01bef54fd70535ebc6f8ecfc2086d670a68cf01d"
 }
 [2025-08-10 23:23:55] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:55] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:55] [mem_append]:
+{
+  "ts": "2025-08-10T23:23:55.295475",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Coin.cs",
+    "contents": "using UnityEngine;\n\npublic class Coin : MonoBehaviour {\n    public int value = 1;\n\n    void OnTriggerEnter(Collider other) {\n        var pc = other.GetComponent<PlayerController>();\n        if (pc != null) {\n            if (ScoreManager.Instance != null) ScoreManager.Instance.AddScore(value);\n            Destroy(gameObject);\n        }\n    }\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Coin.cs"
+  },
+  "duration_s": 0.2,
+  "git_head": "e5edeb7b0f058b7362fd15eb4d4ae91687afdc5e"
+}
+[2025-08-10 23:23:55] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:55] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:55] [step 5/37] write_file -> {'path': 'Assets/_Game/Scripts/Coin.cs'}
+[2025-08-10 23:23:55] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:23:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/Obstacle.cs"
+    }
+  }
+}
+[2025-08-10 23:23:56] [write_file] waiting for compile/reload…
+[2025-08-10 23:23:56] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
