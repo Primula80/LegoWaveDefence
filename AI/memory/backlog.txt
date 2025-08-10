@@ -30086,3 +30086,37 @@
     }
   }
 }
+[2025-08-11 02:06:02] [mem_append]:
+{
+  "ts": "2025-08-11T02:06:02.676246",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Runner/PlayerRunner.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n  [RequireComponent(typeof(CharacterController))]\n  public class PlayerRunner : MonoBehaviour {\n    public float forwardSpeed = 10f;\n    public float laneOffset = 2f;\n    public float laneChangeSpeed = 10f;\n    public float gravity = -30f;\n    public float jumpForce = 10f;\n\n    private CharacterController controller;\n    private int currentLane = 0; // -1,0,1\n    private float verticalVelocity = 0f;\n    private bool isGameOver = false;\n\n    void Awake() { controller = GetComponent<CharacterController>(); }\n\n    void Update() {\n      if (isGameOver) return;\n\n      int inputLane = 0;\n      if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) inputLane = -1;\n      else if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCo ... (truncated)
+[2025-08-11 02:06:02] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:06:02] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:06:02] [step 2/71] write_file -> {'path': 'Assets/_Game/Scripts/Runner/PlayerRunner.cs'}
+[2025-08-11 02:06:02] waiting for compile...
+[2025-08-11 02:06:02] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:03] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 02:06:03] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
