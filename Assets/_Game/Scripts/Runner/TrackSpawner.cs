@@ -40,6 +40,7 @@ namespace EndlessRunner {
       var seg = activeSegments.Dequeue();
       seg.transform.position = new Vector3(0f, 0f, nextSpawnZ);
       nextSpawnZ += segmentLength;
+      // Clear dynamic children (coins/obstacles)
       for (int i = seg.transform.childCount - 1; i >= 0; i--) {
         var child = seg.transform.GetChild(i).gameObject;
         if (child.GetComponent<Coin>() != null || child.GetComponent<Obstacle>() != null) {
