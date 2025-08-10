@@ -31476,3 +31476,22 @@
   }
 }
 [2025-08-11 02:07:12] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
+[2025-08-11 02:07:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "reloaded": true
+    }
+  }
+}
+[2025-08-11 02:07:12] routes reloaded.
+[2025-08-11 02:07:12] [mem_append]:
+{
+  "ts": "2025-08-11T02:07:12.865363",
+  "type": "compile",
+  "status": "after_write_file",
+  "git_head": "6eab1f302c015df1f1b9fb60a57d983a0bcf99b7"
+}
+[2025-08-11 02:07:12] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
