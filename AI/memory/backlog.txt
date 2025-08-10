@@ -22397,3 +22397,130 @@
   "git_head": "1c72fddd26f0f8117d3ba0ab771278cf2a8984ce"
 }
 [2025-08-11 00:57:44] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:45] [step 10/36] add_component -> {'component': 'UnityEngine.CharacterController'}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/index_project
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "AI/index.json",
+      "scenes": 39
+    }
+  }
+}
+[2025-08-11 00:57:45] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:45.306737",
+  "type": "step",
+  "op": "index_project",
+  "args": {},
+  "result": {
+    "path": "AI/index.json",
+    "scenes": 39
+  },
+  "duration_s": 0.18,
+  "git_head": "5f5f0f7e5af0ee72e9832370408119cf343582e0"
+}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:45] [step 11/36] index_project -> {'path': 'AI/index.json', 'scenes': 39}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 00:57:45] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:45.580019",
+  "type": "step",
+  "op": "get_console",
+  "args": {
+    "level": "error",
+    "limit": 200
+  },
+  "result": {
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "logs": 0
+    },
+    "entries": []
+  },
+  "duration_s": 0.15,
+  "git_head": "5f5f0f7e5af0ee72e9832370408119cf343582e0"
+}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:45] [step 12/36] get_console -> {'summary': {'errors': 0, 'warnings': 0, 'logs': 0}, 'entries': []}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-11 00:57:45] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-11 00:57:45] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:45.881727",
+  "type": "step",
+  "op": "ensure_game_object",
+  "args": {
+    "name": "Player"
+  },
+  "result": {
+    "name": "Player",
+    "path": "/Player"
+  },
+  "duration_s": 0.15,
+  "git_head": "5f5f0f7e5af0ee72e9832370408119cf343582e0"
+}
+[2025-08-11 00:57:45] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
