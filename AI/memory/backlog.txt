@@ -31632,3 +31632,30 @@
   }
 }
 [2025-08-11 02:07:15] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:07:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 02:07:15] [mem_append]:
+{
+  "ts": "2025-08-11T02:07:15.910957",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Runner/FollowCamera.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n  public class FollowCamera : MonoBehaviour {\n    public Transform target;\n    public Vector3 offset = new Vector3(0f, 5f, -10f);\n    public float smooth = 5f;\n\n    void LateUpdate() {\n      if (target == null) return;\n      transform.position = Vector3.Lerp(transform.position, target.position + offset, smooth * Time.deltaTime);\n      transform.LookAt(target.position + Vector3.up);\n    }\n  }\n}\n",
+    "overwrite": false
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Runner/FollowCamera.cs"
+  },
+  "duration_s": 0.91,
+  "git_head": "02bfa3fbd3aeba7d73e71ade839c1167ca8a957c"
+}
+[2025-08-11 02:07:15] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
