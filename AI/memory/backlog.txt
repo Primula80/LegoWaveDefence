@@ -14771,3 +14771,30 @@
   }
 }
 [2025-08-10 23:52:03] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 23:52:03] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 23:52:03] [planner_notes]:
+[
+  "Opening Proto.unity first as required by policy.",
+  "Wrote small, dependency-light scripts (no Physics reliance) so coin pickup uses distance check; avoids trigger/rigidbody pitfalls.",
+  "Created an Editor AiRoute (verify_scene) because write_file was used; it returns root GameObjects to help verification.",
+  "Compilation may take time after writing scripts; if compile stalls >60s the orchestrator will pin 'compiler_stall' and continue.",
+  "If any add_component fails because the script hasn't compiled yet, the executor is expected to retry/skip; re-run verify_scene to confirm scene contents."
+]
+[2025-08-10 23:52:03] [mem_append]:
+{
+  "ts": "2025-08-10T23:52:03.249302",
+  "type": "plan",
+  "session": "f66e58b9",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 45
+}
+[2025-08-10 23:52:03] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
