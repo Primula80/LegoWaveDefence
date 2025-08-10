@@ -19147,3 +19147,26 @@
   "git_head": "6b4c837b0cda5733824c95733d8e3925a767ef6e"
 }
 [2025-08-11 00:11:47] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:11:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:11:47] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 00:11:48] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/EditorRoutes.cs"
+    }
+  }
+}
+[2025-08-11 00:11:48] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
