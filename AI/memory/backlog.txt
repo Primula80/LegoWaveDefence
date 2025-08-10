@@ -20170,3 +20170,56 @@
   "git_head": "8549ca9a243824bda53d9af5b2718ab88a4e4ed8"
 }
 [2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:12:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:12:08] [step 17/39] ensure_game_object -> {'name': 'Player', 'path': '/Player'}
+[2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/set_transform
+[2025-08-11 00:12:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ok": true
+    }
+  }
+}
+[2025-08-11 00:12:08] [mem_append]:
+{
+  "ts": "2025-08-11T00:12:08.734347",
+  "type": "step",
+  "op": "set_transform",
+  "args": {
+    "path": "/Player",
+    "position": [
+      0,
+      1,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "ok": true
+  },
+  "duration_s": 0.15,
+  "git_head": "672daa26cf0f7625fd08f1f46f722ad98ca47c8e"
+}
+[2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
