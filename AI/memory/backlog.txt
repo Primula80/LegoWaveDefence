@@ -18205,3 +18205,26 @@
     }
   }
 }
+[2025-08-11 00:10:10] [loop] exception: local variable 'res' referenced before assignment
+[2025-08-11 00:10:10] [mem_append]:
+{
+  "ts": "2025-08-11T00:10:10.615939",
+  "type": "pin",
+  "reason": "exception",
+  "error": "local variable 'res' referenced before assignment"
+}
+[2025-08-11 00:10:10] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:10:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:10:10] [repeat-guard] 'local variable 'res' referenced before assignment' x1
+[2025-08-11 00:10:14] [planner] calling OpenAI…
+[2025-08-11 00:10:14] [openai] model=gpt-5-mini temp_included=False value=None
