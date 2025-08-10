@@ -11839,3 +11839,45 @@
   }
 }
 [2025-08-10 22:41:32] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
+[2025-08-10 22:41:32] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 2,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.CharacterController"
+      ],
+      "id": -13426,
+      "name": "Player"
+    }
+  }
+}
+[2025-08-10 22:41:32] [components:after-menu]:
+{
+  "count": 2,
+  "components": [
+    "UnityEngine.Transform",
+    "UnityEngine.CharacterController"
+  ],
+  "id": -13426,
+  "name": "Player"
+}
+[2025-08-10 22:41:32] [mem_append]:
+{
+  "ts": "2025-08-10T22:41:32.971617",
+  "type": "step",
+  "op": "add_component",
+  "args": {
+    "path": "/Player",
+    "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"
+  },
+  "result": {
+    "component": "UnityEngine.CharacterController"
+  },
+  "duration_s": 0.15,
+  "git_head": "0e4d9fb946a461859ed656ffcdb9dc7af37cb3a0"
+}
+[2025-08-10 22:41:33] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
