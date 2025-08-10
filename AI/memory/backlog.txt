@@ -17486,3 +17486,45 @@
     }
   }
 }
+[2025-08-11 00:09:01] [mem_append]:
+{
+  "ts": "2025-08-11T00:09:01.380140",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/Tests/PlayMode/EndlessRunnerPlaymodeTest.cs",
+    "contents": "using UnityEngine.TestTools;\nusing NUnit.Framework;\nusing System.Collections;\nusing UnityEditor.SceneManagement;\nusing UnityEngine;\n\npublic class EndlessRunnerPlaymodeTest {\n  [UnityTest]\n  public IEnumerator ScoreIncreases(){\n    // Open the prototype scene and let it run for ~2 seconds, then assert\n    EditorSceneManager.OpenScene(\"Assets/_Game/Scenes/Proto.unity\");\n    // wait one frame for scene to initialize\n    yield return null;\n    float timer = 0f;\n    while (timer < 2f) { timer += Time.deltaTime; yield return null; }\n    Assert.Greater(ScoreManager.score, 0);\n  }\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/Tests/PlayMode/EndlessRunnerPlaymodeTest.cs"
+  },
+  "duration_s": 16.58,
+  "git_head": "e272be63d4b63ccf940aae24fc336d1e8e352f74"
+}
+[2025-08-11 00:09:01] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:09:01] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:09:01] [step 8/48] write_file -> {'path': 'Assets/Tests/PlayMode/EndlessRunnerPlaymodeTest.cs'}
+[2025-08-11 00:09:01] waiting for compile...
+[2025-08-11 00:09:01] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:09:01] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 00:09:01] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
