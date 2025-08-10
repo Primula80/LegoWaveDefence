@@ -29547,3 +29547,26 @@
 }
 [2025-08-11 01:55:11] [planner] calling OpenAI…
 [2025-08-11 01:55:11] [openai] model=gpt-5 temp_included=False value=None
+[2025-08-11 01:57:11] [loop] exception: HTTPSConnectionPool(host='api.openai.com', port=443): Read timed out. (read timeout=120)
+[2025-08-11 01:57:11] [mem_append]:
+{
+  "ts": "2025-08-11T01:57:11.269697",
+  "type": "pin",
+  "reason": "exception",
+  "error": "HTTPSConnectionPool(host='api.openai.com', port=443): Read timed out. (read timeout=120)"
+}
+[2025-08-11 01:57:11] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:57:11] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:57:11] [repeat-guard] 'HTTPSConnectionPool(host='api.openai.com', port=443): Read timed out. (read timeout=120)' x1
+[2025-08-11 01:57:14] [planner] calling OpenAI…
+[2025-08-11 01:57:15] [openai] model=gpt-5 temp_included=False value=None
