@@ -11448,3 +11448,172 @@
   "steps": 35
 }
 [2025-08-10 22:41:29] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 22:41:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 22:41:29] [plan]:
+{
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Add a PlayMode test that runs 2s and asserts score > 0.",
+  "rationale": "Make small deterministic editor changes: open the scene, add required GameObjects, write minimal runtime scripts to implement movement, scoring, spawner and coin collection, create prefabs, add a lightweight UI, add a PlayMode test, run tests, then build. Keep each step atomic so failures are verifiable and can be pinned if blocked.",
+  "steps": [
+    {
+      "op": "open_scene",
+      "args": {
+        "path": "Assets/_Game/Scenes/Proto.unity"
+      }
+    },
+    {
+      "op": "ensure_game_object",
+      "args": {
+        "name": "Player"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"
+      }
+    },
+    {
+      "op": "create_game_object",
+      "args": {
+        "name": "Player"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "CharacterController"
+      }
+    },
+    {
+      "op": "create_game_object",
+      "args": {
+        "name": "GameManagers"
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/ScoreManager.cs",
+        "contents": "using UnityEngine;\npublic class ScoreManager : MonoBehaviour {\n  public static ScoreManager Instance;\n  public int score;\n  void Awake(){ if(Instance==null){ Instance=this; DontDestroyOnLoad(gameObject);} else { Destroy(gameObject);} }\n  public void Add(int n){ score += n; }\n}"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/GameManagers",
+        "type": "ScoreManager"
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+        "contents": "using UnityEngine;\n[RequireComponent(typeof(CharacterController))]\npublic class PlayerController : MonoBehaviour {\n  public float speed = 5f;\n  CharacterController cc;\n  void Awake(){ cc = GetComponent<CharacterController>(); }\n  void Update(){ if(cc!=null) cc.Move(transform.forward * speed * Time.deltaTime); }\n}"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Player",
+        "type": "PlayerController"
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/Coin.cs",
+        "contents": "using UnityEngine;\npublic class Coin : MonoBehaviour {\n  public int value = 1;\n  void OnTriggerEnter(Collider other){\n    if(other.GetComponent<PlayerController>()!=null){ if(ScoreManager.Instance!=null) ScoreManager.Instance.Add(value); Destroy(gameObject); }\n  }\n}"
+      }
+    },
+    {
+      "op": "create_game_object",
+      "args": {
+        "name": "Coin"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Coin",
+        "type": "SphereCollider"
+      }
+    },
+    {
+      "op": "set_property",
+      "args": {
+        "path": "/Coin",
+        "component": "SphereCollider",
+        "property": "isTrigger",
+        "value": true
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Coin",
+        "type": "Coin"
+      }
+    },
+    {
+      "op": "create_prefab",
+      "args": {
+        "from": "/Coin",
+        "to": "Assets/_Game/Prefabs/Coin.prefab"
+      }
+    },
+    {
+      "op": "write_file",
+      "args": {
+        "relPath": "Assets/_Game/Scripts/Obstacle.cs",
+        "contents": "using UnityEngine;\npublic class Obstacle : MonoBehaviour {\n  // placeholder for obstacle behavior\n}"
+      }
+    },
+    {
+      "op": "create_game_object",
+      "args": {
+        "name": "Obstacle"
+      }
+    },
+    {
+      "op": "add_component",
+      "args": {
+        "path": "/Obstacle",
+         ... (truncated)
+[2025-08-10 22:41:29] [HTTP → UNITY] POST http://127.0.0.1:17890/open_scene
+[2025-08-10 22:41:30] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scenes/Proto.unity"
+    }
+  }
+}
+[2025-08-10 22:41:30] [mem_append]:
+{
+  "ts": "2025-08-10T22:41:30.440992",
+  "type": "step",
+  "op": "open_scene",
+  "args": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "result": {
+    "path": "Assets/_Game/Scenes/Proto.unity"
+  },
+  "duration_s": 0.45,
+  "git_head": "c14cce5b6a296dd5060e00e9164aebc1c4540e22"
+}
+[2025-08-10 22:41:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
