@@ -19985,3 +19985,29 @@
   }
 }
 [2025-08-11 00:12:06] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 00:12:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 00:12:06] [mem_append]:
+{
+  "ts": "2025-08-11T00:12:06.554575",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/EditorRoutes.cs",
+    "contents": "// Auto-generated minimal AiRoute helper (single-responsibility)\nusing UnityEditor; using UnityEngine; using System;\npublic static class EditorRoutes {\n  [AiRoute(\"noop_editor_route\")]\n  public static string Noop(string json) {\n    return \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{}}\";\n  }\n}\n"
+  },
+  "result": {
+    "path": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/EditorRoutes.cs"
+  },
+  "duration_s": 0.96,
+  "git_head": "d309cf46e2bf9efd730723fdf06f62315a25aa40"
+}
+[2025-08-11 00:12:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
