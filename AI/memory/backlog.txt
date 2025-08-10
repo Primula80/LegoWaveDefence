@@ -12350,3 +12350,82 @@
 }
 [2025-08-10 23:03:23] [write_file] waiting for compile/reload…
 [2025-08-10 23:03:23] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:03:24] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:24] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
+[2025-08-10 23:03:24] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:24] [reload_routes warn] reload_routes failed: {'status': 'error', 'message': 'busy: compiling/reloading'}
+[2025-08-10 23:03:24] [write_file] wait/reload warn: wait_compilation failed: {'status': 'error', 'message': 'busy: compiling/reloading'}
+[2025-08-10 23:03:24] [mem_append]:
+{
+  "ts": "2025-08-10T23:03:24.258866",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+    "contents": "using UnityEngine;\n\npublic class PlayerController : MonoBehaviour {\n  public float speed = 5f;\n  CharacterController cc;\n  public static int Score = 0;\n\n  void Start() {\n    cc = GetComponent<CharacterController>();\n  }\n\n  void Update() {\n    // Simple constant forward motion (endless runner)\n    Vector3 move = Vector3.forward * speed * Time.deltaTime;\n    if (cc != null) cc.Move(move);\n  }\n\n  void OnTriggerEnter(Collider other) {\n    // Collect coins by detecting Coin component\n    var coin = other.GetComponent<Coin>();\n    if (coin != null) {\n      Score += 1;\n      Destroy(other.gameObject);\n    }\n  }\n}\n"
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/PlayerController.cs"
+  },
+  "duration_s": 0.65,
+  "git_head": "5982a77d94dae99e8cc7f118410961da3c7d7bfd"
+}
+[2025-08-10 23:03:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:03:24] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:24] [mem_append] Unity busy, retrying in 0.5s (try 1)
+[2025-08-10 23:03:24] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:03:24] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:03:28] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:03:28] [step 2/32] write_file -> {'path': 'Assets/_Game/Scripts/PlayerController.cs'}
+[2025-08-10 23:03:28] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:03:28] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/Coin.cs"
+    }
+  }
+}
+[2025-08-10 23:03:28] [write_file] waiting for compile/reload…
+[2025-08-10 23:03:28] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
