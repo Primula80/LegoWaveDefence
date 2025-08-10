@@ -17801,3 +17801,42 @@
   }
 }
 [2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:09:04] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-11 00:09:04] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "TrackSpawner",
+      "path": "/TrackSpawner"
+    }
+  }
+}
+[2025-08-11 00:09:04] [mem_append]:
+{
+  "ts": "2025-08-11T00:09:04.634829",
+  "type": "step",
+  "op": "ensure_game_object",
+  "args": {
+    "name": "TrackSpawner"
+  },
+  "result": {
+    "name": "TrackSpawner",
+    "path": "/TrackSpawner"
+  },
+  "duration_s": 0.15,
+  "git_head": "80f93168b42e4cb2924e97b8b04f5a854ab8df78"
+}
+[2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
