@@ -30892,3 +30892,123 @@
   }
 }
 [2025-08-11 02:06:42] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:43] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:43] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:43] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:43] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:43] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:43] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:43] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:43] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:43] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:44] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:44] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:44] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:45] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:45] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:45] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:45] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 02:06:45] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 02:06:45] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:06:46] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
