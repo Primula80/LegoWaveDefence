@@ -7658,3 +7658,28 @@
   }
 }
 [2025-08-10 21:37:02] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 21:37:02] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 21:37:02] [planner_notes]:
+[
+  "Using existing Editor endpoints: open_scene, create_game_object, add_component, set_transform, save_scene, set_build_scenes, build_player.",
+  "If add_component fails due to type resolution for CharacterController, plan will need a small helper endpoint to add built-in components \u2014 pin and replan then.",
+  "Build output path follows project defaults: Builds/Win64/Proto/Proto.exe; update if build settings differ."
+]
+[2025-08-10 21:37:02] [mem_append]:
+{
+  "ts": "2025-08-10T21:37:02.471841",
+  "type": "plan",
+  "session": "7b529e63",
+  "goal": "Open Proto scene, create a GameObject named Player with a CharacterController, move it to (0,1,0), save scene, set build scenes to Proto, and make a Windows dev build.",
+  "steps": 9
+}
+[2025-08-10 21:37:02] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
