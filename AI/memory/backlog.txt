@@ -21079,3 +21079,67 @@
   "git_head": "4c96acf0879be801abaffbba72c38bbb7a8785d3"
 }
 [2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:56:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 00:56:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 00:56:56] [mem_append]:
+{
+  "ts": "2025-08-11T00:56:56.982373",
+  "type": "compile_report",
+  "wrote": "Assets/_Game/Scripts/RunnerController.cs",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0
+  },
+  "errors": [],
+  "files": []
+}
+[2025-08-11 00:56:56] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:56:57] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:56:57] [HTTP → UNITY] POST http://127.0.0.1:17890/find_script_by_class
+[2025-08-11 00:56:57] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/EndlessRunner/TrackSpawner.cs"
+    }
+  }
+}
+[2025-08-11 00:56:57] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
