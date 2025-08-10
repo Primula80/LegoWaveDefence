@@ -7959,3 +7959,15 @@
 }
 [2025-08-10 21:37:04] [fallback] add_component_id on id=-3242
 [2025-08-10 21:37:04] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_id
+[2025-08-10 21:37:05] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "component": "UnityEngine.CharacterController",
+      "onId": -3242
+    }
+  }
+}
+[2025-08-10 21:37:05] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
