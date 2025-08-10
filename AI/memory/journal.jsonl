@@ -500,3 +500,5 @@
 {"ts": "2025-08-11T02:45:14.333791", "type": "step", "op": "add_component", "args": {"path": "/Player", "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"}, "result": {"component": "UnityEngine.CharacterController"}, "duration_s": 0.31, "git_head": "54b01798e694df081bc4e181bbe33c190fd19af3"}
 {"ts": "2025-08-11T02:45:14.664615", "type": "step", "op": "index_project", "args": {}, "result": {"path": "AI/index.json", "scenes": 39}, "duration_s": 0.17, "git_head": "db0a53a8b3217eda8ed91d42446d5b936a87f7e2"}
 {"ts": "2025-08-11T02:45:14.950095", "type": "step", "op": "ensure_game_object", "args": {"name": "Proto", "parent": null}, "result": {"name": "Proto", "path": "/Proto"}, "duration_s": 0.15, "git_head": "db0a53a8b3217eda8ed91d42446d5b936a87f7e2"}
+{"ts": "2025-08-11T02:45:15.384711", "type": "step", "op": "save_scene", "args": {}, "result": {"path": "Assets/_Game/Scenes/Proto.unity"}, "duration_s": 0.23, "git_head": "11eead6194ae847edfc4657a0b0c38f9c7e020c8"}
+{"ts": "2025-08-11T02:45:42.496230", "type": "pin", "reason": "exception", "error": "get_console failed: {'status': 'error', 'message': '<non-JSON response>'}"}

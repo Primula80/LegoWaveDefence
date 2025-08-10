@@ -33487,3 +33487,178 @@
   "git_head": "11eead6194ae847edfc4657a0b0c38f9c7e020c8"
 }
 [2025-08-11 02:45:15] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:45:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:45:15] [step 6/8] save_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-11 02:45:15] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:45:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:15] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:45:16] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:16] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:45:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:17] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:45:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:18] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:45:21] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:21] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:45:23] [retry:get_console] attempt 1 failed: get_console failed: {'status': 'error', 'message': '<non-JSON response>'}
+[2025-08-11 02:45:24] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:45:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:24] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:45:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:24] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:45:25] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:25] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:45:27] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:27] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:45:29] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:29] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:45:31] [retry:get_console] attempt 2 failed: get_console failed: {'status': 'error', 'message': '<non-JSON response>'}
+[2025-08-11 02:45:32] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 02:45:33] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:33] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 1/5
+[2025-08-11 02:45:33] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:33] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 2/5
+[2025-08-11 02:45:34] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:34] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 3/5
+[2025-08-11 02:45:36] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:36] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 4/5
+[2025-08-11 02:45:38] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "<non-JSON response>"
+  }
+}
+[2025-08-11 02:45:38] [unity_post:get_console] error get_console failed: {'status': 'error', 'message': '<non-JSON response>'}, retry 5/5
+[2025-08-11 02:45:40] [retry:get_console] attempt 3 failed: get_console failed: {'status': 'error', 'message': '<non-JSON response>'}
+[2025-08-11 02:45:42] [loop] exception: get_console failed: {'status': 'error', 'message': '<non-JSON response>'}
+[2025-08-11 02:45:42] [mem_append]:
+{
+  "ts": "2025-08-11T02:45:42.496230",
+  "type": "pin",
+  "reason": "exception",
+  "error": "get_console failed: {'status': 'error', 'message': '<non-JSON response>'}"
+}
+[2025-08-11 02:45:42] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:45:42] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:45:42] [repeat-guard] 'get_console failed: {'status': 'error', 'message': '<non-JSON response>'}' x1
+[2025-08-11 02:45:46] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
