@@ -24505,3 +24505,19 @@
   }
 }
 [2025-08-11 01:28:27] [HTTP → UNITY] POST http://127.0.0.1:17890/resolve_path
+[2025-08-11 01:28:27] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "id": -8480,
+      "name": "Player",
+      "path": "/Player",
+      "scene": "Assets/_Game/Scenes/Proto.unity",
+      "active": true
+    }
+  }
+}
+[2025-08-11 01:28:27] [fallback] add_component_id on id=-8480
+[2025-08-11 01:28:27] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_id
