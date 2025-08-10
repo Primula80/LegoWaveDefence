@@ -23103,3 +23103,32 @@
   }
 }
 [2025-08-11 01:27:07] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 01:27:07] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 01:27:07] [planner_notes]:
+[
+  "Opened Proto.unity first per policy before any scene mutations.",
+  "Searched for existing scripts/prefab before writing to avoid duplicates.",
+  "Wrote minimal runtime scripts: PlayerController, ScoreManager, Coin, Obstacle, ProceduralSpawner.",
+  "Created scene GameObjects, wired references, created prefabs for coin/obstacle/player, and simple UI.",
+  "Added a PlayMode test that loads the Proto scene, waits 2s, and asserts ScoreManager.Score > 0.",
+  "Index + console check scheduled before running tests and build; if console errors appear, inspect file contents and fix.",
+  "If any single operation fails repeatedly due to capability (e.g., linking prefab refs), a pin will be recorded and plan re-run around it."
+]
+[2025-08-11 01:27:07] [mem_append]:
+{
+  "ts": "2025-08-11T01:27:07.834641",
+  "type": "plan",
+  "session": "4704b51b",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 44
+}
+[2025-08-11 01:27:07] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
