@@ -1,39 +1,31 @@
+namespace YourCo.AI.Runner
+{
 using UnityEngine;
 
 public class TrackSpawner : MonoBehaviour {
-    public float segmentLength = 10f;
-    public int initialSegments = 5;
-    public float spawnZ = 0f;
-    public Transform parent;
+    public GameObject coinPrefab;
+    public GameObject obstaclePrefab;
+    public Transform player;
+    public float spawnAhead = 30f;
+    public float spawnInterval = 10f;
 
-    void Start() {
-        // spawn simple ground segments and a few coins/obstacles
-        for (int i = 0; i < initialSegments; i++) SpawnSegment();
+    private float nextSpawnZ = 0f;
+
+    void Start(){ nextSpawnZ = transform.position.z; }
+
+    void Update(){
+        if (player == null) return;
+        // spawn while we are behind the player + spawnAhead
+        while (nextSpawnZ < player.position.z + spawnAhead){
+            Vector3 spawnPos = new Vector3(0f, 0.5f, nextSpawnZ);
+            if (Random.value > 0.5f && coinPrefab != null){
+                Instantiate(coinPrefab, spawnPos, Quaternion.identity);
+            } else if (obstaclePrefab != null){
+                Instantiate(obstaclePrefab, spawnPos, Quaternion.identity);
+            }
+            nextSpawnZ += spawnInterval;
+        }
     }
+}
 
-    void SpawnSegment() {
-        GameObject seg = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        seg.transform.position = new Vector3(0, -0.5f, spawnZ + segmentLength * 0.5f);
-        seg.transform.localScale = new Vector3(6f, 1f, segmentLength);
-        seg.name = "Segment_" + spawnZ;
-        if (parent != null) seg.transform.SetParent(parent, true);
-
-        // create a coin
-        GameObject coin = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        coin.transform.position = new Vector3(0, 0.5f, spawnZ + segmentLength * 0.5f);
-        coin.transform.localScale = Vector3.one * 0.5f;
-        coin.name = "CoinRuntime";
-        var coinCollider = coin.GetComponent<Collider>();
-        if (coinCollider != null) coinCollider.isTrigger = true;
-        coin.AddComponent<Coin>();
-
-        // create an obstacle
-        GameObject obs = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        obs.transform.position = new Vector3(2f, 0.5f, spawnZ + segmentLength * 0.5f + 2f);
-        obs.transform.localScale = new Vector3(1f, 1f, 1f);
-        obs.name = "ObstacleRuntime";
-        obs.AddComponent<Obstacle>();
-
-        spawnZ += segmentLength;
-    }
 }
