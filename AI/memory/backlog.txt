@@ -13839,3 +13839,27 @@
   "git_head": "7b2590ce4f3fc624fd6311f29742da7f753312bf"
 }
 [2025-08-10 23:24:13] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:13] [step 12/37] add_component -> {'component': 'PlayerController'}
+[2025-08-10 23:24:13] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-10 23:24:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-10 23:24:13] [HTTP → UNITY] POST http://127.0.0.1:17890/create_game_object
