@@ -32471,3 +32471,79 @@
 [2025-08-11 02:36:55] [mem_kv_get] milestones_json -> 
 [2025-08-11 02:36:55] [planner:overview] requesting milestones…
 [2025-08-11 02:36:55] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-11 02:37:08] [mem_kv_set] milestones_json=[{"id": "m1", "title": "Scene & compile health", "done_when": "file_exists:Assets/_Game/Scenes/Proto.unity && no_compile_errors"}, {"id": "m2", "title": "Player: CharacterController + PlayerController
+[2025-08-11 02:37:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_set
+[2025-08-11 02:37:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ok": true
+    }
+  }
+}
+[2025-08-11 02:37:08] [mem_append]:
+{
+  "ts": "2025-08-11T02:37:08.797790",
+  "type": "overview",
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "Scene & compile health",
+      "done_when": "file_exists:Assets/_Game/Scenes/Proto.unity && no_compile_errors"
+    },
+    {
+      "id": "m2",
+      "title": "Player: CharacterController + PlayerController script",
+      "done_when": "go_exists:/Player && comp_exists:/Player:CharacterController && class_exists:PlayerController"
+    },
+    {
+      "id": "m3",
+      "title": "Collectible & Obstacle prefabs + classes",
+      "done_when": "file_exists:Assets/_Game/Prefabs/Coin.prefab && file_exists:Assets/_Game/Prefabs/Obstacle.prefab && class_exists:CoinCollectible && class_exists:Obstacle"
+    },
+    {
+      "id": "m4",
+      "title": "Procedural track spawner implemented",
+      "done_when": "class_exists:TrackSpawner && go_exists:/TrackSpawner"
+    },
+    {
+      "id": "m5",
+      "title": "Simple score UI in scene",
+      "done_when": "file_exists:Assets/_Game/Prefabs ... (truncated)
+[2025-08-11 02:37:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:37:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:37:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_get
+[2025-08-11 02:37:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": ""
+  }
+}
+[2025-08-11 02:37:09] [mem_kv_get] current_milestone_id -> 
+[2025-08-11 02:37:09] [mem_kv_set] current_milestone_id=m1
+[2025-08-11 02:37:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_kv_set
+[2025-08-11 02:37:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ok": true
+    }
+  }
+}
+[2025-08-11 02:37:09] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
