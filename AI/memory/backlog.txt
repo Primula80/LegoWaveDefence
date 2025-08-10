@@ -7079,3 +7079,29 @@
   }
 }
 [2025-08-10 14:57:05] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
+[2025-08-10 14:57:05] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 1,
+      "components": [
+        "UnityEngine.Transform"
+      ],
+      "id": -2682,
+      "name": "Player"
+    }
+  }
+}
+[2025-08-10 14:57:05] [components:id]:
+{
+  "count": 1,
+  "components": [
+    "UnityEngine.Transform"
+  ],
+  "id": -2682,
+  "name": "Player"
+}
+[2025-08-10 14:57:05] [fallback] add_component_menu 'Component/Physics/Character Controller' on /Player
+[2025-08-10 14:57:05] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_menu
