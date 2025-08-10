@@ -26836,3 +26836,37 @@
     }
   }
 }
+[2025-08-11 01:45:20] [mem_append]:
+{
+  "ts": "2025-08-11T01:45:20.750946",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n    public class PlayerController : MonoBehaviour {\n        public float speed = 5f;\n        public CharacterController cc;\n\n        void Start() {\n            if (cc == null) cc = GetComponent<CharacterController>();\n        }\n\n        void Update() {\n            // simple forward movement\n            Vector3 move = Vector3.forward * speed * Time.deltaTime;\n            if (cc != null) cc.Move(move);\n            else transform.position += move;\n        }\n\n        void OnTriggerEnter(Collider other) {\n            var coin = other.GetComponent<Coin>();\n            if (coin != null) {\n                ScoreManager.Instance?.AddScore(1);\n                Destroy(other.gameObject);\n                return;\n            }\n            var obs = other.GetComponen ... (truncated)
+[2025-08-11 01:45:20] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:45:20] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:45:20] [step 1/31] write_file -> {'path': 'Assets/_Game/Scripts/PlayerController.cs'}
+[2025-08-11 01:45:20] waiting for compile...
+[2025-08-11 01:45:20] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:45:20] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:45:20] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
