@@ -12,6 +12,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEditor.Compilation; // <— reload/compile hooks
 
 [InitializeOnLoad]
 public static class AiAutomationServer
@@ -29,19 +30,39 @@ public static class AiAutomationServer
     private static readonly string k_MemDir = Path.Combine(k_AIDir, "memory").Replace('\\', '/');
     private static readonly string k_ArtDir = Path.Combine(k_MemDir, "artifacts").Replace('\\', '/');
 
+    // runtime state
     static HttpListener _listener;
     static Thread _thread;
     static volatile bool _stop;
+    static volatile bool _starting;
+    static volatile bool _busyCompilation; // <— gate requests during compile/reload
 
     [Serializable] class IdReq { public int id; public string type; public string path; public string menu; }
-    [Serializable] class HasGoReq { public string path; }
-
+    [Serializable] class HasGoReq { public string path; public string name; }
 
     static AiAutomationServer()
     {
         Directory.CreateDirectory(k_ArtDir);
+
+        // Start on domain load
         EditorApplication.delayCall += Start;
         EditorApplication.quitting += Stop;
+
+        // Compilation + domain reload awareness
+        CompilationPipeline.compilationStarted += _ => { _busyCompilation = true; };
+        CompilationPipeline.compilationFinished += _ => { _busyCompilation = false; };
+
+        AssemblyReloadEvents.beforeAssemblyReload += () =>
+        {
+            _busyCompilation = true;
+            Stop();
+        };
+        AssemblyReloadEvents.afterAssemblyReload += () =>
+        {
+            _busyCompilation = false;
+            // delay a tick so the editor is stable
+            EditorApplication.delayCall += Start;
+        };
     }
 
     [MenuItem("AI Automation/Toggle Server")]
@@ -53,18 +74,43 @@ public static class AiAutomationServer
 
     static void Start()
     {
-        Debug.Log("AI_AUTOMATION_TOKEN=" + Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN"));
+        if (_starting) return;
+        if (_listener != null) return;
+
+        _starting = true;
         try
         {
-            if (_listener != null) return;
+            Debug.Log("AI_AUTOMATION_TOKEN=" + (Environment.GetEnvironmentVariable("AI_AUTOMATION_TOKEN") ?? "<not set>"));
 
             _stop = false;
             _listener = new HttpListener();
             _listener.Prefixes.Add(k_Prefix127);
             _listener.Prefixes.Add(k_PrefixLocalhost);
-            _listener.Start();
 
-            _thread = new Thread(Loop) { IsBackground = true };
+            // Port may still be in TIME_WAIT after reload — retry a few times
+            const int maxAttempts = 5;
+            int attempt = 0;
+            while (true)
+            {
+                try
+                {
+                    _listener.Start();
+                    break;
+                }
+                catch (HttpListenerException e)
+                {
+                    attempt++;
+                    if (attempt >= maxAttempts)
+                    {
+                        Debug.LogError($"[AI Server] Start failed after {attempt} attempts: {e.Message}");
+                        throw;
+                    }
+                    Debug.LogWarning($"[AI Server] Start failed (attempt {attempt}): {e.Message}. Retrying…");
+                    Thread.Sleep(200 + attempt * 200);
+                }
+            }
+
+            _thread = new Thread(Loop) { IsBackground = true, Name = "AiAutomationServer" };
             _thread.Start();
 
             Debug.Log($"[AI Server] Listening at {k_Prefix127} (and {k_PrefixLocalhost})");
@@ -73,6 +119,10 @@ public static class AiAutomationServer
         {
             Debug.LogError($"[AI Server] Start failed: {e}");
             Stop();
+        }
+        finally
+        {
+            _starting = false;
         }
     }
 
@@ -94,20 +144,22 @@ public static class AiAutomationServer
             {
                 ctx = _listener.GetContext();
 
-                // Fast-path /ping on background thread (no Unity API)
+                // Fast-path routes handled on the background thread (no Unity API)
                 var route = ctx.Request?.Url?.AbsolutePath?.Trim('/')?.ToLowerInvariant() ?? "";
-                if (route == "ping")
+
+                if (route == "ping" || route == "health")
                 {
-                    if (ctx.Request.Headers[k_HeaderToken] != k_Token)
-                        Write(ctx, 401, JsonErr("unauthorized"));
-                    else
-                        Write(ctx, 200, JsonOkObj(new { status = "ok", message = "pong" }));
+                    // Keep health lightweight and available even during reloads.
+                    Write(ctx, 200, "{\"status\":\"ok\",\"data\":{\"alive\":true}}");
                     continue;
                 }
 
+                // For everything else, hop to main thread
                 var captured = ctx;
                 EditorApplication.delayCall += () => Handle(captured);
             }
+            catch (ObjectDisposedException) { break; }
+            catch (HttpListenerException) { break; }
             catch (Exception ex)
             {
                 if (ctx != null) { try { Write(ctx, 500, JsonErr(ex.Message)); } catch { } }
@@ -119,12 +171,14 @@ public static class AiAutomationServer
     {
         try
         {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            // If editor is compiling/updating (or we’re crossing a reload), return a consistent 503
+            if (_busyCompilation || EditorApplication.isCompiling || EditorApplication.isUpdating)
             {
                 Write(ctx, 503, JsonErr("busy: compiling/reloading"));
                 return;
             }
 
+            // Token check (allow health/ping without token — already fast-pathed)
             if (ctx.Request.Headers[k_HeaderToken] != k_Token)
             {
                 Write(ctx, 401, JsonErr("unauthorized"));
@@ -132,7 +186,6 @@ public static class AiAutomationServer
             }
 
             var route = ctx.Request.Url.AbsolutePath.Trim('/').ToLowerInvariant();
-
             string body = "";
             using (var reader = new StreamReader(
                        ctx.Request.InputStream,
@@ -166,11 +219,11 @@ public static class AiAutomationServer
                 case "link_reference": res = LinkReference(body); break;
                 case "execute_menu_item": res = ExecuteMenuItem(body); break;
 
-                // Authoring/lookup (lets the model add new endpoints & search)
+                // Authoring/lookup
                 case "write_file": res = WriteFile(body); break;
                 case "search_assets": res = SearchAssets(body); break;
 
-                // Orchestrator support (memory/diagnostics/build/etc.)
+                // Orchestrator support
                 case "mem_append": res = MemAppend(body); break;
                 case "mem_kv_set": res = MemKvSet(body); break;
                 case "mem_kv_get": res = MemKvGet(body); break;
@@ -246,7 +299,7 @@ public static class AiAutomationServer
         }
         Selection.activeGameObject = go;
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-        return JsonOkObj(new { name = go.name, path = "/" + go.name });
+        return JsonOkObj(new { name = go.name, path = GetPath(go.transform) });
     }
 
     // { "name":"Player", "parent":"/Root" } -> ensures exists, returns path
@@ -255,8 +308,7 @@ public static class AiAutomationServer
         var req = JsonUtility.FromJson<CreateGoReq>(json);
         if (req == null || string.IsNullOrEmpty(req.name)) return JsonErr("missing 'name'");
 
-        var path = "/" + req.name;
-        var go = GameObject.Find(path) ?? GameObject.Find(req.name);
+        var go = GameObject.Find("/" + req.name) ?? GameObject.Find(req.name);
         if (!go)
         {
             go = new GameObject(req.name);
@@ -275,20 +327,20 @@ public static class AiAutomationServer
     {
         if (string.IsNullOrEmpty(typeSpec)) return null;
 
-        // If assembly-qualified works, use it
         var t = Type.GetType(typeSpec, throwOnError: false);
         if (t != null) return t;
 
-        // Maybe "UnityEngine.CharacterController" (no assembly)
-        t = Type.GetType(typeSpec + ", UnityEngine.PhysicsModule", throwOnError: false);
-        if (t != null) return t;
+        // common Unity assemblies
+        foreach (var asmName in new[] { "UnityEngine.PhysicsModule", "UnityEngine.CoreModule", "UnityEngine.UI", "UnityEngine" })
+        {
+            t = Type.GetType($"{typeSpec}, {asmName}", throwOnError: false);
+            if (t != null) return t;
+        }
 
-        // Strip assembly part if present
         var comma = typeSpec.IndexOf(',');
         var shortSpec = comma > 0 ? typeSpec.Substring(0, comma).Trim() : typeSpec.Trim();
-        var shortName = shortSpec.Contains(".") ? shortSpec : shortSpec; // could be "CharacterController"
+        var shortName = shortSpec.Contains(".") ? shortSpec.Substring(shortSpec.LastIndexOf('.') + 1) : shortSpec;
 
-        // Scan all loaded assemblies
         foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
         {
             try
@@ -302,7 +354,7 @@ public static class AiAutomationServer
                     if (string.Equals(type.Name, shortName, StringComparison.Ordinal)) return type;
                 }
             }
-            catch { /* dynamic assemblies can throw */ }
+            catch { }
         }
         return null;
     }
@@ -311,8 +363,8 @@ public static class AiAutomationServer
     {
         if (!go || string.IsNullOrEmpty(typeSpec)) return false;
         var comma = typeSpec.IndexOf(',');
-        var targetFull = (comma > 0 ? typeSpec.Substring(0, comma) : typeSpec).Trim();           // e.g. UnityEngine.CharacterController
-        var targetShort = targetFull.Contains(".") ? targetFull.Substring(targetFull.LastIndexOf('.') + 1) : targetFull; // CharacterController
+        var targetFull = (comma > 0 ? typeSpec.Substring(0, comma) : typeSpec).Trim();
+        var targetShort = targetFull.Contains(".") ? targetFull.Substring(targetFull.LastIndexOf('.') + 1) : targetFull;
 
         var comps = go.GetComponents<Component>();
         foreach (var c in comps)
@@ -326,18 +378,16 @@ public static class AiAutomationServer
         return false;
     }
 
-
     static Type ResolveType(string typeSpec)
     {
         if (string.IsNullOrEmpty(typeSpec)) return null;
-
         if (typeSpec.Contains(","))
         {
             var t0 = Type.GetType(typeSpec, throwOnError: false);
             if (t0 != null) return t0;
         }
 
-        string[] guesses = new[]{
+        string[] guesses = new[] {
             $"UnityEngine.{typeSpec}, UnityEngine",
             $"UnityEngine.{typeSpec}, UnityEngine.CoreModule",
             $"UnityEngine.{typeSpec}, UnityEngine.PhysicsModule",
@@ -367,14 +417,21 @@ public static class AiAutomationServer
     static string ResolvePath(string json)
     {
         var r = JsonUtility.FromJson<HasGoReq>(json);
-        if (r == null || string.IsNullOrEmpty(r.path)) return JsonErr("resolve_path requires 'path'");
-        var go = GameObject.Find(r.path);
-        if (!go) return JsonErr($"gameobject not found: {r.path}");
+        if (r == null || (string.IsNullOrEmpty(r.path) && string.IsNullOrEmpty(r.name)))
+            return JsonErr("resolve_path requires 'path' or 'name'");
+
+        GameObject go = null;
+        if (!string.IsNullOrEmpty(r.path))
+            go = GameObject.Find(r.path);
+        else if (!string.IsNullOrEmpty(r.name))
+            go = GameObject.Find("/" + r.name) ?? GameObject.Find(r.name);
+
+        if (!go) return JsonErr($"gameobject not found: {(r.path ?? r.name)}");
         return JsonOkObj(new
         {
             id = go.GetInstanceID(),
             name = go.name,
-            path = r.path,
+            path = GetPath(go.transform),
             scene = go.scene.path,
             active = go.activeInHierarchy
         });
@@ -406,7 +463,7 @@ public static class AiAutomationServer
         var go = EditorUtility.InstanceIDToObject(r.id) as GameObject;
         if (!go) return JsonErr($"object not found by id: {r.id}");
         var comps = go.GetComponents<Component>();
-        var names = new System.Collections.Generic.List<string>();
+        var names = new List<string>();
         foreach (var c in comps) if (c) names.Add(c.GetType().FullName);
         return JsonOkObj(new { count = names.Count, components = names.ToArray(), id = r.id, name = go.name });
     }
@@ -422,7 +479,6 @@ public static class AiAutomationServer
         }
         if (!go) return JsonErr("add_component_menu requires 'id' or 'path' to resolve the GameObject");
 
-        // Default menu for CharacterController; allow override via r.menu
         var menu = string.IsNullOrEmpty(r?.menu) ? "Component/Physics/Character Controller" : r.menu;
 
         var prev = Selection.activeGameObject;
@@ -436,34 +492,33 @@ public static class AiAutomationServer
         return JsonOkObj(new { viaMenu = true, menu, id = go.GetInstanceID(), name = go.name });
     }
 
-
-    // { "path":"/Player" }
+    // { "path":"/Player" } or { "name":"Player" }
     static string HasGameObject(string json)
     {
-        var o = JsonUtility.FromJson<CreateGoReq>(json);
-        if (o == null || string.IsNullOrEmpty(o.name) && string.IsNullOrEmpty(o.parent) && string.IsNullOrEmpty(o.name))
-        {
-            // accept both {path:"/Player"} and {name:"Player"}
-            var jo = JsonUtility.FromJson<HasGoReq>(json);
-            var p = jo != null ? jo.path : null;
-            bool ok = !string.IsNullOrEmpty(p) && GameObject.Find(p) != null;
-            return JsonOkObj(new { exists = ok });
-        }
-        return JsonErr("has_game_object requires 'path'");
+        var r = JsonUtility.FromJson<HasGoReq>(json);
+        if (r == null || (string.IsNullOrEmpty(r.path) && string.IsNullOrEmpty(r.name)))
+            return JsonErr("has_game_object requires 'path' or 'name'");
+
+        GameObject go = null;
+        if (!string.IsNullOrEmpty(r.path))
+            go = GameObject.Find(r.path);
+        else if (!string.IsNullOrEmpty(r.name))
+            go = GameObject.Find("/" + r.name) ?? GameObject.Find(r.name);
+
+        return JsonOkObj(new { exists = go != null });
     }
 
     // { "path":"/Player" }
     static string ListComponents(string json)
     {
         var r = JsonUtility.FromJson<HasGoReq>(json);
-        var go = GameObject.Find(r?.path);
+        var go = (!string.IsNullOrEmpty(r?.path) ? GameObject.Find(r.path) : null);
         if (!go) return JsonErr($"gameobject not found: {r?.path}");
         var comps = go.GetComponents<Component>();
-        var names = new System.Collections.Generic.List<string>();
+        var names = new List<string>();
         foreach (var c in comps) if (c) names.Add(c.GetType().FullName);
         return JsonOkObj(new { count = names.Count, components = names.ToArray() });
     }
-
 
     // { "path":"/Player", "type":"CharacterController" }
     static string HasComponent(string json)
@@ -479,8 +534,6 @@ public static class AiAutomationServer
         return JsonOkObj(new { exists });
     }
 
-
-
     // { "path":"/Player", "type":"UnityEngine.CharacterController, UnityEngine.PhysicsModule" }
     static string AddComponent(string json)
     {
@@ -488,11 +541,9 @@ public static class AiAutomationServer
         var go = GameObject.Find(req.path);
         if (!go) return JsonErr($"gameobject not found: {req.path}");
 
-        // Loose resolve
         var t = ResolveTypeLoose(req.type);
         if (t == null) return JsonErr($"type not found: {req.type}");
 
-        // Already present?
         if (GameObjectHasComponentByString(go, req.type))
             return JsonOkObj(new { component = t.FullName, alreadyHad = true });
 
@@ -501,7 +552,6 @@ public static class AiAutomationServer
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
         return JsonOkObj(new { component = comp.GetType().FullName });
     }
-
 
     // { "path":"/Player", "position":[0,1,0], "rotation":[0,0,0], "scale":[1,1,1] }
     static string SetTransform(string json)
@@ -699,17 +749,18 @@ public static class AiAutomationServer
     static string WaitCompilation()
     {
         var start = DateTime.UtcNow;
-        while (EditorApplication.isCompiling || EditorApplication.isUpdating)
+        while (_busyCompilation || EditorApplication.isCompiling || EditorApplication.isUpdating)
         {
             if ((DateTime.UtcNow - start).TotalSeconds > 120)
                 return JsonErr("timeout waiting for compilation");
-            System.Threading.Thread.Sleep(100);
+            Thread.Sleep(100);
         }
         return JsonOkObj(new { ready = true });
     }
 
     static string ReloadRoutes()
     {
+        // no-op; routes are static in this server
         return JsonOkObj(new { reloaded = true });
     }
 
@@ -735,11 +786,13 @@ public static class AiAutomationServer
 
     static string GetConsole(string json)
     {
+        // If you want real console scraping, wire up LogEntries via reflection; placeholder for now
         return JsonOkObj(new { summary = new { errors = 0, warnings = 0, logs = 0 } });
     }
 
     static string RunTests(string json)
     {
+        // Wire up TestRunner API if needed; placeholder summary for now
         return JsonOkObj(new { summary = new { passed = 0, failed = 0, inconclusive = 0, skipped = 0 } });
     }
 
@@ -920,10 +973,6 @@ public static class AiAutomationServer
     {
         return "{\"status\":\"ok\",\"data\":" + MiniJson(obj) + "}";
     }
-
-    //static string JsonOkObj(object anon) => $"{{\"status\":\"ok\",\"data\":{JsonUtility.ToJson(new Wrapper(anon))}}}".Replace("{\"v\":", "").TrimEnd('}');
-    //[Serializable] class Wrapper { public object v; public Wrapper(object o) { v = o; } }
-
 
     static string JsonErr(string msg) => $"{{\"status\":\"error\",\"message\":{ToJsonString(msg)}}}";
     static string ToJsonString(string s) => $"\"{(s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"")}\"";

@@ -349,6 +349,8 @@
       "Assets/TigerForge/EasyEventManager/Demo/GroupDemo/MainPlayer.cs",
       "Assets/TutorialInfo/Scripts/Readme.cs",
       "Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs",
+      "Assets/_Game/Scripts/Coin.cs",
+      "Assets/_Game/Scripts/PlayerController.cs",
       "Assets/_Game/Scripts/ScoreManager.cs"
     ],
     "shaders": [
@@ -377,7 +379,7 @@
     "materials": 36,
     "prefabs": 33,
     "scenes": 22,
-    "scripts": 219,
+    "scripts": 221,
     "shaders": 18
   }
 }

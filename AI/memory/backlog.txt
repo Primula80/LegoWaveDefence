@@ -12429,3 +12429,189 @@
 }
 [2025-08-10 23:03:28] [write_file] waiting for compile/reload…
 [2025-08-10 23:03:28] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:03:29] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:29] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
+[2025-08-10 23:03:29] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:29] [reload_routes warn] reload_routes failed: {'status': 'error', 'message': 'busy: compiling/reloading'}
+[2025-08-10 23:03:29] [write_file] wait/reload warn: wait_compilation failed: {'status': 'error', 'message': 'busy: compiling/reloading'}
+[2025-08-10 23:03:30] [mem_append]:
+{
+  "ts": "2025-08-10T23:03:29.985783",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Coin.cs",
+    "contents": "using UnityEngine;\n\npublic class Coin : MonoBehaviour {\n  // Marker class for coin collectibles\n}\n"
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Coin.cs"
+  },
+  "duration_s": 0.75,
+  "git_head": "8b0b7bef8b83934508a69da3231f0017c59f39f6"
+}
+[2025-08-10 23:03:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:03:30] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:30] [mem_append] Unity busy, retrying in 0.5s (try 1)
+[2025-08-10 23:03:30] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:03:30] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:03:30] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:03:30] [mem_append] Unity busy, retrying in 1.0s (try 2)
+[2025-08-10 23:03:31] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:03:32] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:03:34] [loop] exception: HTTPConnectionPool(host='127.0.0.1', port=17890): Max retries exceeded with url: /mem_append (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002C56B73BD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+[2025-08-10 23:03:34] [mem_append]:
+{
+  "ts": "2025-08-10T23:03:34.414472",
+  "type": "pin",
+  "reason": "exception",
+  "error": "HTTPConnectionPool(host='127.0.0.1', port=17890): Max retries exceeded with url: /mem_append (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002C56B73BD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))"
+}
+[2025-08-10 23:03:34] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:22:36] backlog started
+[2025-08-10 23:22:36] --- SESSION START ---
+[2025-08-10 23:22:36] AI_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 23:22:36] REPO_ROOT=E:\Unity\LegoWaveDefence
+[2025-08-10 23:22:36] MODEL=gpt-5-mini
+[2025-08-10 23:22:36] [layout_summary]:
+{
+  "counts": {
+    "assets": 29,
+    "materials": 36,
+    "prefabs": 33,
+    "scenes": 22,
+    "scripts": 221,
+    "shaders": 18
+  },
+  "examples": {
+    "assets": [
+      "Assets/Readme.asset",
+      "Assets/HotReload/Resources/HotReloadSettingsObject.asset",
+      "Assets/LegoWaveDefence/Data/Blocks/StandardBlock.asset",
+      "Assets/LegoWaveDefence/Data/Characters/RiflemanCharacter.asset",
+      "Assets/LegoWaveDefence/Data/Waves/Wave_01.asset"
+    ],
+    "materials": [
+      "Assets/LegoWaveDefence/Art/Materials/Ground/Ground.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Banana.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bowl.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks 1.mat",
+      "Assets/Plugins/Grabbit/Demo/Materials/Bricks.mat"
+    ],
+    "prefabs": [
+      "Assets/LegoWaveDefence/Art/Prefabs/Blocks/StandardBlock.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Characters/RiflemanCharacter.prefab",
+      "Assets/LegoWaveDefence/Art/Prefabs/Enemies/GruntEnemy.prefab",
+      "Assets/Plugins/Grabbit/Demo/Models/Rock.prefab",
+      "Assets/SensorToolkit/Examples/assets/ArenaShooter/DeadSoldier.prefab"
+    ],
+    "scenes": [
+      "Assets/LegoWaveDefence/Scenes/MainScene.unity",
+      "Assets/Plugins/Grabbit/Demo/Demo Scene.unity",
+      "Assets/Scenes/SampleScene.unity",
+      "Assets/SensorToolkit/Examples/ArenaShooter.unity",
+      "Assets/SensorToolkit/Examples/Fundamentals 2D.unity"
+    ],
+    "scripts": [
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildEditorController.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildPhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/BuildZoneSelector.cs",
+      "Assets/LegoWaveDefence/Scripts/Build Editor/SiegePhaseView.cs",
+      "Assets/LegoWaveDefence/Scripts/Combat/IHealth.cs"
+    ],
+    "shaders": [
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+      "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader"
+    ]
+  },
+  "hash": "fa971a6b744277209970b8d30403de47a7466a83"
+}
+[2025-08-10 23:22:36] [mem_append]:
+{
+  "ts": "2025-08-10T23:22:36.566514",
+  "type": "session_start",
+  "session": "63f3d1f2",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "branch": "ai/20250809",
+  "model": "gpt-5-mini",
+  "brief_version": 2,
+  "roots": {
+    "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+    "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+  }
+}
+[2025-08-10 23:22:36] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:22:36] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:22:36] [mem_append]:
+{
+  "ts": "2025-08-10T23:22:36.765992",
+  "type": "info",
+  "message": "env_effective",
+  "OPENAI_API_KEY": true,
+  "GITHUB_REPO": "Primula80/LegoWaveDefence",
+  "PR_ENABLE": null,
+  "AI_ROOT": "E:\\Unity\\LegoWaveDefence",
+  "REPO_ROOT": "E:\\Unity\\LegoWaveDefence"
+}
+[2025-08-10 23:22:36] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:22:36] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:22:36] [planner] calling OpenAI…
+[2025-08-10 23:22:37] [openai] model=gpt-5-mini temp_included=False value=None
