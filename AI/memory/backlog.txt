@@ -15578,3 +15578,26 @@
   }
 }
 [2025-08-10 23:54:28] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}, retry 5/5
+[2025-08-10 23:54:30] [loop] exception: write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}
+[2025-08-10 23:54:30] [mem_append]:
+{
+  "ts": "2025-08-10T23:54:30.836074",
+  "type": "pin",
+  "reason": "exception",
+  "error": "write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}"
+}
+[2025-08-10 23:54:30] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:54:30] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:54:30] [repeat-guard] 'write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}' x2
+[2025-08-10 23:54:34] [planner] calling OpenAI…
+[2025-08-10 23:54:34] [openai] model=gpt-5-mini temp_included=False value=None
