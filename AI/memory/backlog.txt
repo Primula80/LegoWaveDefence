@@ -26634,3 +26634,30 @@
   }
 }
 [2025-08-11 01:45:12] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 01:45:12] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 01:45:12] [planner_notes]:
+[
+  "Wrote minimal EndlessRunner runtime scripts under Assets/_Game/Scripts/; they use OnGUI for score display to avoid UI Canvas complexity.",
+  "Created simple Coin/Obstacle prototypes (Collider + marker script) and saved as prefabs under Assets/_Game/Prefabs/.",
+  "If console shows compile errors after writing scripts, read the error output and fix the offending file(s).",
+  "Test loads scene 'Proto' \u2014 ensure scene name matches; if not found, adjust test to load by path or scene index.",
+  "If add_component for PlayerController/TrackSpawner fails due to compile timing, re-run get_console and reattempt add_component after compile completes."
+]
+[2025-08-11 01:45:12] [mem_append]:
+{
+  "ts": "2025-08-11T01:45:12.558713",
+  "type": "plan",
+  "session": "753bfdbd",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 31
+}
+[2025-08-11 01:45:12] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
