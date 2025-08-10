@@ -12811,3 +12811,28 @@
   "git_head": "8b2ddcb11c23c51cf8f58e09c2301226533b3ca9"
 }
 [2025-08-10 23:23:48] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:48] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:48] [step 2/37] open_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-10 23:23:48] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:23:48] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/ScoreManager.cs"
+    }
+  }
+}
+[2025-08-10 23:23:48] [write_file] waiting for compile/reload…
+[2025-08-10 23:23:48] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
