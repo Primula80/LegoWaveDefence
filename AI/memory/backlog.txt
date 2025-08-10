@@ -26235,3 +26235,28 @@
   }
 }
 [2025-08-11 01:43:15] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 01:43:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 01:43:15] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
+[2025-08-11 01:43:16] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "type not found: EndlessRunner.PlayerController"
+  }
+}
+[2025-08-11 01:43:16] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: EndlessRunner.PlayerController'}, retry 1/5
