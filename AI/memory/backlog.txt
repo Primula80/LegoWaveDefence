@@ -12002,3 +12002,30 @@
 }
 [2025-08-10 22:41:34] [idempotency] has_game_object warn: has_game_object failed: {'status': 'error', 'message': "has_game_object requires 'path'"}
 [2025-08-10 22:41:34] [HTTP → UNITY] POST http://127.0.0.1:17890/create_game_object
+[2025-08-10 22:41:34] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "GameManagers",
+      "path": "/GameManagers"
+    }
+  }
+}
+[2025-08-10 22:41:34] [mem_append]:
+{
+  "ts": "2025-08-10T22:41:34.642372",
+  "type": "step",
+  "op": "create_game_object",
+  "args": {
+    "name": "GameManagers"
+  },
+  "result": {
+    "name": "GameManagers",
+    "path": "/GameManagers"
+  },
+  "duration_s": 0.15,
+  "git_head": "39595825b7053a7a6ab62731143db9c0e0763fd8"
+}
+[2025-08-10 22:41:34] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
