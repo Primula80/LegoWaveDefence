@@ -31901,3 +31901,14 @@
   }
 }
 [2025-08-11 02:07:19] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 02:07:20] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 02:07:20] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
