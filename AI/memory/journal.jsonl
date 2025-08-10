@@ -175,3 +175,4 @@
 {"ts": "2025-08-10T21:56:50.237141", "type": "skip", "op": "add_component", "reason": "already_has_component", "args": {"path": "/Player", "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"}}
 {"ts": "2025-08-10T21:56:50.538849", "type": "step", "op": "set_transform", "args": {"path": "/Player", "position": [0, 1, 0]}, "result": {"ok": true}, "duration_s": 0.15, "git_head": "2ae4208cd2b771db34aa13a21a32399687305072"}
 {"ts": "2025-08-10T21:56:50.915854", "type": "step", "op": "save_scene", "args": {}, "result": {"path": "Assets/_Game/Scenes/Proto.unity"}, "duration_s": 0.22, "git_head": "421e556e99a5ebbf5989c3dfb27120a1aa9e4b85"}
+{"ts": "2025-08-10T21:56:51.438972", "type": "step", "op": "set_build_scenes", "args": {"scenePaths": ["Assets/_Game/Scenes/Proto.unity"]}, "result": {"count": 1}, "duration_s": 0.14, "git_head": "e3a26008d84fea04d49b76808810a8622fd059c1"}
