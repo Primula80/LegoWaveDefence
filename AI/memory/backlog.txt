@@ -21829,3 +21829,66 @@
   "git_head": "d3d4293e5bb5c02e27dd57fc796de598da1eb359"
 }
 [2025-08-11 00:57:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:24] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 00:57:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 00:57:24] [mem_append]:
+{
+  "ts": "2025-08-11T00:57:24.534110",
+  "type": "compile_report",
+  "wrote": "Assets/_Game/Scripts/SimpleScoreUI.cs",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0
+  },
+  "errors": [],
+  "files": []
+}
+[2025-08-11 00:57:24] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:57:24] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:57:24] [HTTP → UNITY] POST http://127.0.0.1:17890/find_script_by_class
+[2025-08-11 00:57:31] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": ""
+    }
+  }
+}
