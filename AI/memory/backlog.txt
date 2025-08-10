@@ -13553,3 +13553,14 @@
   }
 }
 [2025-08-10 23:24:10] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
+[2025-08-10 23:24:10] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "component": "UnityEngine.CharacterController"
+    }
+  }
+}
+[2025-08-10 23:24:10] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components
