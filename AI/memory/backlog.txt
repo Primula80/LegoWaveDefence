@@ -22276,3 +22276,14 @@
   }
 }
 [2025-08-11 00:57:44] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 00:57:44] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 00:57:44] [HTTP → UNITY] POST http://127.0.0.1:17890/resolve_path
