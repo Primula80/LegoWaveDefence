@@ -32230,3 +32230,26 @@
   }
 }
 [2025-08-11 02:07:23] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 02:07:23] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 02:07:23] [skip] add_component(/Player, UnityEngine.CharacterController) — already has component
+[2025-08-11 02:07:23] [mem_append]:
+{
+  "ts": "2025-08-11T02:07:23.296856",
+  "type": "skip",
+  "op": "add_component",
+  "reason": "already_has_component",
+  "args": {
+    "path": "/Player",
+    "type": "UnityEngine.CharacterController"
+  }
+}
+[2025-08-11 02:07:23] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
