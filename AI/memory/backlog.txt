@@ -13456,3 +13456,63 @@
   "git_head": "6045f4347eaa1286d3a8e9af2040fc20eff337ec"
 }
 [2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:09] [mem_append]:
+{
+  "ts": "2025-08-10T23:24:09.306972",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Tests/PlayMode/EndlessRunnerTest.cs",
+    "contents": "using System.Collections;\nusing NUnit.Framework;\nusing UnityEngine;\nusing UnityEngine.TestTools;\n\npublic class EndlessRunnerTest {\n    [UnityTest]\n    public IEnumerator ScoreIncreasesAfterTwoSeconds() {\n        // ensure ScoreManager exists in scene\n        var go = new GameObject(\"ScoreManager_RunnerTest\");\n        go.AddComponent<ScoreManager>();\n        // add a simple player with controller and charactercontroller\n        var player = new GameObject(\"PlayerTest\");\n        player.AddComponent<CharacterController>();\n        player.AddComponent<PlayerController>();\n        player.transform.position = Vector3.zero;\n\n        // spawn a TrackSpawner to create coins\n        var sp = new GameObject(\"SpawnerTest\");\n        var ts = sp.AddComponent<TrackSpawner>();\n        ts.initialSegments ... (truncated)
+[2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:09] [step 9/37] write_file -> {'path': 'Assets/_Game/Tests/PlayMode/EndlessRunnerTest.cs'}
+[2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-10 23:24:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-10 23:24:09] [mem_append]:
+{
+  "ts": "2025-08-10T23:24:09.598713",
+  "type": "step",
+  "op": "ensure_game_object",
+  "args": {
+    "name": "Player"
+  },
+  "result": {
+    "name": "Player",
+    "path": "/Player"
+  },
+  "duration_s": 0.15,
+  "git_head": "5b30fa4466bd6eb31bd7a46e16c02a51b8ead159"
+}
+[2025-08-10 23:24:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
