@@ -10059,3 +10059,17 @@
 }
 [2025-08-10 22:34:29] [fallback] add_component_menu 'Component/Physics/Character Controller' on /Player
 [2025-08-10 22:34:29] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_menu
+[2025-08-10 22:34:30] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "viaMenu": true,
+      "menu": "Component/Physics/Character Controller",
+      "id": -12366,
+      "name": "Player"
+    }
+  }
+}
+[2025-08-10 22:34:30] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
