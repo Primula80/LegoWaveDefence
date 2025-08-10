@@ -24785,3 +24785,29 @@
   ]
 }
 [2025-08-11 01:28:30] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 01:28:31] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 01:28:31] [mem_append]:
+{
+  "ts": "2025-08-11T01:28:31.122434",
+  "type": "step",
+  "op": "add_component",
+  "args": {
+    "path": "/Player",
+    "type": "PlayerController"
+  },
+  "result": {
+    "component": "PlayerController"
+  },
+  "duration_s": 0.78,
+  "git_head": "69b0eed62cd88b5b52ad1db8729ca9874ea7f7ec"
+}
+[2025-08-11 01:28:31] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
