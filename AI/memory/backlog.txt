@@ -14925,3 +14925,30 @@
   }
 }
 [2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 23:53:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 23:53:08] [planner_notes]:
+[
+  "Opened Proto.unity first (rule: open scene before mutations).",
+  "Wrote minimal runtime scripts: PlayerController, Spawner, Coin, Obstacle, ScoreManager, and a PlayMode test.",
+  "Created Coin/Obstacle prefabs and linked them to Spawner; linked ScoreText to ScoreManager.",
+  "Added a small AiRoute (asset_refresh) because write_file was used in this plan (required by policy).",
+  "If any add_component/create_prefab fails because target already exists, executor should skip; if a step fails repeatedly, a pin will be created and the plan re-evaluated."
+]
+[2025-08-10 23:53:08] [mem_append]:
+{
+  "ts": "2025-08-10T23:53:08.472896",
+  "type": "plan",
+  "session": "f66e58b9",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 47
+}
+[2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
