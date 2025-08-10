@@ -396,3 +396,4 @@
 {"ts": "2025-08-11T01:28:25.865056", "type": "step", "op": "ensure_game_object", "args": {"name": "Player"}, "result": {"name": "Player", "path": "/Player"}, "duration_s": 0.15, "git_head": "0b9b0600b55e4db9e5df946a9a2d131928f823fb"}
 {"ts": "2025-08-11T01:28:28.487726", "type": "step", "op": "add_component", "args": {"path": "/Player", "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"}, "result": {"component": "UnityEngine.CharacterController"}, "duration_s": 0.31, "git_head": "b12077afad9b41775882be57839621f919f1656c"}
 {"ts": "2025-08-11T01:28:28.816932", "type": "skip", "op": "create_game_object", "reason": "exists", "args": {"name": "Player"}}
+{"ts": "2025-08-11T01:28:29.328089", "type": "skip", "op": "add_component", "reason": "already_has_component", "args": {"path": "/Player", "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"}}
