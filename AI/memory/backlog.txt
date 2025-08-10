@@ -20092,3 +20092,81 @@
   "git_head": "33c079cf562ed78c39c099c4b8b0f28e24d9be7f"
 }
 [2025-08-11 00:12:07] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:12:07] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:12:07] [step 15/39] open_scene -> {'path': 'Assets/_Game/Scenes/Proto.unity'}
+[2025-08-11 00:12:07] [HTTP → UNITY] POST http://127.0.0.1:17890/index_project
+[2025-08-11 00:12:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "AI/index.json",
+      "scenes": 39
+    }
+  }
+}
+[2025-08-11 00:12:08] [mem_append]:
+{
+  "ts": "2025-08-11T00:12:08.073784",
+  "type": "step",
+  "op": "index_project",
+  "args": {},
+  "result": {
+    "path": "AI/index.json",
+    "scenes": 39
+  },
+  "duration_s": 0.16,
+  "git_head": "8549ca9a243824bda53d9af5b2718ab88a4e4ed8"
+}
+[2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:12:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:12:08] [step 16/39] index_project -> {'path': 'AI/index.json', 'scenes': 39}
+[2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-11 00:12:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Player",
+      "path": "/Player"
+    }
+  }
+}
+[2025-08-11 00:12:08] [mem_append]:
+{
+  "ts": "2025-08-11T00:12:08.363224",
+  "type": "step",
+  "op": "ensure_game_object",
+  "args": {
+    "name": "Player"
+  },
+  "result": {
+    "name": "Player",
+    "path": "/Player"
+  },
+  "duration_s": 0.15,
+  "git_head": "8549ca9a243824bda53d9af5b2718ab88a4e4ed8"
+}
+[2025-08-11 00:12:08] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
