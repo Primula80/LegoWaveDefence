@@ -13943,3 +13943,26 @@
   }
 }
 [2025-08-10 23:24:17] [retry:add_component] attempt 3 failed: add_component failed: {'status': 'error', 'message': 'type not found: TrackSpawner'}
+[2025-08-10 23:24:19] [loop] exception: add_component failed: {'status': 'error', 'message': 'type not found: TrackSpawner'}
+[2025-08-10 23:24:19] [mem_append]:
+{
+  "ts": "2025-08-10T23:24:19.293551",
+  "type": "pin",
+  "reason": "exception",
+  "error": "add_component failed: {'status': 'error', 'message': 'type not found: TrackSpawner'}"
+}
+[2025-08-10 23:24:19] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:24:19] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:24:19] [repeat-guard] 'add_component failed: {'status': 'error', 'message': 'type not found: TrackSpawner'}' x1
+[2025-08-10 23:24:22] [planner] calling OpenAI…
+[2025-08-10 23:24:23] [openai] model=gpt-5-mini temp_included=False value=None
