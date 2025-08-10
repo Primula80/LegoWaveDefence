@@ -155,6 +155,7 @@
       "Assets/Packages/com.ai-automation/Editor/AiRoute.cs",
       "Assets/Packages/com.ai-automation/Editor/Generated/AddressablesRoutes.cs",
       "Assets/Packages/com.ai-automation/Editor/Generated/NavMeshRoutes.cs",
+      "Assets/Packages/com.yourco.ai-automation/Editor/Generated/AssetHelpers.cs",
       "Assets/Packages/com.yourco.ai-automation/Editor/Generated/NoopRoute.cs",
       "Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs",
       "Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs",
@@ -386,7 +387,7 @@
     "materials": 36,
     "prefabs": 33,
     "scenes": 22,
-    "scripts": 228,
+    "scripts": 229,
     "shaders": 18
   }
 }
