@@ -27412,3 +27412,45 @@
     }
   }
 }
+[2025-08-11 01:45:47] [mem_append]:
+{
+  "ts": "2025-08-11T01:45:47.535436",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Obstacle.cs",
+    "contents": "using UnityEngine;\n\nnamespace EndlessRunner {\n    public class Obstacle : MonoBehaviour {\n        // marker class for obstacles\n    }\n}\n",
+    "overwrite": false
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Obstacle.cs"
+  },
+  "duration_s": 8.24,
+  "git_head": "139eb35082542adfd1965852a4fc6ef472fea0a8"
+}
+[2025-08-11 01:45:47] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:45:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:45:47] [step 4/31] write_file -> {'path': 'Assets/_Game/Scripts/Obstacle.cs'}
+[2025-08-11 01:45:47] waiting for compile...
+[2025-08-11 01:45:47] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:45:47] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:45:47] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
