@@ -15418,3 +15418,31 @@
   }
 }
 [2025-08-10 23:54:21] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 23:54:21] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 23:54:21] [planner_notes]:
+[
+  "Opened target scene Proto.unity before making scene changes.",
+  "Wrote five game scripts: PlayerController, TrackSpawner, Coin, ScoreManager, and the PlayMode test RunnerTests.",
+  "Created Player, TrackSpawner, simple Coin/Obstacle templates and saved them as prefabs (resolve_path called first to allow skipping if already present).",
+  "Added minimal UI (Canvas + ScoreText) and wired ScoreManager to update the ScoreText at runtime via GameObject.Find.",
+  "Run PlayMode tests for 60s timeout and then triggered a development Windows build to Builds/Win64/Proto/Proto.exe.",
+  "If compilation stalls after index_project, a pin will be emitted and plan will re-evaluate next steps."
+]
+[2025-08-10 23:54:21] [mem_append]:
+{
+  "ts": "2025-08-10T23:54:21.818889",
+  "type": "plan",
+  "session": "f66e58b9",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 35
+}
+[2025-08-10 23:54:21] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
