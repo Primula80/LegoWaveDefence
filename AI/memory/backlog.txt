@@ -25286,3 +25286,27 @@
   }
 }
 [2025-08-11 01:29:03] [unity_post:set_property] error set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}, retry 5/5
+[2025-08-11 01:29:05] [retry:set_property] attempt 3 failed: set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}
+[2025-08-11 01:29:07] [loop] exception: set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}
+[2025-08-11 01:29:07] [mem_append]:
+{
+  "ts": "2025-08-11T01:29:07.091600",
+  "type": "pin",
+  "reason": "exception",
+  "error": "set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}"
+}
+[2025-08-11 01:29:07] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:29:07] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:29:07] [repeat-guard] 'set_property failed: {'status': 'error', 'message': 'component missing: SphereCollider'}' x1
+[2025-08-11 01:29:10] [planner] calling OpenAI…
+[2025-08-11 01:29:10] [openai] model=gpt-5-mini temp_included=False value=None
