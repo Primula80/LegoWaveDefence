@@ -19671,3 +19671,15 @@
   }
 }
 [2025-08-11 00:12:00] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/ObstacleBehaviour.cs (set overwrite=true)'}, retry 1/1
+[2025-08-11 00:12:01] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 00:12:01] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/ObstacleBehaviour.cs"
+    }
+  }
+}
+[2025-08-11 00:12:01] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
