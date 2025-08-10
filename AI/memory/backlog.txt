@@ -13161,3 +13161,56 @@
   "git_head": "db02fce22fa28ba930998aa1db818c1d332a6bec"
 }
 [2025-08-10 23:23:58] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:58] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:58] [mem_append]:
+{
+  "ts": "2025-08-10T23:23:58.710511",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Obstacle.cs",
+    "contents": "using UnityEngine;\n\npublic class Obstacle : MonoBehaviour {\n    // placeholder for future obstacle behavior\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Obstacle.cs"
+  },
+  "duration_s": 0.63,
+  "git_head": "62491e15fe2f21545e1f499c8fd72f1e64994c5b"
+}
+[2025-08-10 23:23:58] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:58] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:58] [step 6/37] write_file -> {'path': 'Assets/_Game/Scripts/Obstacle.cs'}
+[2025-08-10 23:23:58] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:23:59] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/UIManager.cs"
+    }
+  }
+}
+[2025-08-10 23:23:59] [write_file] waiting for compile/reload…
+[2025-08-10 23:23:59] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
