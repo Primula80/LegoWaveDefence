@@ -14912,3 +14912,16 @@
 [2025-08-10 23:52:11] [repeat-guard] 'write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/ScoreManager.cs (set overwrite=true)'}' x1
 [2025-08-10 23:52:15] [planner] calling OpenAI…
 [2025-08-10 23:52:15] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-10 23:53:08] [planner] OpenAI responded
+[2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-10 23:53:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 23:53:08] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
