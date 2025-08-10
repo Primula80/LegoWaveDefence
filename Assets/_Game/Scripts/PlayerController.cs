@@ -1,26 +1,34 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour {
-  public float speed = 5f;
-  CharacterController cc;
-  public static int Score = 0;
+    public float forwardSpeed = 6f;
+    public float laneSpeed = 8f;
+    public float laneOffset = 2f;
 
-  void Start() {
-    cc = GetComponent<CharacterController>();
-  }
+    CharacterController cc;
+    int lane = 0; // -1 left, 0 center, 1 right
 
-  void Update() {
-    // Simple constant forward motion (endless runner)
-    Vector3 move = Vector3.forward * speed * Time.deltaTime;
-    if (cc != null) cc.Move(move);
-  }
-
-  void OnTriggerEnter(Collider other) {
-    // Collect coins by detecting Coin component
-    var coin = other.GetComponent<Coin>();
-    if (coin != null) {
-      Score += 1;
-      Destroy(other.gameObject);
+    void Awake() {
+        cc = GetComponent<CharacterController>();
     }
-  }
+
+    void Update() {
+        // simple forward movement
+        Vector3 move = Vector3.forward * forwardSpeed;
+
+        // lane input
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
+            lane = Mathf.Clamp(lane - 1, -1, 1);
+        } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
+            lane = Mathf.Clamp(lane + 1, -1, 1);
+        }
+
+        float targetX = lane * laneOffset;
+        Vector3 pos = transform.position;
+        float dx = Mathf.MoveTowards(pos.x, targetX, laneSpeed * Time.deltaTime);
+        Vector3 final = new Vector3(dx - pos.x, 0, 0);
+
+        cc.Move((move + final) * Time.deltaTime);
+    }
 }

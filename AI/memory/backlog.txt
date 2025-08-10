@@ -12884,3 +12884,56 @@
   "git_head": "9b3b5a9b8578089920ad0cfb0203ef35a6c30817"
 }
 [2025-08-10 23:23:50] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:51] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:51] [mem_append]:
+{
+  "ts": "2025-08-10T23:23:51.119875",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/ScoreManager.cs",
+    "contents": "using UnityEngine;\n\npublic class ScoreManager : MonoBehaviour {\n    public static ScoreManager Instance;\n    public int Score { get; private set; }\n\n    void Awake() {\n        if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); } else { Destroy(gameObject); }\n    }\n\n    public void AddScore(int amount) {\n        Score += amount;\n    }\n\n    public void ResetScore() {\n        Score = 0;\n    }\n}\n",
+    "overwrite": true
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/ScoreManager.cs"
+  },
+  "duration_s": 0.2,
+  "git_head": "846c308ddfd32e6633eff19e10d24099986cf44b"
+}
+[2025-08-10 23:23:51] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:51] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:51] [step 3/37] write_file -> {'path': 'Assets/_Game/Scripts/ScoreManager.cs'}
+[2025-08-10 23:23:51] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:23:51] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/PlayerController.cs"
+    }
+  }
+}
+[2025-08-10 23:23:51] [write_file] waiting for compile/reload…
+[2025-08-10 23:23:51] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
