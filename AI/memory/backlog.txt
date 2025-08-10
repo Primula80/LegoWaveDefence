@@ -18241,3 +18241,31 @@
   }
 }
 [2025-08-11 00:11:18] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 00:11:18] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 00:11:18] [planner_notes]:
+[
+  "Opened Proto.unity first as required by policy.",
+  "Wrote small, compile-friendly scripts and a minimal AiRoute helper to satisfy write_file rule; ran index_project to trigger compilation.",
+  "Created Player and TrackSpawner objects, added CharacterController and custom scripts; created Coin/Obstacle prototypes and converted them to prefabs.",
+  "Linked TrackSpawner references (coin/obstacle prefab and player) and created a GameManager with ScoreManager.",
+  "Saved scene, set build scenes, kicked off a development Windows build, and ran PlayMode tests (2s test asserts Score>0).",
+  "If any add_component fails due to scripts not compiled, index_project should be re-run; if an operation fails twice due to missing Editor capability, a follow-up plan will add a focused AiRoute endpoint and reattempt (will pin then replan)."
+]
+[2025-08-11 00:11:18] [mem_append]:
+{
+  "ts": "2025-08-11T00:11:18.336229",
+  "type": "plan",
+  "session": "282d9f54",
+  "goal": "Create an Endless Runner prototype in Proto.unity: Player with CharacterController and runner controls; procedural track segment spawner; coin & obstacle prefabs; simple score UI; build Windows dev build. Include a basic PlayMode test that runs for 2 seconds and asserts score > 0",
+  "steps": 39
+}
+[2025-08-11 00:11:18] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
