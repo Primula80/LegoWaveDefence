@@ -23761,3 +23761,110 @@
   }
 }
 [2025-08-11 01:27:51] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:51] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:51] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:51] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:51] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:51] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:51] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:52] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:52] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:52] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:52] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:52] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:52] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:52] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:52] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:52] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-11 01:27:52] [unity_post:wait_compilation] busy/reloading; waiting editor ready…
+[2025-08-11 01:27:52] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:27:53] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": ""
+  }
+}
+[2025-08-11 01:27:53] [unity_post:wait_compilation] error wait_compilation failed: {'status': 'error', 'message': ''}, retry 1/1
+[2025-08-11 01:27:57] [mem_append]:
+{
+  "ts": "2025-08-11T01:27:57.579289",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/Obstacle.cs",
+    "contents": "using UnityEngine;\n\npublic class Obstacle : MonoBehaviour {\n    void OnTriggerEnter(Collider other){\n        // placeholder: obstacle interaction can be expanded\n        if (other.CompareTag(\"Player\")){\n            // For now, do nothing or could reduce score/stop player\n        }\n    }\n}\n"
+  },
+  "result": {
+    "path": "Assets/_Game/Scripts/Obstacle.cs"
+  },
+  "duration_s": 7.42,
+  "git_head": "2a55427ba2caf6d873752bd854d580ef9f7c2597"
+}
+[2025-08-11 01:27:57] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:27:59] [unity_post:mem_append] conn error (likely domain reload), retry 1/5
+[2025-08-11 01:28:00] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:28:00] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
