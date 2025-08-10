@@ -31736,3 +31736,22 @@
   }
 }
 [2025-08-11 02:07:17] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 02:07:17] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 02:07:17] [mem_append]:
+{
+  "ts": "2025-08-11T02:07:17.691412",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/PlaymodeOps.cs",
+    "contents": "// Auto-generated. Minimal endpoint to toggle Play Mode.\nusing UnityEditor; using UnityEngine; using System;\nnamespace AI.Automation {\n  public static class PlaymodeOps {\n    [AiRoute(\"playmode_toggle\")]\n    public static string Run(string json) {\n      try {\n        var req = string.IsNullOrEmpty(json) ? new PlayReq() : JsonUtility.FromJson<PlayReq>(json);\n        string action = (req != null && !string.IsNullOrEmpty(req.action)) ? req.action : \"toggle\";\n        if (action == \"play\") EditorApplication.isPlaying = true;\n        else if (action == \"stop\") EditorApplication.isPlaying = false;\n        else EditorApplication.isPlaying = !EditorApplication.isPlaying;\n        return \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{\\\"isPlaying\\\":\" + (EditorApplication.isPlaying ... (truncated)
+[2025-08-11 02:07:17] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
