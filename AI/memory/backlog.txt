@@ -13021,3 +13021,23 @@
 }
 [2025-08-10 23:23:53] [write_file] waiting for compile/reload…
 [2025-08-10 23:23:53] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-10 23:23:54] [HTTP ← UNITY]:
+{
+  "status_code": 503,
+  "json": {
+    "status": "error",
+    "message": "busy: compiling/reloading"
+  }
+}
+[2025-08-10 23:23:54] [unity_post] busy (compile). waiting 0.5s...
+[2025-08-10 23:23:54] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-10 23:23:54] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
