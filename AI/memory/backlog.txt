@@ -33372,3 +33372,82 @@
   "git_head": "54b01798e694df081bc4e181bbe33c190fd19af3"
 }
 [2025-08-11 02:45:14] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:45:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:45:14] [step 3/8] add_component -> {'component': 'UnityEngine.CharacterController'}
+[2025-08-11 02:45:14] [HTTP → UNITY] POST http://127.0.0.1:17890/index_project
+[2025-08-11 02:45:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "AI/index.json",
+      "scenes": 39
+    }
+  }
+}
+[2025-08-11 02:45:14] [mem_append]:
+{
+  "ts": "2025-08-11T02:45:14.664615",
+  "type": "step",
+  "op": "index_project",
+  "args": {},
+  "result": {
+    "path": "AI/index.json",
+    "scenes": 39
+  },
+  "duration_s": 0.17,
+  "git_head": "db0a53a8b3217eda8ed91d42446d5b936a87f7e2"
+}
+[2025-08-11 02:45:14] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:45:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:45:14] [step 4/8] index_project -> {'path': 'AI/index.json', 'scenes': 39}
+[2025-08-11 02:45:14] [HTTP → UNITY] POST http://127.0.0.1:17890/ensure_game_object
+[2025-08-11 02:45:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "name": "Proto",
+      "path": "/Proto"
+    }
+  }
+}
+[2025-08-11 02:45:14] [mem_append]:
+{
+  "ts": "2025-08-11T02:45:14.950095",
+  "type": "step",
+  "op": "ensure_game_object",
+  "args": {
+    "name": "Proto",
+    "parent": null
+  },
+  "result": {
+    "name": "Proto",
+    "path": "/Proto"
+  },
+  "duration_s": 0.15,
+  "git_head": "db0a53a8b3217eda8ed91d42446d5b936a87f7e2"
+}
+[2025-08-11 02:45:14] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
