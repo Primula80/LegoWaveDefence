@@ -10434,3 +10434,30 @@
   }
 }
 [2025-08-10 22:34:56] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-10 22:34:56] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-10 22:34:56] [planner_notes]:
+[
+  "Opened Proto.unity before mutating scene as required.",
+  "Used ensure_game_object for /Player so we won't create duplicates if it already exists.",
+  "add_component will be skipped by executor if CharacterController already exists on the GameObject.",
+  "create_prefab will skip or overwrite depending on existing asset per project policy; executor follows 'skip if destination exists' rule.",
+  "If any operation fails repeatedly due to missing API capability, plan will synthesize a minimal AiRoute endpoint and re-run the blocked step."
+]
+[2025-08-10 22:34:56] [mem_append]:
+{
+  "ts": "2025-08-10T22:34:56.679421",
+  "type": "plan",
+  "session": "b1fced4e",
+  "goal": "Create",
+  "steps": 6
+}
+[2025-08-10 22:34:56] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
