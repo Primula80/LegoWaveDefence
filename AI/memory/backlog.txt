@@ -24930,3 +24930,30 @@
   }
 }
 [2025-08-11 01:28:32] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 01:28:32] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 01:28:32] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
+[2025-08-11 01:28:32] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "component": "UnityEngine.SphereCollider"
+    }
+  }
+}
+[2025-08-11 01:28:32] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components
