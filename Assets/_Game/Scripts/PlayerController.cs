@@ -2,31 +2,23 @@ using UnityEngine;
 
 namespace EndlessRunner {
     public class PlayerController : MonoBehaviour {
-        public float speed = 5f;
-        public CharacterController cc;
+        public float forwardSpeed = 5f;
+        private CharacterController cc;
 
         void Start() {
-            if (cc == null) cc = GetComponent<CharacterController>();
+            cc = GetComponent<CharacterController>();
+            if (cc == null) {
+                // if missing at runtime, try to add one (editor should have added it)
+                cc = gameObject.AddComponent<CharacterController>();
+            }
         }
 
         void Update() {
-            // simple forward movement
-            Vector3 move = Vector3.forward * speed * Time.deltaTime;
-            if (cc != null) cc.Move(move);
-            else transform.position += move;
-        }
-
-        void OnTriggerEnter(Collider other) {
-            var coin = other.GetComponent<Coin>();
-            if (coin != null) {
-                ScoreManager.Instance?.AddScore(1);
-                Destroy(other.gameObject);
-                return;
-            }
-            var obs = other.GetComponent<Obstacle>();
-            if (obs != null) {
-                // basic reaction to obstacle
-                speed = 0f;
+            if (cc != null) {
+                Vector3 move = Vector3.forward * forwardSpeed * Time.deltaTime;
+                cc.Move(move);
+            } else {
+                transform.position += Vector3.forward * forwardSpeed * Time.deltaTime;
             }
         }
     }
