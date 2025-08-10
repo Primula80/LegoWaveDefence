@@ -13788,3 +13788,28 @@
   }
 }
 [2025-08-10 23:24:12] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components
+[2025-08-10 23:24:13] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "count": 3,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.CharacterController",
+        "PlayerController"
+      ]
+    }
+  }
+}
+[2025-08-10 23:24:13] [components:/Player]:
+{
+  "count": 3,
+  "components": [
+    "UnityEngine.Transform",
+    "UnityEngine.CharacterController",
+    "PlayerController"
+  ]
+}
+[2025-08-10 23:24:13] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
