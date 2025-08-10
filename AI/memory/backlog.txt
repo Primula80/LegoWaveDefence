@@ -12976,3 +12976,48 @@
   "git_head": "b9ff7871ed838768a87870d89273d3e1e036dc4b"
 }
 [2025-08-10 23:23:53] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:53] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:53] [mem_append]:
+{
+  "ts": "2025-08-10T23:23:53.216922",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/_Game/Scripts/PlayerController.cs",
+    "contents": "using UnityEngine;\n\n[RequireComponent(typeof(CharacterController))]\npublic class PlayerController : MonoBehaviour {\n    public float forwardSpeed = 6f;\n    public float laneSpeed = 8f;\n    public float laneOffset = 2f;\n\n    CharacterController cc;\n    int lane = 0; // -1 left, 0 center, 1 right\n\n    void Awake() {\n        cc = GetComponent<CharacterController>();\n    }\n\n    void Update() {\n        // simple forward movement\n        Vector3 move = Vector3.forward * forwardSpeed;\n\n        // lane input\n        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {\n            lane = Mathf.Clamp(lane - 1, -1, 1);\n        } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {\n            lane = Mathf.Clamp(lane + 1, -1, 1);\n        }\n\n        float targe ... (truncated)
+[2025-08-10 23:23:53] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 23:23:53] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 23:23:53] [step 4/37] write_file -> {'path': 'Assets/_Game/Scripts/PlayerController.cs'}
+[2025-08-10 23:23:53] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-10 23:23:53] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/Coin.cs"
+    }
+  }
+}
+[2025-08-10 23:23:53] [write_file] waiting for compile/reload…
+[2025-08-10 23:23:53] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
