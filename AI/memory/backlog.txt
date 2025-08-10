@@ -15713,3 +15713,16 @@
 }
 [2025-08-11 00:06:42] [planner] calling OpenAI…
 [2025-08-11 00:06:42] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-11 00:07:39] [planner] OpenAI responded
+[2025-08-11 00:07:39] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-11 00:07:40] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": true
+    }
+  }
+}
+[2025-08-11 00:07:40] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
