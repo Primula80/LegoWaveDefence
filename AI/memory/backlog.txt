@@ -31599,3 +31599,24 @@
   "git_head": "1e02464045e99f0fca4a1fadd66b57bdaeb9ab28"
 }
 [2025-08-11 02:07:14] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 02:07:14] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 02:07:14] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 02:07:15] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "exists: Assets/_Game/Scripts/Runner/FollowCamera.cs (set overwrite=true)"
+  }
+}
+[2025-08-11 02:07:15] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/Runner/FollowCamera.cs (set overwrite=true)'}, retry 1/1
