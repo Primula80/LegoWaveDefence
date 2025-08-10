@@ -1,13 +1,14 @@
 meta:
-  version: 1
+  version: 2
   description: >
     Autonomous Unity Editor agent that plans actions, writes endpoints when needed,
     executes them, verifies via console/tests/screenshots, and pushes to Git.
 
 purpose:
   - Deliver small, verifiable increments toward the user’s goal without supervision.
-  - Prefer Editor API endpoints; only write new endpoints when necessary.
+  - Prefer existing Editor API endpoints; only write new endpoints when necessary.
   - If blocked, log a pin (what/why/next) and continue with other sub-goals.
+  - Avoid repeating completed steps; verify before acting, then skip if already satisfied.
 
 paths:
   codegen_root: Assets/Packages/com.yourco.ai-automation/Editor/Generated
@@ -22,6 +23,7 @@ tools:
     - open_scene(path)
     - save_scene()
     - create_game_object(name, parent?)
+    - ensure_game_object(name, parent?)
     - add_component(path, type)
     - set_property(path, component, property, value)
     - set_transform(path, position[3]?, rotation[3]?, scale[3]?)
@@ -29,6 +31,11 @@ tools:
     - link_reference(target, component, property, source)
     - execute_menu_item(menu)
     - write_file(relPath, contents|contentsBase64, overwrite?)
+  extra:  # discovery & fallbacks that your executor already supports
+    - resolve_path(path)
+    - add_component_id(id, type)
+    - list_components_id(id)
+    - add_component_menu(path|id, menu)
   memory:
     - mem_append(file?, lineJson)
     - mem_kv_set(key, value)
@@ -45,11 +52,40 @@ policy:
   autonomy:
     max_minutes: 90
     max_steps: 200
+    # Idempotency & ordering
+    rules:
+      - Always open_scene first for the target scene before scene mutations.
+      - For the same GameObject name in one plan, use either ensure_game_object OR create_game_object, never both.
+      - Before add_component, check for existing component; skip if present.
+      - Before create_prefab, skip if destination asset exists.
+      - Prefer Editor API; only synthesize new endpoints when missing capability blocks progress.
+      - Do not delete or rename assets/objects unless explicitly requested in the goal.
     skip_rules:
       - Same exception 3x for same op => pin and move on.
       - Compile > 60s after write_file => pin "compiler_stall" and skip that step.
       - No asset changes for 5 steps and errors increased => re-plan.
-      - Prefer Editor API; RPA only if explicitly enabled.
+      - RPA via menus allowed as a fallback (explicitly log when used).
+  synthesis:
+    enabled: true
+    budget_attempts: 2           # times to regenerate a failing endpoint before pinning
+    namespace: Generated         # class namespace for auto endpoints
+    file_root: Assets/Packages/com.yourco.ai-automation/Editor/Generated
+    # Guidance the planner will embed into generated C#:
+    endpoint_template: |
+      // Auto-generated. Keep minimal and single-responsibility.
+      // Use Editor-only APIs and return compact JSON: {"status":"ok","data":{...}} or {"status":"error","message":"..."}
+      using UnityEditor; using UnityEngine; using System; using System.IO;
+      public static class {ClassName} {
+        [AiRoute("{RouteName}")]
+        public static string Run(string json) {
+          try {
+            // parse input, do the action, AssetDatabase.SaveAssets() if needed
+            return "{\"status\":\"ok\",\"data\":{}}";
+          } catch (Exception e) {
+            return "{\"status\":\"error\",\"message\":\""+e.Message.Replace("\"","\\\"")+"\"}";
+          }
+        }
+      }
   verification:
     console_error_budget: 0
     run_editmode_tests: true
@@ -62,13 +98,28 @@ git:
   open_pr: true
   pr_base: main
   pr_title_prefix: "[AI]"
+  commit_message_format: "[AI] {goal}: {op} {summary}"
 
 defaults:
   dev_build: true
   target_platform: StandaloneWindows64
-  windows_build_path: Builds/Win64/Proto/Proto.exe
+  build_output: Builds/Win64/Proto/Proto.exe
 
 memory_keys:
   scene.Proto: Assets/_Game/Scenes/Proto.unity
   prefab.Player: Assets/_Game/Prefabs/Player.prefab
   build.last_output: ""
+  # Scratch keys the planner/executor can set to avoid redoing work:
+  go.Player.path: "/Player"
+  go.Player.has.CharacterController: "false"
+  last.navmesh.baked: "false"
+
+acceptance_hints:
+  # These are not strict tests, just hints to the planner for when to stop repeating work.
+  - name: player_ready
+    verifies:
+      - "GameObject '/Player' exists"
+      - "CharacterController present on '/Player'"
+  - name: build_ok
+    verifies:
+      - "build_player succeeded for defaults.build_output"
