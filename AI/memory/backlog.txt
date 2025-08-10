@@ -25422,3 +25422,20 @@
 }
 [2025-08-11 01:41:36] [planner] calling OpenAI…
 [2025-08-11 01:41:36] [openai] model=gpt-5-mini temp_included=False value=None
+[2025-08-11 01:42:52] [planner] OpenAI responded
+[2025-08-11 01:42:52] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:42:52] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:42:52] [sanitize] drop unknown op 'search_files'
+[2025-08-11 01:42:52] [sanitize] drop unknown op 'generate_endless_runner_files'
+[2025-08-11 01:42:52] [HTTP → UNITY] POST http://127.0.0.1:17890/has_game_object
+[2025-08-11 01:42:52] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 01:42:52] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
