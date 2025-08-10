@@ -277,3 +277,4 @@
 {"ts": "2025-08-10T23:53:15.164834", "type": "step", "op": "ensure_game_object", "args": {"name": "Player"}, "result": {"name": "Player", "path": "/Player"}, "duration_s": 0.15, "git_head": "684ca98c4eabf1ba62df366e9d1a3dbc999ab07b"}
 {"ts": "2025-08-10T23:53:15.721881", "type": "skip", "op": "add_component", "reason": "already_has_component", "args": {"path": "/Player", "type": "UnityEngine.CharacterController, UnityEngine.PhysicsModule"}}
 {"ts": "2025-08-10T23:53:16.051553", "type": "step", "op": "set_transform", "args": {"path": "/Player", "position": [0, 1, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1]}, "result": {"ok": true}, "duration_s": 0.15, "git_head": "389b1cae3db133f7162725a7dab6244920f9757b"}
+{"ts": "2025-08-10T23:53:24.242991", "type": "pin", "reason": "exception", "error": "write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}"}
