@@ -15364,3 +15364,12 @@
   }
 }
 [2025-08-10 23:53:18] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}, retry 3/5
+[2025-08-10 23:53:19] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)"
+  }
+}
+[2025-08-10 23:53:19] [unity_post:write_file] error write_file failed: {'status': 'error', 'message': 'exists: Assets/_Game/Scripts/PlayerController.cs (set overwrite=true)'}, retry 4/5
