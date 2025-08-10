@@ -20867,3 +20867,66 @@
   "git_head": "a015154e499fc3ad7843ec2740966e4ba9ecb954"
 }
 [2025-08-11 00:56:40] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:56:40] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:56:40] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
+[2025-08-11 00:56:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "logs": 0
+      },
+      "entries": []
+    }
+  }
+}
+[2025-08-11 00:56:41] [mem_append]:
+{
+  "ts": "2025-08-11T00:56:41.084664",
+  "type": "compile_report",
+  "wrote": "Assets/_Game/Scripts/EndlessRunner/ScoreManager.cs",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0
+  },
+  "errors": [],
+  "files": []
+}
+[2025-08-11 00:56:41] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:56:41] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:56:41] [HTTP → UNITY] POST http://127.0.0.1:17890/find_script_by_class
+[2025-08-11 00:56:48] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": ""
+    }
+  }
+}
