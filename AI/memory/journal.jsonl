@@ -208,3 +208,4 @@
 {"ts": "2025-08-10T22:34:59.489476", "type": "verify", "goal": "Create", "console": {"summary": {"errors": 0, "warnings": 0, "logs": 0}}, "tests": {"summary": {"passed": 0, "failed": 0, "inconclusive": 0, "skipped": 0}}, "git_head": "4e9b4f5a089236af340708ab76f97ee523f40ed7"}
 {"ts": "2025-08-10T22:35:11.120531", "type": "pin", "reason": "push_failed", "error": "Command '['git', 'push', 'origin', 'ai/20250809']' returned non-zero exit status 1."}
 {"ts": "2025-08-10T22:35:23.053606", "type": "plan", "session": "b1fced4e", "goal": "Create", "steps": 6}
+{"ts": "2025-08-10T22:35:23.584222", "type": "step", "op": "open_scene", "args": {"path": "Assets/_Game/Scenes/Proto.unity"}, "result": {"path": "Assets/_Game/Scenes/Proto.unity"}, "duration_s": 0.38, "git_head": "0b3b30674ac07a7342e5045df47a970b3174a934"}
