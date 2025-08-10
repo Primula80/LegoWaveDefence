@@ -17840,3 +17840,27 @@
   "git_head": "80f93168b42e4cb2924e97b8b04f5a854ab8df78"
 }
 [2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 00:09:04] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 00:09:04] [step 15/48] ensure_game_object -> {'name': 'TrackSpawner', 'path': '/TrackSpawner'}
+[2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 00:09:04] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 00:09:04] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component
