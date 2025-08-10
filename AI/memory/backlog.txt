@@ -25078,3 +25078,17 @@
 }
 [2025-08-11 01:28:34] [fallback] add_component_menu 'Component/Physics/Character Controller' on /CoinPrefab
 [2025-08-11 01:28:34] [HTTP → UNITY] POST http://127.0.0.1:17890/add_component_menu
+[2025-08-11 01:28:34] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "viaMenu": true,
+      "menu": "Component/Physics/Character Controller",
+      "id": -8534,
+      "name": "CoinPrefab"
+    }
+  }
+}
+[2025-08-11 01:28:34] [HTTP → UNITY] POST http://127.0.0.1:17890/list_components_id
