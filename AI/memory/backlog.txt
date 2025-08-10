@@ -7289,3 +7289,46 @@
   "git_head": "25627a91053e5d1178fb6733fd90302e569d5c12"
 }
 [2025-08-10 14:57:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-10 14:57:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-10 14:57:06] [step 5/9] add_component -> {'component': 'UnityEngine.CharacterController', 'alreadyHad': True}
+[2025-08-10 14:57:06] [HTTP → UNITY] POST http://127.0.0.1:17890/set_transform
+[2025-08-10 14:57:06] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ok": true
+    }
+  }
+}
+[2025-08-10 14:57:06] [mem_append]:
+{
+  "ts": "2025-08-10T14:57:06.929650",
+  "type": "step",
+  "op": "set_transform",
+  "args": {
+    "path": "/Player",
+    "position": [
+      0,
+      1,
+      0
+    ]
+  },
+  "result": {
+    "ok": true
+  },
+  "duration_s": 0.15,
+  "git_head": "a14a21e058e44abc22f6376931fc35db6afbb0ae"
+}
+[2025-08-10 14:57:06] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
