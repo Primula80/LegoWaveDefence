@@ -25649,3 +25649,37 @@
     }
   }
 }
+[2025-08-11 01:43:09] [mem_append]:
+{
+  "ts": "2025-08-11T01:43:09.062796",
+  "type": "step",
+  "op": "write_file",
+  "args": {
+    "relPath": "Assets/Packages/com.yourco.ai-automation/Editor/Generated/GenerateEndlessRunnerFiles.cs",
+    "contents": "// Auto-generated. Keep minimal and single-responsibility.\n// Writes runtime scripts and a PlayMode test for the Endless Runner prototype.\nusing UnityEditor;\nusing UnityEngine;\nusing System;\nusing System.IO;\n\nnamespace AI.Automation {\n  public static class GenerateEndlessRunnerFiles {\n    [AiRoute(\"generate_endless_runner_files\")]\n    public static string Run(string json) {\n      try {\n        string root = \"Assets/_Game\";\n        string scriptsDir = Path.Combine(root, \"Scripts\");\n        string testsDir = Path.Combine(root, \"Tests/PlayMode\");\n        string prefabsDir = Path.Combine(root, \"Prefabs\");\n        Directory.CreateDirectory(scriptsDir);\n        Directory.CreateDirectory(testsDir);\n        Directory.CreateDirectory(prefabsDir);\n\n       ... (truncated)
+[2025-08-11 01:43:09] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:43:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:43:09] [step 1/30] write_file -> {'path': 'Assets/_Game/Tests/PlayMode/GenerateEndlessRunnerFiles.cs'}
+[2025-08-11 01:43:09] waiting for compile...
+[2025-08-11 01:43:09] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
+[2025-08-11 01:43:09] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "ready": true
+    }
+  }
+}
+[2025-08-11 01:43:09] [HTTP → UNITY] POST http://127.0.0.1:17890/reload_routes
