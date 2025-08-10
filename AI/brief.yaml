@@ -31,6 +31,8 @@ tools:
     - link_reference(target, component, property, source)
     - execute_menu_item(menu)
     - write_file(relPath, contents|contentsBase64, overwrite?)
+    - read_file(path)  # NEW: read the contents of a file
+    - search_files(pattern)  # NEW: search for files matching a pattern
   extra:  # discovery & fallbacks that your executor already supports
     - resolve_path(path)
     - add_component_id(id, type)

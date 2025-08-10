@@ -65,6 +65,7 @@ public static class AiAutomationServer
         };
     }
 
+
     [MenuItem("AI Automation/Toggle Server")]
     static void Toggle()
     {
@@ -218,6 +219,11 @@ public static class AiAutomationServer
                 case "create_prefab": res = CreatePrefab(body); break;
                 case "link_reference": res = LinkReference(body); break;
                 case "execute_menu_item": res = ExecuteMenuItem(body); break;
+                case "read_file": res = ReadFile(body); break;
+                case "list_dir": res = ListDir(body); break;
+                case "find_script_by_class": res = FindScriptByClass(body); break;
+                case "move_asset": res = MoveAsset(body); break;
+                case "delete_asset": res = DeleteAsset(body); break;
 
                 // Authoring/lookup
                 case "write_file": res = WriteFile(body); break;
@@ -286,6 +292,86 @@ public static class AiAutomationServer
         AssetDatabase.SaveAssets();
         return JsonOkObj(new { path = s.path });
     }
+
+    [Serializable] class ReadFileReq { public string relPath; }
+    [Serializable] class ListDirReq { public string relPath; public bool recursive; }
+
+    static string ReadFile(string json)
+    {
+        var r = JsonUtility.FromJson<ReadFileReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.relPath)) return JsonErr("read_file requires 'relPath'");
+        var abs = Path.Combine(k_ProjectRoot, r.relPath.Replace('/', Path.DirectorySeparatorChar));
+        if (!File.Exists(abs)) return JsonErr($"not found: {r.relPath}");
+        var text = File.ReadAllText(abs, Encoding.UTF8);
+        // return as string (escaped)
+        return $"{{\"status\":\"ok\",\"data\":{{\"path\":{ToJsonString(Rel(abs))},\"text\":{ToJsonString(text)}}}}}";
+    }
+
+    static string ListDir(string json)
+    {
+        var r = JsonUtility.FromJson<ListDirReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.relPath)) return JsonErr("list_dir requires 'relPath'");
+        var abs = Path.Combine(k_ProjectRoot, r.relPath.Replace('/', Path.DirectorySeparatorChar));
+        if (!Directory.Exists(abs)) return JsonErr($"dir not found: {r.relPath}");
+        var files = Directory.GetFiles(abs, "*.*", r.recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+        for (int i = 0; i < files.Length; i++) files[i] = Rel(files[i]);
+        return JsonOkObj(new { files });
+    }
+
+    [Serializable] class FindClassReq { public string className; }
+
+    // Very cheap regex class name search; good enough for avoiding duplicates.
+    static string FindScriptByClass(string json)
+    {
+        var r = JsonUtility.FromJson<FindClassReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.className)) return JsonErr("find_script_by_class requires 'className'");
+        var guids = AssetDatabase.FindAssets("t:Script");
+        foreach (var g in guids)
+        {
+            var p = AssetDatabase.GUIDToAssetPath(g);
+            if (!p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                var abs = Path.Combine(k_ProjectRoot, p);
+                var text = File.ReadAllText(abs, Encoding.UTF8);
+                // naive but effective: matches 'class Foo' or 'partial class Foo' (ignore namespace)
+                if (System.Text.RegularExpressions.Regex.IsMatch(
+                    text, $@"\b(partial\s+)?class\s+{System.Text.RegularExpressions.Regex.Escape(r.className)}\b"))
+                {
+                    return JsonOkObj(new { path = p });
+                }
+            }
+            catch { }
+        }
+        return JsonOkObj(new { path = "" });
+    }
+
+    [Serializable] class MoveAssetReq { public string from; public string to; }
+    [Serializable] class DeleteAssetReq { public string relPath; }
+
+    static string MoveAsset(string json)
+    {
+        var r = JsonUtility.FromJson<MoveAssetReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.from) || string.IsNullOrEmpty(r.to)) return JsonErr("move_asset requires 'from' and 'to'");
+        var dir = Path.GetDirectoryName(r.to);
+        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(Path.Combine(k_ProjectRoot, dir))) Directory.CreateDirectory(Path.Combine(k_ProjectRoot, dir));
+        var msg = AssetDatabase.MoveAsset(r.from, r.to);
+        if (!string.IsNullOrEmpty(msg)) return JsonErr("move failed: " + msg);
+        AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
+        return JsonOkObj(new { from = r.from, to = r.to });
+    }
+
+    static string DeleteAsset(string json)
+    {
+        var r = JsonUtility.FromJson<DeleteAssetReq>(json);
+        if (r == null || string.IsNullOrEmpty(r.relPath)) return JsonErr("delete_asset requires 'relPath'");
+        bool ok = AssetDatabase.DeleteAsset(r.relPath);
+        if (!ok) return JsonErr("delete failed");
+        AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
+        return JsonOkObj(new { deleted = r.relPath });
+    }
+
+
 
     // { "name":"Player", "parent":"/Root" }
     static string CreateGameObject(string json)
@@ -793,11 +879,71 @@ public static class AiAutomationServer
         catch (Exception e) { return JsonErr(e.Message); }
     }
 
+    [Serializable] class ConsoleReq { public int limit = 200; public string level = "all"; } // "error"|"warning"|"log"|"all"
+
     static string GetConsole(string json)
     {
-        // If you want real console scraping, wire up LogEntries via reflection; placeholder for now
-        return JsonOkObj(new { summary = new { errors = 0, warnings = 0, logs = 0 } });
+        var req = string.IsNullOrEmpty(json) ? new ConsoleReq() : JsonUtility.FromJson<ConsoleReq>(json) ?? new ConsoleReq();
+        var asm = typeof(Editor).Assembly;
+        var logEntriesType = asm.GetType("UnityEditor.LogEntries");
+        var logEntryType = asm.GetType("UnityEditor.LogEntry");
+        if (logEntriesType == null || logEntryType == null) return JsonErr("LogEntries reflection failed");
+
+        var startGettingEntries = logEntriesType.GetMethod("StartGettingEntries", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+        var endGettingEntries = logEntriesType.GetMethod("EndGettingEntries", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+        var getEntry = logEntriesType.GetMethod("GetEntryInternal", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+        var getCount = logEntriesType.GetMethod("GetCount", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+        var clear = logEntriesType.GetMethod("Clear", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+
+        int count = (int)getCount.Invoke(null, null);
+        var entry = System.Activator.CreateInstance(logEntryType);
+        var field_mode = logEntryType.GetField("mode");
+        var field_message = logEntryType.GetField("message");
+        var field_file = logEntryType.GetField("file");
+        var field_line = logEntryType.GetField("line");
+
+        var list = new List<object>();
+        startGettingEntries.Invoke(null, null);
+        try
+        {
+            int taken = 0;
+            for (int i = Mathf.Max(0, count - req.limit); i < count; i++)
+            {
+                getEntry.Invoke(null, new object[] { i, entry });
+                int mode = (int)(field_mode.GetValue(entry) ?? 0);
+                string msg = (string)(field_message.GetValue(entry) ?? "");
+                string file = (string)(field_file.GetValue(entry) ?? "");
+                int line = (int)(field_line.GetValue(entry) ?? 0);
+
+                // 1=Error, 2=Assert, 4=Log, 16=Warning (bitmask-ish; varies by Unity)
+                bool isError = (mode & 1) != 0 || (mode & 2) != 0;
+                bool isWarning = (mode & 16) != 0;
+                bool isLog = (mode & 4) != 0;
+
+                if (req.level == "error" && !isError) continue;
+                if (req.level == "warning" && !isWarning) continue;
+                if (req.level == "log" && !isLog) continue;
+
+                list.Add(new { mode, message = msg, file, line });
+                taken++;
+                if (taken >= req.limit) break;
+            }
+        }
+        finally { endGettingEntries.Invoke(null, null); }
+
+        // also summarize
+        int errors = 0, warnings = 0, logs = 0;
+        foreach (var o in list)
+        {
+            var m = (int)o.GetType().GetProperty("mode").GetValue(o);
+            if ((m & 1) != 0 || (m & 2) != 0) errors++;
+            else if ((m & 16) != 0) warnings++;
+            else if ((m & 4) != 0) logs++;
+        }
+
+        return JsonOkObj(new { summary = new { errors, warnings, logs }, entries = list.ToArray() });
     }
+
 
     static string RunTests(string json)
     {
