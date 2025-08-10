@@ -23738,3 +23738,26 @@
   "git_head": "8b1d666abfebe238c2ea632db3a5062251116f8c"
 }
 [2025-08-11 01:27:50] [HTTP → UNITY] POST http://127.0.0.1:17890/mem_append
+[2025-08-11 01:27:50] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "written": true,
+      "file": "AI/memory/journal.jsonl"
+    }
+  }
+}
+[2025-08-11 01:27:50] [HTTP → UNITY] POST http://127.0.0.1:17890/write_file
+[2025-08-11 01:27:51] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": "Assets/_Game/Scripts/Obstacle.cs"
+    }
+  }
+}
+[2025-08-11 01:27:51] [HTTP → UNITY] POST http://127.0.0.1:17890/wait_compilation
