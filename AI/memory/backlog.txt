@@ -28220,3 +28220,12 @@
   }
 }
 [2025-08-11 01:46:31] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: PlayerController'}, retry 3/5
+[2025-08-11 01:46:33] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "error",
+    "message": "type not found: PlayerController"
+  }
+}
+[2025-08-11 01:46:33] [unity_post:add_component] error add_component failed: {'status': 'error', 'message': 'type not found: PlayerController'}, retry 4/5
