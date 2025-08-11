@@ -36123,3 +36123,14 @@
   }
 }
 [2025-08-11 16:25:00] [HTTP → UNITY] POST http://127.0.0.1:17890/find_script_by_class
+[2025-08-11 16:25:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "json": {
+    "status": "ok",
+    "data": {
+      "path": ""
+    }
+  }
+}
