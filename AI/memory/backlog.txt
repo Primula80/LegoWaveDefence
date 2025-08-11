@@ -35767,3 +35767,4 @@
   }
 }
 [2025-08-11 16:22:01] [planner:step] requesting up to 6 steps for m2…
+[2025-08-11 16:22:01] [HTTP → UNITY] POST http://127.0.0.1:17890/get_console
