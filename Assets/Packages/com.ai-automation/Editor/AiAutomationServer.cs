@@ -814,17 +814,27 @@ public static class AiAutomationServer
         return JsonOkObj(new { written = true, file = Rel(path) });
     }
 
+    static string KvDir()
+    {
+        var d = Path.Combine(k_MemDir, "kv");
+        Directory.CreateDirectory(d);
+        return d;
+    }
+    static string KvPath(string key)
+    {
+        // very small sanitize: file per key
+        var safe = string.Join("_", (key ?? "").Split(Path.GetInvalidFileNameChars()));
+        return Path.Combine(KvDir(), safe + ".txt");
+    }
+
     static string MemKvSet(string json)
     {
         var req = JsonUtility.FromJson<KvSetReq>(json);
         if (req == null || string.IsNullOrEmpty(req.key))
             return JsonErr("mem_kv_set requires 'key'");
 
-        Directory.CreateDirectory(k_MemDir);
-        var kvPath = Path.Combine(k_MemDir, "kv.json");
-        var dict = LoadJsonDict(kvPath);
-        dict[req.key] = req.value ?? "";
-        SaveJsonDict(kvPath, dict);
+        var path = KvPath(req.key);
+        File.WriteAllText(path, req.value ?? "", Encoding.UTF8);
         AssetDatabase.Refresh();
         return JsonOkObj(new { ok = true });
     }
@@ -835,10 +845,9 @@ public static class AiAutomationServer
         if (req == null || string.IsNullOrEmpty(req.key))
             return JsonErr("mem_kv_get requires 'key'");
 
-        var kvPath = Path.Combine(k_MemDir, "kv.json");
-        var dict = LoadJsonDict(kvPath);
-        dict.TryGetValue(req.key, out var val);
-        return $"{{\"status\":\"ok\",\"data\":{ToJsonString(val ?? "")}}}";
+        var path = KvPath(req.key);
+        string val = File.Exists(path) ? File.ReadAllText(path, Encoding.UTF8) : "";
+        return $"{{\"status\":\"ok\",\"data\":{ToJsonString(val)}}}";
     }
 
     static string WaitCompilation()
