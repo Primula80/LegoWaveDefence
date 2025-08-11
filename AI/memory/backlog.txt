@@ -35157,3 +35157,15 @@
     }
   }
 }
+[2025-08-11 15:19:07] [HTTP → UNITY] POST http://127.0.0.1:17890/has_component
+[2025-08-11 15:19:08] [HTTP ← UNITY]:
+{
+  "status_code": 200,
+  "json": {
+    "status": "ok",
+    "data": {
+      "exists": false
+    }
+  }
+}
+[2025-08-11 15:19:08] [planner:step] requesting up to 6 steps for m2…
