@@ -127,6 +127,17 @@ public static class AiAutomationServer
         }
     }
 
+    static string Sanitize(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+        return s
+            .Replace("\\", "\\\\")   // escape backslashes first
+            .Replace("\"", "\\\"")   // quotes
+            .Replace("\r", "\\r")
+            .Replace("\n", "\\n")
+            .Replace("\t", "\\t");
+    }
+
     static void Stop()
     {
         try { _stop = true; _listener?.Stop(); _listener?.Close(); } catch { }
@@ -902,7 +913,6 @@ public static class AiAutomationServer
         var endGettingEntries = logEntriesType.GetMethod("EndGettingEntries", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
         var getEntry = logEntriesType.GetMethod("GetEntryInternal", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
         var getCount = logEntriesType.GetMethod("GetCount", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
-        var clear = logEntriesType.GetMethod("Clear", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
 
         int count = (int)getCount.Invoke(null, null);
         var entry = System.Activator.CreateInstance(logEntryType);
@@ -924,7 +934,7 @@ public static class AiAutomationServer
                 string file = (string)(field_file.GetValue(entry) ?? "");
                 int line = (int)(field_line.GetValue(entry) ?? 0);
 
-                // 1=Error, 2=Assert, 4=Log, 16=Warning (bitmask-ish; varies by Unity)
+                // filter
                 bool isError = (mode & 1) != 0 || (mode & 2) != 0;
                 bool isWarning = (mode & 16) != 0;
                 bool isLog = (mode & 4) != 0;
@@ -933,14 +943,14 @@ public static class AiAutomationServer
                 if (req.level == "warning" && !isWarning) continue;
                 if (req.level == "log" && !isLog) continue;
 
-                list.Add(new { mode, message = msg, file, line });
+                // Apply sanitization here
+                list.Add(new { mode, message = Sanitize(msg), file = Sanitize(file), line });
                 taken++;
                 if (taken >= req.limit) break;
             }
         }
         finally { endGettingEntries.Invoke(null, null); }
 
-        // also summarize
         int errors = 0, warnings = 0, logs = 0;
         foreach (var o in list)
         {
